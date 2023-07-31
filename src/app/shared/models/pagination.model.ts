@@ -1,0 +1,13 @@
+export interface Pagination {
+    id: any;
+    itemsPerPage: number;
+    currentPage: number;
+    totalItems: number;
+}
+
+export interface PaginationFilter {
+    pageSize: number;
+    pageNumber: number;
+    query?: string;
+    sortBy?: string;
+}

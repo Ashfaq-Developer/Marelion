@@ -1,0 +1,8 @@
+.tg-userlogin {
+    cursor: pointer;
+}
+
+.tg-userlogin:hover {
+    background-color: #b22565;
+    color: #fff;
+}
