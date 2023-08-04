@@ -1,0 +1,36 @@
+.product-cart-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+table > thead > tr > th, table > tbody > tr > th, table > tfoot > tr > th, table > thead > tr > td, table > tbody > tr > td, table > tfoot > tr > td {
+    border: none !important;
+}
+
+table tr {
+    border-bottom: 1px solid #dbdbdb;
+}
+
+table tr td {
+    vertical-align: middle;
+}
+
+.quantity-wrapper input::-webkit-outer-spin-button,
+.quantity-wrapper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.quantity-wrapper input[type=number] {
+  -moz-appearance: textfield;
+}
+.quantity-wrapper input {
+    width: 100px;
+}
+.quantity-wrapper button{
+    padding: 8px 10px;
+    background: #b22565;
+    color: #fff;
+}

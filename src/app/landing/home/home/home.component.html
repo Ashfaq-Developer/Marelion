@@ -1,5 +1,5 @@
 <div id="tg-homeslider" class="tg-homeslider tg-homeslidervtwo tg-haslayout owl-carousel">
-    <div class="item" data-vide-bg="poster: assets/images/slider/img-03.jpg" data-vide-options="position: 0% 50%">
+    <div class="item" style="background: url('assets/images/slider/img-03.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1">
@@ -8,17 +8,13 @@
                         <h1>Search your favourite Book</h1>
                         <div class="tg-description">
                             <p>Consectetur adipisicing elit eiusmod lotanae pokalate sinote tempor incididunt ut labore popouye asoter.</p>
-                        </div>
-                        <div class="tg-btns">
-                            <a class="tg-btn tg-active" href="javascript:void(0);">buy now</a>
-                            <a class="tg-btn" href="javascript:void(0);">read more</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="item" data-vide-bg="poster: assets/images/slider/img-03.jpg" data-vide-options="position: 0% 50%">
+    <div class="item" style="background: url('assets/images/slider/img-03.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1">
@@ -28,10 +24,10 @@
                         <div class="tg-description">
                             <p>Consectetur adipisicing elit eiusmod lotanae pokalate sinote tempor incididunt ut labore popouye asoter.</p>
                         </div>
-                        <div class="tg-btns">
-                            <a class="tg-btn tg-active" href="javascript:void(0);">buy now</a>
-                            <a class="tg-btn" href="javascript:void(0);">read more</a>
-                        </div>
+                        <!-- <div class="tg-btns">
+                            <a class="tg-btn tg-active" href="javascript:;">buy now</a>
+                            <a class="tg-btn" href="javascript:;">read more</a>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -40,252 +36,45 @@
 </div>
 
 <main id="tg-main" class="tg-main tg-haslayout">
-    <!--************************************
-            Best Selling Start
-    *************************************-->
     <section class="tg-sectionspace tg-haslayout">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="tg-sectionhead">
                         <h2><span>People’s Choice</span>Bestselling Books</h2>
-                        <a class="tg-btn" href="javascript:void(0);">View All</a>
+                        <a class="tg-btn" href="javascript:;" [routerLink]="['products']">View All</a>
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-01.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-01.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Help Me Find My Stomach</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
+                        <div class="item" *ngFor="let product of products; let i = index">
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
                                         <div class="tg-frontcover"><img src="assets/images/books/img-02.jpg" alt="image description"></div>
                                         <div class="tg-backcover"><img src="assets/images/books/img-02.jpg" alt="image description"></div>
                                     </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                    <a class="tg-btnaddtowishlist" href="javascript:;">
                                         <i class="icon-heart"></i>
                                         <span>add to wishlist</span>
                                     </a>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
+                                        <li><a href="javascript:;">{{product.category.name}}</a></li>
+                                        <li><a href="javascript:;">{{product.group.name}}</a></li>
                                     </ul>
-                                    <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div>
+                                    <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Drive Safely, No Bumping</a></h3>
+                                        <h3><a href="javascript:;">{{product.name}}</a></h3>
                                     </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
+                                    <span class="tg-bookwriter">By: <a href="javascript:;">Angela Gunning</a></span>
                                     <span class="tg-stars"><span></span></span>
                                     <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
+                                        <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
+                                        <!-- <del>$27.20</del> -->
                                     </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-03.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-03.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Let The Good Times Roll Up</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-04.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-04.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Our State Fair Is A Great State Fair</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-05.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-05.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Put The Petal To The Metal</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-06.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-06.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Help Me Find My Stomach</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="item">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="assets/images/books/img-03.jpg" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="assets/images/books/img-03.jpg" alt="image description"></div>
-                                    </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:void(0);">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:void(0);">Adventure</a></li>
-                                        <li><a href="javascript:void(0);">Fun</a></li>
-                                    </ul>
-                                    <div class="tg-themetagbox"></div>
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:void(0);">Let The Good Times Roll Up</a></h3>
-                                    </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
-                                    <span class="tg-bookprice">
-                                        <ins>$25.18</ins>
-                                        <del>$27.20</del>
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                    <a class="tg-btn tg-btnstyletwo" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product)">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em>Add To Basket</em>
                                     </a>
@@ -297,12 +86,7 @@
             </div>
         </div>
     </section>
-    <!--************************************
-            Best Selling End
-    *************************************-->
-    <!--************************************
-            Featured Item Start
-    *************************************-->
+
     <section class="tg-bglight tg-haslayout">
         <div class="container">
             <div class="row">
@@ -314,16 +98,16 @@
                         <div class="tg-featureditmcontent">
                             <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
                             <div class="tg-booktitle">
-                                <h3><a href="javascript:void(0);">Things To Know About Green Flat Design</a></h3>
+                                <h3><a href="javascript:;">Things To Know About Green Flat Design</a></h3>
                             </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Farrah Whisenhunt</a></span>
+                            <span class="tg-bookwriter">By: <a href="javascript:;">Farrah Whisenhunt</a></span>
                             <span class="tg-stars"><span></span></span>
                             <div class="tg-priceandbtn">
                                 <span class="tg-bookprice">
                                     <ins>$23.18</ins>
                                     <del>$30.20</del>
                                 </span>
-                                <a class="tg-btn tg-btnstyletwo tg-active" href="javascript:void(0);">
+                                <a class="tg-btn tg-btnstyletwo tg-active" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -334,12 +118,7 @@
             </div>
         </div>
     </section>
-    <!--************************************
-            Featured Item End
-    *************************************-->
-    <!--************************************
-            New Release Start
-    *************************************-->
+
     <section class="tg-sectionspace tg-haslayout">
         <div class="container">
             <div class="row">
@@ -352,8 +131,8 @@
                             <p>Consectetur adipisicing elit sed do eiusmod tempor incididunt labore toloregna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamcoiars nisiuip commodo consequat aute irure dolor in aprehenderit aveli esseati cillum dolor fugiat nulla pariatur cepteur sint occaecat cupidatat.</p>
                         </div>
                         <div class="tg-btns">
-                            <a class="tg-btn tg-active" href="javascript:void(0);">View All</a>
-                            <a class="tg-btn" href="javascript:void(0);">Read More</a>
+                            <a class="tg-btn tg-active" href="javascript:;">View All</a>
+                            <a class="tg-btn" href="javascript:;">Read More</a>
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
@@ -366,20 +145,20 @@
                                                 <div class="tg-frontcover"><img src="assets/images/books/img-07.jpg" alt="image description"></div>
                                                 <div class="tg-backcover"><img src="assets/images/books/img-07.jpg" alt="image description"></div>
                                             </div>
-                                            <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                            <a class="tg-btnaddtowishlist" href="javascript:;">
                                                 <i class="icon-heart"></i>
                                                 <span>add to wishlist</span>
                                             </a>
                                         </figure>
                                         <div class="tg-postbookcontent">
                                             <ul class="tg-bookscategories">
-                                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                                <li><a href="javascript:void(0);">Fun</a></li>
+                                                <li><a href="javascript:;">Adventure</a></li>
+                                                <li><a href="javascript:;">Fun</a></li>
                                             </ul>
                                             <div class="tg-booktitle">
-                                                <h3><a href="javascript:void(0);">Help Me Find My Stomach</a></h3>
+                                                <h3><a href="javascript:;">Help Me Find My Stomach</a></h3>
                                             </div>
-                                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
+                                            <span class="tg-bookwriter">By: <a href="javascript:;">Kathrine Culbertson</a></span>
                                             <span class="tg-stars"><span></span></span>
                                         </div>
                                     </div>
@@ -391,20 +170,20 @@
                                                 <div class="tg-frontcover"><img src="assets/images/books/img-08.jpg" alt="image description"></div>
                                                 <div class="tg-backcover"><img src="assets/images/books/img-08.jpg" alt="image description"></div>
                                             </div>
-                                            <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                            <a class="tg-btnaddtowishlist" href="javascript:;">
                                                 <i class="icon-heart"></i>
                                                 <span>add to wishlist</span>
                                             </a>
                                         </figure>
                                         <div class="tg-postbookcontent">
                                             <ul class="tg-bookscategories">
-                                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                                <li><a href="javascript:void(0);">Fun</a></li>
+                                                <li><a href="javascript:;">Adventure</a></li>
+                                                <li><a href="javascript:;">Fun</a></li>
                                             </ul>
                                             <div class="tg-booktitle">
-                                                <h3><a href="javascript:void(0);">Drive Safely, No Bumping</a></h3>
+                                                <h3><a href="javascript:;">Drive Safely, No Bumping</a></h3>
                                             </div>
-                                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Sunshine Orlando</a></span>
+                                            <span class="tg-bookwriter">By: <a href="javascript:;">Sunshine Orlando</a></span>
                                             <span class="tg-stars"><span></span></span>
                                         </div>
                                     </div>
@@ -416,20 +195,20 @@
                                                 <div class="tg-frontcover"><img src="assets/images/books/img-09.jpg" alt="image description"></div>
                                                 <div class="tg-backcover"><img src="assets/images/books/img-09.jpg" alt="image description"></div>
                                             </div>
-                                            <a class="tg-btnaddtowishlist" href="javascript:void(0);">
+                                            <a class="tg-btnaddtowishlist" href="javascript:;">
                                                 <i class="icon-heart"></i>
                                                 <span>add to wishlist</span>
                                             </a>
                                         </figure>
                                         <div class="tg-postbookcontent">
                                             <ul class="tg-bookscategories">
-                                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                                <li><a href="javascript:void(0);">Fun</a></li>
+                                                <li><a href="javascript:;">Adventure</a></li>
+                                                <li><a href="javascript:;">Fun</a></li>
                                             </ul>
                                             <div class="tg-booktitle">
-                                                <h3><a href="javascript:void(0);">Let The Good Times Roll Up</a></h3>
+                                                <h3><a href="javascript:;">Let The Good Times Roll Up</a></h3>
                                             </div>
-                                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Elisabeth Ronning</a></span>
+                                            <span class="tg-bookwriter">By: <a href="javascript:;">Elisabeth Ronning</a></span>
                                             <span class="tg-stars"><span></span></span>
                                         </div>
                                     </div>
@@ -441,13 +220,8 @@
             </div>
         </div>
     </section>
-    <!--************************************
-            New Release End
-    *************************************-->
-    <!--************************************
-            Collection Count Start
-    *************************************-->
-    <section class="tg-parallax tg-bgcollectioncount tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="assets/images/parallax/bgparallax-04.jpg">
+
+    <section class="tg-parallax tg-bgcollectioncount tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background-image: url('assets/images/parallax/bgparallax-04.jpg');">
         <div class="tg-sectionspace tg-collectioncount tg-haslayout">
             <div class="container">
                 <div class="row">
@@ -493,19 +267,14 @@
             </div>
         </div>
     </section>
-    <!--************************************
-            Collection Count End
-    *************************************-->
-    <!--************************************
-            Picked By Author Start
-    *************************************-->
+
     <section class="tg-sectionspace tg-haslayout">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="tg-sectionhead">
                         <h2><span>Some Great Books</span>Picked By Authors</h2>
-                        <a class="tg-btn" href="javascript:void(0);">View All</a>
+                        <a class="tg-btn" href="javascript:;">View All</a>
                     </div>
                 </div>
                 <div id="tg-pickedbyauthorslider" class="tg-pickedbyauthor tg-pickedbyauthorslider owl-carousel">
@@ -527,10 +296,10 @@
                             </figure>
                             <div class="tg-postbookcontent">
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">Seven Minutes In Heaven</a></h3>
+                                    <h3><a href="javascript:;">Seven Minutes In Heaven</a></h3>
                                 </div>
-                                <span class="tg-bookwriter">By: <a href="javascript:void(0);">Sunshine Orlando</a></span>
-                                <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                <span class="tg-bookwriter">By: <a href="javascript:;">Sunshine Orlando</a></span>
+                                <a class="tg-btn tg-btnstyletwo" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -555,10 +324,10 @@
                             </figure>
                             <div class="tg-postbookcontent">
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">Slow And Steady Wins The Race</a></h3>
+                                    <h3><a href="javascript:;">Slow And Steady Wins The Race</a></h3>
                                 </div>
-                                <span class="tg-bookwriter">By: <a href="javascript:void(0);">Drusilla Glandon</a></span>
-                                <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                <span class="tg-bookwriter">By: <a href="javascript:;">Drusilla Glandon</a></span>
+                                <a class="tg-btn tg-btnstyletwo" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -583,10 +352,10 @@
                             </figure>
                             <div class="tg-postbookcontent">
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">There’s No Time Like The Present</a></h3>
+                                    <h3><a href="javascript:;">There’s No Time Like The Present</a></h3>
                                 </div>
-                                <span class="tg-bookwriter">By: <a href="javascript:void(0);">Patrick Seller</a></span>
-                                <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                <span class="tg-bookwriter">By: <a href="javascript:;">Patrick Seller</a></span>
+                                <a class="tg-btn tg-btnstyletwo" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -611,10 +380,10 @@
                             </figure>
                             <div class="tg-postbookcontent">
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">Seven Minutes In Heaven</a></h3>
+                                    <h3><a href="javascript:;">Seven Minutes In Heaven</a></h3>
                                 </div>
-                                <span class="tg-bookwriter">By: <a href="javascript:void(0);">Sunshine Orlando</a></span>
-                                <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                <span class="tg-bookwriter">By: <a href="javascript:;">Sunshine Orlando</a></span>
+                                <a class="tg-btn tg-btnstyletwo" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -639,10 +408,10 @@
                             </figure>
                             <div class="tg-postbookcontent">
                                 <div class="tg-booktitle">
-                                    <h3><a href="javascript:void(0);">Slow And Steady Wins The Race</a></h3>
+                                    <h3><a href="javascript:;">Slow And Steady Wins The Race</a></h3>
                                 </div>
-                                <span class="tg-bookwriter">By: <a href="javascript:void(0);">Drusilla Glandon</a></span>
-                                <a class="tg-btn tg-btnstyletwo" href="javascript:void(0);">
+                                <span class="tg-bookwriter">By: <a href="javascript:;">Drusilla Glandon</a></span>
+                                <a class="tg-btn tg-btnstyletwo" href="javascript:;">
                                     <i class="fa fa-shopping-basket"></i>
                                     <em>Add To Basket</em>
                                 </a>
@@ -653,314 +422,4 @@
             </div>
         </div>
     </section>
-    <!--************************************
-            Picked By Author End
-    *************************************-->
-    <!--************************************
-            Testimonials Start
-    *************************************-->
-    <section class="tg-parallax tg-bgtestimonials tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="assets/images/parallax/bgparallax-05.jpg">
-        <div class="tg-sectionspace tg-haslayout">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-8 col-lg-push-2">
-                        <div id="tg-testimonialsslider" class="tg-testimonialsslider tg-testimonials owl-carousel">
-                            <div class="item tg-testimonial">
-                                <figure><img src="assets/images/author/imag-02.jpg" alt="image description"></figure>
-                                <blockquote><q>Consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore tolore magna aliqua enim ad minim veniam, quis nostrud exercitation ullamcoiars nisi ut aliquip commodo.</q></blockquote>
-                                <div class="tg-testimonialauthor">
-                                    <h3>Holli Fenstermacher</h3>
-                                    <span>Manager @ CIFP</span>
-                                </div>
-                            </div>
-                            <div class="item tg-testimonial">
-                                <figure><img src="assets/images/author/imag-02.jpg" alt="image description"></figure>
-                                <blockquote><q>Consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore tolore magna aliqua enim ad minim veniam, quis nostrud exercitation ullamcoiars nisi ut aliquip commodo.</q></blockquote>
-                                <div class="tg-testimonialauthor">
-                                    <h3>Holli Fenstermacher</h3>
-                                    <span>Manager @ CIFP</span>
-                                </div>
-                            </div>
-                            <div class="item tg-testimonial">
-                                <figure><img src="assets/images/author/imag-02.jpg" alt="image description"></figure>
-                                <blockquote><q>Consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore tolore magna aliqua enim ad minim veniam, quis nostrud exercitation ullamcoiars nisi ut aliquip commodo.</q></blockquote>
-                                <div class="tg-testimonialauthor">
-                                    <h3>Holli Fenstermacher</h3>
-                                    <span>Manager @ CIFP</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--************************************
-            Testimonials End
-    *************************************-->
-    <!--************************************
-            Authors Start
-    *************************************-->
-    <section class="tg-sectionspace tg-haslayout">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="tg-sectionhead">
-                        <h2><span>Strong Minds Behind Us</span>Most Popular Authors</h2>
-                        <a class="tg-btn" href="javascript:void(0);">View All</a>
-                    </div>
-                </div>
-                <div id="tg-authorsslider" class="tg-authors tg-authorsslider owl-carousel">
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-03.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Jude Morphew</a></h2>
-                            <span>21,658 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-04.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Book Burger</a></h2>
-                            <span>20,257 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-05.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Book Ship &amp; Co.</a></h2>
-                            <span>15,686 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-06.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Enoch Gallion</a></h2>
-                            <span>12,435 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-07.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Book House</a></h2>
-                            <span>15,953 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-08.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Linnie Klimek</a></h2>
-                            <span>65,720 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-05.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Book Ship &amp; Co.</a></h2>
-                            <span>15,686 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="item tg-author">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/author/imag-06.jpg" alt="image description"></a></figure>
-                        <div class="tg-authorcontent">
-                            <h2><a href="javascript:void(0);">Enoch Gallion</a></h2>
-                            <span>12,435 Published Books</span>
-                            <ul class="tg-socialicons">
-                                <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--************************************
-            Authors End
-    *************************************-->
-    <!--************************************
-            Call to Action Start
-    *************************************-->
-    <section class="tg-parallax tg-bgcalltoaction tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="assets/images/parallax/bgparallax-06.jpg">
-        <div class="tg-sectionspace tg-haslayout">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                        <div class="tg-calltoaction">
-                            <h2>Open Discount For All</h2>
-                            <h3>Consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore.</h3>
-                            <a class="tg-btn tg-active" href="javascript:void(0);">Read More</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--************************************
-            Call to Action End
-    *************************************-->
-    <!--************************************
-            Latest News Start
-    *************************************-->
-    <section class="tg-sectionspace tg-haslayout">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="tg-sectionhead">
-                        <h2><span>Latest News &amp; Articles</span>What's Hot in The News</h2>
-                        <a class="tg-btn" href="javascript:void(0);">View All</a>
-                    </div>
-                </div>
-                <div id="tg-postslider" class="tg-postslider tg-blogpost owl-carousel">
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-01.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">Where The Wild Things Are</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-02.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">All She Wants To Do Is Dance</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-03.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">Why Walk When You Can Climb?</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-04.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">Dance Like Nobody’s Watching</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-02.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">All She Wants To Do Is Dance</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                    <article class="item tg-post">
-                        <figure><a href="javascript:void(0);"><img src="assets/images/blog/img-03.jpg" alt="image description"></a></figure>
-                        <div class="tg-postcontent">
-                            <ul class="tg-bookscategories">
-                                <li><a href="javascript:void(0);">Adventure</a></li>
-                                <li><a href="javascript:void(0);">Fun</a></li>
-                            </ul>
-                            <div class="tg-themetagbox"><span class="tg-themetag">featured</span></div>
-                            <div class="tg-posttitle">
-                                <h3><a href="javascript:void(0);">Why Walk When You Can Climb?</a></h3>
-                            </div>
-                            <span class="tg-bookwriter">By: <a href="javascript:void(0);">Kathrine Culbertson</a></span>
-                            <ul class="tg-postmetadata">
-                                <li><a href="javascript:void(0);"><i class="fa fa-comment-o"></i><i>21,415 Comments</i></a></li>
-                                <li><a href="javascript:void(0);"><i class="fa fa-eye"></i><i>24,565 Views</i></a></li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--************************************
-            Latest News End
-    *************************************-->
 </main>

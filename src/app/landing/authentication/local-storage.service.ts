@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Product } from 'src/app/shared/models/product.model';
 
 function createCookie(name: any, value: any, days: any) {
   let date: any, expires;
@@ -147,5 +148,19 @@ export class LocalStorageService {
   }
   public clearAll() {
     return this.localStorage.clear();
+  }
+
+  public addTOCart(product_: Product) {
+    let cartItems = [];
+    let cart = this.getItem('cart');
+    if(cart) {
+      cartItems = JSON.parse(cart);
+      cartItems.push(product_);
+      this.setItem('cart', JSON.stringify(cartItems));
+    }  else {
+      cartItems.push(product_);
+      this.setItem('cart', JSON.stringify(cartItems));
+    }
+    return true;
   }
 }

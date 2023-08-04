@@ -38,7 +38,8 @@ export abstract class BaseAPIClass {
     const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
     const mergedHeaders = {
       ...headers,
-      ...authHeaders
+      ...authHeaders,
+      companyId: String(environment.companyId)
     };
     return this.httpClient.get < TData > (this.baseUrl + url + queryString, {
       headers: mergedHeaders,
@@ -56,7 +57,8 @@ export abstract class BaseAPIClass {
       const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
       const mergedHeaders = {
         ...headers,
-        ...authHeaders
+        ...authHeaders,
+        companyId: String(environment.companyId)
       };
       const httpResult = this.httpClient.post < TData > (this.baseUrl + url, data, {
         headers: mergedHeaders,
@@ -72,7 +74,8 @@ export abstract class BaseAPIClass {
       const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
       const mergedHeaders = {
         ...headers,
-        ...authHeaders
+        ...authHeaders,
+        companyId: String(environment.companyId)
       };
       const httpResult = this.httpClient.put < TData > (this.baseUrl + url, data, {
         headers: mergedHeaders,
@@ -88,7 +91,8 @@ export abstract class BaseAPIClass {
       const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
       const mergedHeaders = {
         ...headers,
-        ...authHeaders
+        ...authHeaders,
+        companyId: String(environment.companyId)
       };
       let httpParams = new HttpParams();
       Object.keys(data).forEach(function (key) {
@@ -115,6 +119,7 @@ export abstract class BaseAPIClass {
       'no-redirect': 'true',
       'auth-type': this.authService.getAuthType(),
       Authorization: token ? this.getAuthorizationHeader(token) : '',
+      'companyId': String(environment.companyId)
     };
     return headers;
   }

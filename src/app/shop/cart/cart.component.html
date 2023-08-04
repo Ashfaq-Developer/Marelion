@@ -1,0 +1,88 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Cart</h1>
+                    <ol class="tg-breadcrumb">
+                        <li><a href="javascript:void(0);">Home</a></li>
+                        <li class="tg-active">Cart</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tg-sectionspace tg-haslayout">
+    <div class="container">
+        <div class="row">
+            <div id="tg-twocolumns" class="tg-twocolumns">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div id="tg-content" class="tg-content">
+                        <div class="tg-products">
+                            <div class="tg-sectionhead">
+                                <h2>Cart Books(10)</h2>
+                            </div>
+                            <div class="tg-productgrid">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left">Item</th>
+                                            <th width="150">Price</th>
+                                            <th width="200">Quantity</th>
+                                            <th width="150" class="text-center">Total</th>
+                                            <th width="150" class="text-right"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let product of cartProducts">
+                                            <td class="d-flex justify-content-start align-items-center">
+                                                <img src="assets/images/books/img-02.jpg" class="product-cart-image" alt="">
+                                                <h4 class="mx-4">{{product.name}}</h4>
+                                            </td>
+                                            <td class="text-center"><h4>{{product.retailPrice | currency: "EUR" : "symbol"}}</h4></td>
+                                            <td class="d-felx justify-content-center">
+                                                <div class="d-flex quantity-wrapper justify-content-center">
+                                                    <button><i class="fa-solid fa-minus"></i></button>
+                                                    <input class="text-center" type="number" value="{{product.quantity ? product.quantity : 1}}">
+                                                    <button><i class="fa-solid fa-plus"></i></button>
+                                                </div>
+                                            </td>
+                                            <td class="text-center"><h4>{{product.retailPrice * (product.quantity ? product.quantity : 1) | currency: "EUR" : "symbol"}}</h4></td>
+                                            <td class="text-right">
+                                                <a href="javascript:;">
+                                                    <i class="fa-solid fa-x"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="row">
+                                    <div class="col-6"></div>
+                                    <div class="col-6">
+                                        <div class="border-bottom d-flex justify-content-between">
+                                            <h4>Subtotal:</h4>
+                                            <h4>{{TotalAmount | currency: "EUR" : "symbol"}}</h4>
+                                        </div>
+                                        <div class="border-bottom d-flex justify-content-between">
+                                            <h4>Delivery Fee:</h4>
+                                            <h4>{{shippingFee | currency: "EUR" : "symbol"}}</h4>
+                                        </div>
+                                        <div class="border-bottom d-flex justify-content-between align-items-center">
+                                            <h3>Grand Total:</h3>
+                                            <h2>{{getGrandTotal | currency: "EUR" : "symbol"}}</h2>
+                                        </div>
+                                        <div class="d-flex justify-content-end mt-4">
+                                            <a class="tg-btn" href="javascript:;">CHECKOUT</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

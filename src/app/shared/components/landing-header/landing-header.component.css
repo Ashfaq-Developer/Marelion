@@ -6,3 +6,26 @@
     background-color: #b22565;
     color: #fff;
 }
+
+.mega-menu .tg-themetabnav {
+    height: 490px;
+	overflow-y: auto;
+	padding: 0px;
+}
+
+.mega-menu .tg-themetabcontent > div > ul {
+    overflow-x: scroll;
+    padding: 0px;
+}
+
+.mega-menu .tg-themetabcontent > div > ul > li {
+    width: 200px
+}
+
+.mega-menu .tg-themetabcontent > div > ul > li ul {
+    padding: 0px;
+}
+
+.tg-headervtwo .tg-searchbox {
+    width: 700px !important;
+}

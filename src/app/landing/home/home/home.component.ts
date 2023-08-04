@@ -1,10 +1,285 @@
 import { Component } from '@angular/core';
+import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
+import { PaginationFilter } from 'src/app/shared/models/pagination.model';
+import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
+import { SharedService } from 'src/app/shared/shared.service';
+import { LocalStorageService } from '../../authentication/local-storage.service';
+import { ApplicationEvent } from 'src/app/core/service/application-event.service';
+declare const jQuery: any;
+declare const $: any;
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent {
+export class HomeComponent extends AbstractBaseComponent{
+
+  public products: Product[] = [];
+
+  constructor (
+    private sharedService: SharedService,
+    private localStorageService: LocalStorageService,
+    private applicationEvent: ApplicationEvent
+  ) {super();}
+
+  ngOnInit() {
+    this.getProducts();
+    setTimeout ( () => {
+      this.initHomeSlider();
+      this.booksSlider();
+    }, 1000)
+  }
+
+  private initHomeSlider() {
+    let _tg_homeslider = jQuery('#tg-homeslider');
+    _tg_homeslider.owlCarousel({
+      items: 1,
+      nav: true,
+      loop: true,
+      dots: true,
+      autoplay:false,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+    });
+  }
+
+  private booksSlider() {
+
+    // Best Book Slider
+    var _tg_bestsellingbooksslider = jQuery('#tg-bestsellingbooksslider');
+	  _tg_bestsellingbooksslider.owlCarousel({
+      nav: true,
+      loop: true,
+      margin: 30,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        480: { items:2 },
+        600: { items:3 },
+        1000: { items:5 },
+        1200: { items:6 },
+      }
+    });
+
+    /*--------------------------------------
+			RELATED PRODUCT SLIDER
+    --------------------------------------*/
+    var _tg_relatedproductslider = jQuery('#tg-relatedproductslider');
+    _tg_relatedproductslider.owlCarousel({
+      nav: true,
+      loop: true,
+      margin: 30,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        568: { items:2 },
+        768: { items:2 },
+        992: { items:3 },
+        1200: { items:4 },
+      }
+    });
+    /*--------------------------------------
+        PICKED BY AUTHOR SLIDER
+    --------------------------------------*/
+    var _tg_pickedbyauthorslider = jQuery('#tg-pickedbyauthorslider');
+    _tg_pickedbyauthorslider.owlCarousel({
+      nav: true,
+      loop: true,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        768: { items:2 },
+        992: { items:3 },
+      }
+    });
+    /*--------------------------------------
+        TESTIMONIALS SLIDER
+    --------------------------------------*/
+    var _tg_testimonialsslider = jQuery('#tg-testimonialsslider');
+    _tg_testimonialsslider.owlCarousel({
+      items:1,
+      nav: true,
+      loop: true,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+    });
+    /*--------------------------------------
+        PICKED BY AUTHOR SLIDER
+    --------------------------------------*/
+    var _tg_authorsslider = jQuery('#tg-authorsslider');
+    _tg_authorsslider.owlCarousel({
+      nav: true,
+      loop: true,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        600: { items:4 },
+        1000: { items:5 },
+        1200: { items:6 },
+      }
+    });
+    /*--------------------------------------
+        TEAMS SLIDER
+    --------------------------------------*/
+    var _tg_teamsslider = jQuery('#tg-teamsslider');
+    _tg_teamsslider.owlCarousel({
+      nav: true,
+      loop: true,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        600: { items:3 },
+        1000: { items:4 },
+      }
+    });
+    /*--------------------------------------
+        NEWS AND ARTICLE SLIDER
+    --------------------------------------*/
+    var _tg_postslider = jQuery('#tg-postslider');
+    _tg_postslider.owlCarousel({
+      nav: true,
+      loop: true,
+      dots: true,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        600: { items:2 },
+        992: { items:3 },
+        1200: { items:4 },
+      }
+    });
+    /*--------------------------------------
+        HOME SLIDER
+    --------------------------------------*/
+    var _tg_successslider = jQuery('#tg-successslider');
+    _tg_successslider.owlCarousel({
+      items: 1,
+      nav: true,
+      loop: true,
+      dots: true,
+      autoplay:false,
+      navText: [
+            '<i class="icon-chevron-left"></i>',
+            '<i class="icon-chevron-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+    });
+    /* -------------------------------------
+        Google Map
+    -------------------------------------- */
+    jQuery("#tg-locationmap").gmap3({
+      marker: {
+        address: "1600 Elizabeth St, Melbourne, Victoria, Australia",
+        options: {
+          title: "Books Library",
+        }
+      },
+      map: {
+        options: {
+          zoom: 16,
+          scrollwheel: false,
+          disableDoubleClickZoom: true,
+        }
+      }
+    });
+    /*------------------------------------------
+        PRODUCT INCREASE
+    ------------------------------------------*/
+    jQuery('em.minus').on('click', function () {
+      jQuery('#quantity1').val(parseInt(jQuery('#quantity1').val(), 10) - 1);
+    });
+    jQuery('em.plus').on('click', function () {
+      jQuery('#quantity1').val(parseInt(jQuery('#quantity1').val(), 10) + 1);
+    });
+  }
+
+  private async getProducts() {
+    try {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 10
+      };
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.products = response.data;
+      console.log('====================================');
+      console.log(response);
+      console.log('====================================');
+    } catch (error) {
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+    }
+  }
+
+  public addToCart(product: Product) {
+    this.localStorageService.addTOCart(product);
+    let button = $('#product-'+product.id + '> em');
+    this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
+    button.html("Added To Basket");
+  }
 
 }

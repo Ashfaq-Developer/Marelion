@@ -1480,7 +1480,7 @@ li.menu-item-has-mega-menu { position: static; }
 	text-align: center;
 }
 .tg-btn {
-	color: #fff;
+	color: #fff !important;
 	background-color: #b22565;
 }
 .tg-btn:disabled {
@@ -1635,6 +1635,8 @@ li.menu-item-has-mega-menu { position: static; }
 	width: 100%;
 	float: left;
 	overflow: hidden;
+	background-size: cover;
+	background-position: center;
 }
 .tg-bgbookwehave .tg-status { background: rgba(73, 186, 207, 0.85); }
 .tg-bgtotalmembers .tg-status { background: rgba(147, 100, 141, 0.85); }
