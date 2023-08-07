@@ -32,14 +32,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <strong class="tg-logo"><a href="index-2.html"><img src="assets/images/logo.png" alt="company name here"></a></strong>
+                    <strong class="tg-logo"><a href="javascript:;" [routerLink]="['/']"><img src="assets/images/logo.png" width="150" alt="company name here"></a></strong>
                     <div class="tg-searchbox">
-                        <form class="tg-formtheme tg-formsearch">
-                            <fieldset>
-                                <input type="text" name="search" class="typeahead form-control" placeholder="Search by title, author, keyword, ISBN...">
-                                <button type="submit" class="tg-btn">Search</button>
+                        <div class="tg-formtheme tg-formsearch">
+                            <fieldset class="position-relative">
+                                <input type="text" name="search"id="product-search-input" class="typeahead form-control" placeholder="Search by title, author, keyword, ISBN...">
+                                <button type="submit" class="tg-btn" (click)="searchProduct()">Search</button>
                             </fieldset>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -174,7 +174,7 @@
                             </ul>
                             </div>
                         </nav>
-                        <div class="tg-wishlistandcart">
+                        <div class="tg-wishlistandcart button-cart-wishilist">
                             <div class="dropdown tg-themedropdown tg-wishlistdropdown">
                                 <a href="javascript:;" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="tg-themebadge">3</span>

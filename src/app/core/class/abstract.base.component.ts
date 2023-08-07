@@ -16,6 +16,7 @@ export abstract class AbstractBaseComponent implements OnDestroy {
     public loading = false;
     public httpProcess = false;
     public recordState: RecordState = RecordState.Insert;
+    public secondLoading: boolean = false;
     protected subscriptions: Subscription[] = [];
     protected massIds: number[] = [];
     protected pageSize = 50;
@@ -46,6 +47,14 @@ export abstract class AbstractBaseComponent implements OnDestroy {
 
     protected httpProcessEnd() {
         this.httpProcess = false;
+    }
+
+    protected secondLoadingStart() {
+        this.loading = true;
+    }
+
+    protected secondLoadingFinished() {
+        this.loading = false;
     }
 
     public pagination: any = {

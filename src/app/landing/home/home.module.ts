@@ -4,6 +4,7 @@ import { HomeComponent } from './home/home.component';
 import { RouterModule } from '@angular/router';
 import { ProductsComponent } from './products/products.component';
 import { SingleProductComponent } from './single-product/single-product.component';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 
@@ -15,6 +16,7 @@ import { SingleProductComponent } from './single-product/single-product.componen
   ],
   imports: [
     CommonModule,
+    SharedModule,
     RouterModule.forChild([
       {
         path: '',
@@ -25,7 +27,7 @@ import { SingleProductComponent } from './single-product/single-product.componen
         component: ProductsComponent
       },
       {
-        path: 'single-products',
+        path: 'single-product/:id',
         component: SingleProductComponent
       }
     ])

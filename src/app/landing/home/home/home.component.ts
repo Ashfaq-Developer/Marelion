@@ -27,8 +27,7 @@ export class HomeComponent extends AbstractBaseComponent{
     this.getProducts();
     setTimeout ( () => {
       this.initHomeSlider();
-      this.booksSlider();
-    }, 1000)
+    }, 200)
   }
 
   private initHomeSlider() {
@@ -259,16 +258,19 @@ export class HomeComponent extends AbstractBaseComponent{
 
   private async getProducts() {
     try {
+      this.loadingStart();
       const filter: PaginationFilter = {
         pageNumber: 1,
         pageSize: 10
       };
       const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
       this.products = response.data;
-      console.log('====================================');
-      console.log(response);
-      console.log('====================================');
+      this.loadingFinished();
+      setTimeout ( () => {
+        this.booksSlider();
+      }, 200)
     } catch (error) {
+      this.loadingFinished();
       console.log('====================================');
       console.log(error);
       console.log('====================================');

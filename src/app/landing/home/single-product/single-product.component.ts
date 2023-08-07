@@ -1,10 +1,100 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
+import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
+import { SharedService } from 'src/app/shared/shared.service';
+import { LocalStorageService } from '../../authentication/local-storage.service';
+import { ApplicationEvent } from 'src/app/core/service/application-event.service';
+declare const jQuery: any;
 
 @Component({
   selector: 'app-single-product',
   templateUrl: './single-product.component.html',
   styleUrls: ['./single-product.component.css']
 })
-export class SingleProductComponent {
+export class SingleProductComponent extends AbstractBaseComponent {
 
+  public product: Product;
+  public products: Product[] = [];
+
+  constructor(
+    private sharedService: SharedService,
+    private activatedRoute: ActivatedRoute,
+    private localStorageService: LocalStorageService,
+    private applicationEvent: ApplicationEvent
+  ) {
+    super();
+  }
+
+  ngOnInit() {
+    this.activatedRoute.params.subscribe((params: any) => {
+      this.getProduct(params.id);
+    });
+  }
+
+  public async getProduct(id: number) {
+    try {
+      this.loadingStart();
+      const response: ProductPaginate = await this.sharedService.asyncGetSingleProductById(id);
+      this.product = response.data[0];
+      this.loadingFinished();
+      this.getyRelatedProduct(this.product.categoryId);
+    } catch (error) {
+      this.loadingFinished();
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+    }
+  }
+
+  public async getyRelatedProduct(categoryId: number) {
+    try {
+      this.secondLoadingStart();
+      this.products = [];
+      const filter = {
+        pageSize: 10,
+        pageNumber: 1,
+        categoryId: categoryId
+      }
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.products = response.data;
+      this.secondLoadingFinished();
+      setTimeout(() => {
+        this.initRelatiedProductSlider();
+      }, 500)
+    } catch (error) {
+      this.secondLoadingFinished();
+    }
+  }
+
+  initRelatiedProductSlider() {
+    jQuery('#tg-relatedproductslider').owlCarousel({
+		nav: true,
+		loop: true,
+		margin: 30,
+		dots: true,
+		navText: [
+					'<i class="icon-chevron-left"></i>',
+					'<i class="icon-chevron-right"></i>'
+				],
+		navClass: [
+					'owl-prev tg-btnround tg-btnprev',
+					'owl-next tg-btnround tg-btnnext'
+				],
+		responsive: {
+			0: { items:1 },
+			568: { items:2 },
+			768: { items:2 },
+			992: { items:3 },
+			1200: { items:4 },
+		}
+	});
+  }
+
+  public addToCart(product: Product) {
+    this.localStorageService.addTOCart(product);
+    let button = jQuery('#product-'+product.id);
+    this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
+    button.html("Added To Basket");
+  }
 }

@@ -6,6 +6,8 @@ import { LocalStorageService } from 'src/app/landing/authentication/local-storag
 import { Product } from '../../models/product.model';
 import { GenericEvent } from '../../models/generic-event.model';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
+import { ActivatedRoute, Params, Router } from '@angular/router';
+declare const jQuery: any;
 
 @Component({
   selector: 'app-landing-header',
@@ -20,15 +22,24 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
   constructor(
     private sharedService: SharedService,
     private localStorageServce: LocalStorageService,
-    private ApplicationEvent: ApplicationEvent
+    private ApplicationEvent: ApplicationEvent,
+    private router: Router,
+    private activatedRoute: ActivatedRoute
   ) {
     super();
   }
 
   ngOnInit() {
+    this.activatedRoute.queryParams.subscribe((params: Params) => {
+      console.log('====================================');
+      console.log(params);
+      console.log('====================================');
+      this.setInputValue(params);
+    })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.getGroups();
     this.getCart();
+    this.initJs();
   }
 
   private async getGroups() {
@@ -76,4 +87,47 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     return totalAmount;
   }
 
+  private initJs() {
+    jQuery('.tg-themetabnav > li > a').hover(function(obj: any) {
+      jQuery(obj).tab('show');
+    });
+    /*--------------------------------------
+        SCROLL TO TOP
+    --------------------------------------*/
+    var _tg_btnscrolltop = jQuery("#tg-btnbacktotop");
+    _tg_btnscrolltop.on('click', function(){
+      var _scrollUp = jQuery('html, body');
+      _scrollUp.animate({ scrollTop: 0 }, 'slow');
+    })
+    /* -------------------------------------
+        COLLAPSE MENU SMALL DEVICES
+    -------------------------------------- */
+    function collapseMenu(){
+      jQuery('.menu-item-has-children, .menu-item-has-mega-menu').prepend('<span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>');
+      jQuery('.menu-item-has-children span, .menu-item-has-mega-menu span').on('click', function(obj: any) {
+        jQuery(obj).next().next().slideToggle(300);
+        jQuery(obj).parent('.menu-item-has-children, .menu-item-has-mega-menu').toggleClass('tg-open');
+      });
+    }
+    collapseMenu();
+  }
+
+  public searchProduct() {
+    let value =  jQuery('#product-search-input').val();
+    if(value != '') {
+      this.router.navigate(['/products'], {queryParams: {type: 'search', value: value}});
+    } else {
+      this.router.navigate(['/products'], {queryParams: {}});
+    }
+  }
+
+  public setInputValue(value: any) {
+    if(value) {
+      if(value.type == 'search') {
+        jQuery('#product-search-input').val(value.value);
+      } else {
+        jQuery('#product-search-input').val('');
+      }
+    }
+  }
 }

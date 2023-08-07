@@ -14,6 +14,9 @@ export class SharedService extends BaseAPIClass {
 
   protected readonly URL_GET_GROUPS: string = 'open/groups/list';
   protected readonly URL_GET_PRODUCTS: string = 'open/products/list';
+  protected readonly URL_GET_PRODUCTS_SEARCH: string = 'open/products/search';
+  protected readonly URL_GET_CATEGORIES: string  = 'open/categories/list';
+  protected readonly URL_GET_SINGLE_PRODUCT: string  = 'open/product/view/';
 
   constructor(
     protected override httpClient: HttpClient,
@@ -28,5 +31,17 @@ export class SharedService extends BaseAPIClass {
 
    public async getProductsAsync(filter: PaginationFilter) {
     return await firstValueFrom(this.getAsync<ProductPaginate>(this.URL_GET_PRODUCTS, filter, {}, true));
+   }
+
+   public async asyncProductSearchAsync(filter: {value: string}) {
+    return await firstValueFrom(this.getAsync<ProductPaginate>(this.URL_GET_PRODUCTS_SEARCH, filter, {}, true));
+   }
+
+   public async asyncCategoriesAsync(filter: PaginationFilter) {
+    return await firstValueFrom(this.getAsync<any>(this.URL_GET_CATEGORIES, filter, {}, true));
+   }
+
+   public async asyncGetSingleProductById(id: number) {
+    return await firstValueFrom(this.getAsync<ProductPaginate>((this.URL_GET_SINGLE_PRODUCT+id), {}, {}, true));
    }
 }

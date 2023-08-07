@@ -26,6 +26,39 @@
     padding: 0px;
 }
 
-.tg-headervtwo .tg-searchbox {
-    width: 700px !important;
+
+.suggestion-wrapper {
+    display: none;
+    position: absolute;
+    background: #fff;
+    box-shadow: 0px 0px 3px #00000094;
+    top: 60px;
+    z-index: 100000;
+    border-radius: 5px;
+}
+.suggestion-wrapper.active {
+    display: block;
+}
+
+.suggestion-wrapper ul {
+    padding-left: 0;
+}
+.suggestion-wrapper ul li {
+    list-style: none;
+    padding: 5px 20px;
+    border-bottom: 1px solid #f2f2f2;
+    cursor: pointer;
+    transition: 0.25s linear;
+}
+.suggestion-wrapper ul li:hover {
+    background-color: #f2f2f2;
+    color: #b22565;
+}
+
+.button-cart-wishilist {
+    z-index: 1;
+}
+
+.tg-logo {
+    padding: 0px;
 }

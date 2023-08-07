@@ -43,14 +43,14 @@
                                             <td class="text-center"><h4>{{product.retailPrice | currency: "EUR" : "symbol"}}</h4></td>
                                             <td class="d-felx justify-content-center">
                                                 <div class="d-flex quantity-wrapper justify-content-center">
-                                                    <button><i class="fa-solid fa-minus"></i></button>
-                                                    <input class="text-center" type="number" value="{{product.quantity ? product.quantity : 1}}">
-                                                    <button><i class="fa-solid fa-plus"></i></button>
+                                                    <button (click)="decreaseQuanity(product)"><i class="fa-solid fa-minus"></i></button>
+                                                    <input class="text-center" type="number" (keyup)="onChangeQuanity(product, $event)" value="{{product.quantity ? product.quantity : 1}}">
+                                                    <button (click)="increaseQuanity(product)"><i class="fa-solid fa-plus"></i></button>
                                                 </div>
                                             </td>
                                             <td class="text-center"><h4>{{product.retailPrice * (product.quantity ? product.quantity : 1) | currency: "EUR" : "symbol"}}</h4></td>
                                             <td class="text-right">
-                                                <a href="javascript:;">
+                                                <a href="javascript:;" (click)="removeProduct(product)">
                                                     <i class="fa-solid fa-x"></i>
                                                 </a>
                                             </td>

@@ -45,6 +45,12 @@
                         <a class="tg-btn" href="javascript:;" [routerLink]="['products']">View All</a>
                     </div>
                 </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
+                    <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
+                    <h2 class="text-center text-muted">Not product found</h2>
+                </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
                         <div class="item" *ngFor="let product of products; let i = index">
@@ -66,10 +72,9 @@
                                     </ul>
                                     <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
                                     <div class="tg-booktitle">
-                                        <h3><a href="javascript:;">{{product.name}}</a></h3>
+                                        <h3><a href="javascript:;">{{product.name | truncate: 30}}</a></h3>
                                     </div>
-                                    <span class="tg-bookwriter">By: <a href="javascript:;">Angela Gunning</a></span>
-                                    <span class="tg-stars"><span></span></span>
+                                    <!-- <span class="tg-stars"><span></span></span> -->
                                     <span class="tg-bookprice">
                                         <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
                                         <!-- <del>$27.20</del> -->

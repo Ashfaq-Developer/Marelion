@@ -24,7 +24,7 @@ export interface ProductPaginate {
     groupId: number
     category: Category
     categoryId: number
-    supplier: any
+    supplier: Supplier
     supplierId: number
     groupName: string
     categoryName: string
@@ -62,5 +62,24 @@ export interface ProductPaginate {
     productTranslation: any
     productMetaData: any
     masterStock: number,
-    quantity?: number
+    quantity: number
+  }
+
+  export interface Supplier {
+    id: number
+    company: any
+    companyId: number
+    name: string
+    phone: any
+    mobile: any
+    email: any
+    address1: any
+    address2: any
+    postCode: any
+    city: any
+    country: any
+    createdAt: string
+    deletedAt: any
+    updatedAt: string
+    hasChildren: any
   }

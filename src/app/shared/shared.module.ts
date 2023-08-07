@@ -4,6 +4,7 @@ import { LandingHeaderComponent } from './components/landing-header/landing-head
 import { LandingFooterComponent } from './components/landing-footer/landing-footer.component';
 import { RouterModule } from '@angular/router';
 import { FormErrorWrapperComponent } from './components/form-error-wrapper/form-error-wrapper.component';
+import { TruncatePipe } from './pipes/truncate.pipe';
 
 
 
@@ -11,7 +12,8 @@ import { FormErrorWrapperComponent } from './components/form-error-wrapper/form-
   declarations: [
     LandingHeaderComponent,
     LandingFooterComponent,
-    FormErrorWrapperComponent
+    FormErrorWrapperComponent,
+    TruncatePipe
   ],
   imports: [
     CommonModule,
@@ -20,7 +22,8 @@ import { FormErrorWrapperComponent } from './components/form-error-wrapper/form-
   exports: [
     LandingHeaderComponent,
     LandingFooterComponent,
-    FormErrorWrapperComponent
+    FormErrorWrapperComponent,
+    TruncatePipe
   ]
 })
 export class SharedModule { }
