@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LandingWrapperComponent } from './landing-wrapper/landing-wrapper.component';
 import { SharedModule } from '../shared/shared.module';
+import { ContactComponent } from './contact/contact.component';
 
 
 
 @NgModule({
-  declarations: [LandingWrapperComponent],
+  declarations: [LandingWrapperComponent, ContactComponent],
   imports: [
     CommonModule,
     SharedModule,

@@ -1,5 +1,6 @@
 import { Routes } from "@angular/router";
 import { LandingWrapperComponent } from "./landing/landing-wrapper/landing-wrapper.component";
+import { ContactComponent } from "./landing/contact/contact.component";
 
 export const routes: Routes = [
     {
@@ -11,5 +12,9 @@ export const routes: Routes = [
         path: 'shop',
         loadChildren: () => import('./shop/shop.module').then(m => m.ShopModule),
         component: LandingWrapperComponent
-    }
+    },
+    {
+        path: 'contact',
+        component: ContactComponent
+      }
   ];
