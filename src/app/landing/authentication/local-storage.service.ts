@@ -151,14 +151,16 @@ export class LocalStorageService {
   }
 
   public addTOCart(product_: Product) {
+    let product = product_;
+    product.quantity = 0;
     let cartItems = [];
     let cart = this.getItem('cart');
     if(cart) {
       cartItems = JSON.parse(cart);
-      cartItems.push(product_);
+      cartItems.push(product);
       this.setItem('cart', JSON.stringify(cartItems));
     }  else {
-      cartItems.push(product_);
+      cartItems.push(product);
       this.setItem('cart', JSON.stringify(cartItems));
     }
     return true;

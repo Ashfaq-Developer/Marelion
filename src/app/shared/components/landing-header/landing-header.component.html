@@ -65,8 +65,8 @@
                                         </ul>
                                         <div class="tab-content tg-themetabcontent">
                                             <div role="tabpanel" class="tab-pane" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
-                                                <ul>
-                                                    <li *ngFor="let category of group.categories">
+                                                <ul *ngIf="group.categories.length > 0">
+                                                    <li *ngFor="let category of group.categories | slice:0:5;;">
                                                         <div class="tg-linkstitle">
                                                             <h2>{{category.name}}</h2>
                                                         </div>
@@ -80,6 +80,9 @@
                                                         <a class="tg-btnviewall" href="javascript:;">View All</a>
                                                     </li>
                                                 </ul>
+                                                <div class="my-5 py-4" *ngIf="group.categories.length == 0">
+                                                    <h3 class="text-muted text-center">Not any category</h3>
+                                                </div>
                                                 <ul>
                                                     <li>
                                                         <figure><img src="assets/images/img-01.png" alt="image description"></figure>

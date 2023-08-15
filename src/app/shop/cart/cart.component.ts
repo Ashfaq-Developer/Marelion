@@ -28,6 +28,7 @@ export class CartComponent extends AbstractBaseComponent {
   ngOnInit() {
     this.applicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.getCart();
+    this.calculation();
   }
 
   private getCart() {
@@ -43,6 +44,7 @@ export class CartComponent extends AbstractBaseComponent {
     switch (event.name) {
       case 'product-added-to-cart':
         this.getCart();
+        this.calculation();
         break;
 
       default:
@@ -51,15 +53,13 @@ export class CartComponent extends AbstractBaseComponent {
   }
 
   public increaseQuanity(product_: Product) {
-    console.log('====================================');
-    console.log("i am calling");
-    console.log('====================================');
     this.cartProducts.map((product: Product) => {
       if(product.id == product_.id) {
         product.quantity = product.quantity + 1;
       }
     });
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+    this.calculation();
   }
 
   public decreaseQuanity(product_: Product) {
@@ -71,41 +71,34 @@ export class CartComponent extends AbstractBaseComponent {
       }
     });
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+    this.calculation();
   }
 
   public onChangeQuanity(product_: Product, event: any) {
     let value = event.target.value;
-    if(value && value < 1) {
+    if(value) {
       this.cartProducts.map((product: Product) => {
         if(product.id == product_.id) {
-          if(!(product.quantity <= 1)) {
-            if(value && value < 1) {
-              product.quantity = value;
-            } else {
-              product.quantity = 1;
-            }
+          if(value && value > 1) {
+            product.quantity = Number(value);
+          } else {
+            event.target.value = 1;
+            product.quantity = 1;
           }
         }
+        return product;
       });
     }
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+    this.calculation();
   }
 
-  public get TotalAmount() {
-    let totalAmount = 0;
+  private calculation() {
+    this.total = 0;
     this.cartProducts.forEach((product: Product) => {
-      totalAmount = totalAmount + (product.retailPrice * product.quantity);
+      this.total = this.total + (product.retailPrice * product.quantity);
     });
-    return totalAmount;
-  }
-
-  public get getGrandTotal() {
-    let totalAmount = 0;
-    this.cartProducts.forEach((product: Product) => {
-      totalAmount = totalAmount + (product.retailPrice * product.quantity);
-    });
-    totalAmount = totalAmount + this.shippingFee;
-    return totalAmount;
+    this.grandTotal = this.total + this.shippingFee;
   }
 
   public removeProduct(product_: Product) {
@@ -115,6 +108,7 @@ export class CartComponent extends AbstractBaseComponent {
       }
     });
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+    this.calculation();
   }
 
 }
