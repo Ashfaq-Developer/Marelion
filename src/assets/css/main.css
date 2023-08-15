@@ -2515,8 +2515,9 @@ li.menu-item-has-mega-menu { position: static; }
 	text-align: center;
 	border-bottom: 1px solid #dbdbdb;
 }
+
 .tg-clientservices li{
-	width: 25%;
+	width: 33.33%;
 	float: left;
 	padding: 0 15px;
 	position: relative;
