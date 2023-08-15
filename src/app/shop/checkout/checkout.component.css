@@ -1,0 +1,16 @@
+.header,.payment{
+    background: #bbbbbb;
+}
+
+ul.paypal-method, .visa-method img{
+    width: 150px;
+}
+
+ul,li{
+    list-style: none;
+    padding: 0px;
+}
+
+ul li img{
+    width: 150px;
+}
