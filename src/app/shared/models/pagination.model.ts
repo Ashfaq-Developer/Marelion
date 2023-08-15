@@ -10,4 +10,5 @@ export interface PaginationFilter {
     pageNumber: number;
     query?: string;
     sortBy?: string;
+    categoryId?: number;
 }

@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { GroupPaginate } from './models/group.model';
 import { ProductPaginate } from './models/product.model';
 import { PaginationFilter } from './models/pagination.model';
+import { CategoryPaginate } from './models/catgory.model';
 
 @Injectable({
   providedIn: 'root'
@@ -38,7 +39,7 @@ export class SharedService extends BaseAPIClass {
    }
 
    public async asyncCategoriesAsync(filter: PaginationFilter) {
-    return await firstValueFrom(this.getAsync<any>(this.URL_GET_CATEGORIES, filter, {}, true));
+    return await firstValueFrom(this.getAsync<CategoryPaginate>(this.URL_GET_CATEGORIES, filter, {}, true));
    }
 
    public async asyncGetSingleProductById(id: number) {

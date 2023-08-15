@@ -14,6 +14,8 @@ export class CartComponent extends AbstractBaseComponent {
 
   public cartProducts: Product[] = [];
   public shippingFee: number = 0;
+  public total: number = 0;
+  public grandTotal: number = 0;
 
 
   constructor(

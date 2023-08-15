@@ -20,6 +20,11 @@ import { SharedModule } from 'src/app/shared/shared.module';
     RouterModule.forChild([
       {
         path: '',
+        redirectTo: 'home',
+        pathMatch: 'full'
+      },
+      {
+        path: 'home',
         component: HomeComponent
       },
       {

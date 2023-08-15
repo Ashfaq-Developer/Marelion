@@ -1,7 +1,17 @@
-export interface Category {
+export interface CategoryPaginate{
+    data: Category[]
+    pageNumber: number
+    pageSize: number
+    pages: number
+    total: number
+    previousPage: any
+    nextPage: string
+  }
+
+  export interface Category {
     id: number
     companyId: number
-    groupId: number
+    parentCategoryId: any
     name: string
     description: any
     loyaltyPoints: number
@@ -9,4 +19,5 @@ export interface Category {
     createdAt: string
     deletedAt: any
     updatedAt: string
-}
+    productsCount: number
+  }

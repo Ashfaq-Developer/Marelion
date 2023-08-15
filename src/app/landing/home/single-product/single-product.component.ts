@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
+import { PaginationFilter } from 'src/app/shared/models/pagination.model';
+import { Category, CategoryPaginate } from 'src/app/shared/models/catgory.model';
 declare const jQuery: any;
 
 @Component({
@@ -16,12 +18,14 @@ export class SingleProductComponent extends AbstractBaseComponent {
 
   public product: Product;
   public products: Product[] = [];
+  public categories: Category[] = [];
 
   constructor(
     private sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
     private localStorageService: LocalStorageService,
-    private applicationEvent: ApplicationEvent
+    private applicationEvent: ApplicationEvent,
+    private router: Router
   ) {
     super();
   }
@@ -29,6 +33,7 @@ export class SingleProductComponent extends AbstractBaseComponent {
   ngOnInit() {
     this.activatedRoute.params.subscribe((params: any) => {
       this.getProduct(params.id);
+      this.getCategories();
     });
   }
 
@@ -96,5 +101,27 @@ export class SingleProductComponent extends AbstractBaseComponent {
     let button = jQuery('#product-'+product.id);
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
+  }
+
+  public async getCategories() {
+    try {
+      this.secondLoadingStart();
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 30
+      }
+      const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
+      this.categories = response.data;
+      this.secondLoadingFinished();
+    } catch (error) {
+      this.secondLoadingFinished();
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+    }
+  }
+
+  public categoryGotoPage(category: Category) {
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
   }
 }
