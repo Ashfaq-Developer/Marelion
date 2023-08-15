@@ -18,7 +18,98 @@
     <div class="tg-sectionspace tg-haslayout">
         <div class="container">
             <div class="row">
-                <div class="tg-contactus">
+                <div class="col-9">
+                    <div class="header p-2 px-2 rounded mb-2 bg-dark">
+                        <h4 class="m-0 text-white">SHIPPING</h4>
+                    </div>
+                    <form>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-4">
+                                    <label for="First Name">First Name</label>
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput1" placeholder="First Name">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-5">
+                                    <label for="First Name">First Name</label>
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput2" placeholder="Last Name">
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput3" placeholder="Address">
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput4" placeholder="Apt/Suit/Unit (Option)">
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput5" placeholder="City">
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput6" placeholder="Province">
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput7" placeholder="Postal Code">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="header p-2 px-2 rounded mb-2 bg-dark">
+                        <h4 class="m-0 text-white">Payment</h4>
+                    </div>
+                    <div class="methodes">
+
+                        <ul class="d-flex">
+                            <li [class.active]="viewMode=='map'">
+                                <img src="assets/images/paypal-logo.png" (click)="viewMode='map'">
+                            </li>
+
+                            <li [class.active]="viewMode=='list'"> 
+                                <img src="assets/images/visa.png" (click)="viewMode='list'">
+                            </li>
+                        </ul>
+                        <!-- <div [class.active]="viewMode=='map'" class="paypal-method">
+                            <img src="assets/images/paypal-logo.png" (click)="viewMode='map'">
+                        </div>
+
+                        <div [class.active]="viewMode=='list'" class="visa-method">
+                            <img src="assets/images/visa.png" (click)="viewMode='list'">
+                        </div> -->
+                    </div>
+
+                    <div [ngSwitch]="viewMode">
+                        <div *ngSwitchCase="'map'">Map View Content</div>
+                        <div *ngSwitchCase="'list'">List View Content</div>
+                        <div *ngSwitchDefault>Otherwise</div>
+                      </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="header p-2 px-2 rounded mb-2 bg-dark">
+                        <h4 class="m-0 text-white">Details</h4>
+                    </div>
+                    <div class="d-flex justify-content-between px-1">
+                        <h4>Subtotal</h4>
+                        <h4 class="fw-bold">{{0 | currency: "EUR" : "symbol"}}</h4>
+                    </div>
+                    <div>
+                        <button class="btn btn-dark btn-lg w-100">Proceed</button>
+                    </div>
                 </div>
             </div>
         </div>
