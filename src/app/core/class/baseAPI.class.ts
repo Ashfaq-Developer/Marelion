@@ -35,11 +35,10 @@ export abstract class BaseAPIClass {
       }
     }
 
-    const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
+    const authHeaders = this.getAuthHeadersAsync(ignoreAuth);
     const mergedHeaders = {
       ...headers,
-      ...authHeaders,
-      companyId: String(environment.companyId)
+      ...authHeaders
     };
     return this.httpClient.get < TData > (this.baseUrl + url + queryString, {
       headers: mergedHeaders,
@@ -54,11 +53,10 @@ export abstract class BaseAPIClass {
     } = {},
     ignoreAuth: boolean = false) {
     try {
-      const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
+      const authHeaders = this.getAuthHeadersAsync(ignoreAuth);
       const mergedHeaders = {
         ...headers,
         ...authHeaders,
-        companyId: String(environment.companyId)
       };
       const httpResult = this.httpClient.post < TData > (this.baseUrl + url, data, {
         headers: mergedHeaders,
@@ -71,11 +69,10 @@ export abstract class BaseAPIClass {
 
   public putAsync < TData > (url: string, data: object = {}, headers: { [key: string]: any } = {}, ignoreAuth: boolean = false) {
     try {
-      const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
+      const authHeaders = this.getAuthHeadersAsync(ignoreAuth);
       const mergedHeaders = {
         ...headers,
-        ...authHeaders,
-        companyId: String(environment.companyId)
+        ...authHeaders
       };
       const httpResult = this.httpClient.put < TData > (this.baseUrl + url, data, {
         headers: mergedHeaders,
@@ -88,11 +85,10 @@ export abstract class BaseAPIClass {
 
   public deleteAsync <TData> (url: string, data: any = {}, headers: { [key: string]: any } = {}, ignoreAuth: boolean = false) {
     try {
-      const authHeaders = ignoreAuth ? {} : this.getAuthHeadersAsync();
+      const authHeaders = this.getAuthHeadersAsync(ignoreAuth);
       const mergedHeaders = {
         ...headers,
-        ...authHeaders,
-        companyId: String(environment.companyId)
+        ...authHeaders
       };
       let httpParams = new HttpParams();
       Object.keys(data).forEach(function (key) {
@@ -112,14 +108,14 @@ export abstract class BaseAPIClass {
     return `Bearer ${token}`;
   }
 
-  protected getAuthHeadersAsync() {
+  protected getAuthHeadersAsync(ignoreAuth: boolean) {
     let token = null;
     token = this.authService.getAccessToken();
     const headers: { [key: string]: string } = {
       'no-redirect': 'true',
       'auth-type': this.authService.getAuthType(),
       Authorization: token ? this.getAuthorizationHeader(token) : '',
-      'companyId': String(environment.companyId)
+      'Company-Id': String(environment.companyId)
     };
     return headers;
   }
