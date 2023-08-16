@@ -42,9 +42,13 @@ export class ProductsComponent extends AbstractBaseComponent {
       if(params && params.type == 'search') {
         this.pageTitle = '<span>Search</span>'+params.value;
         this.params = params;
-      } else if (params.type == 'category') {
+      } else if(params.type == 'category') {
         this.pageTitle = '<span>Category</span>'+params.name;
         this.params = params;
+      } else if(params.type == 'supplier') {
+        this.pageTitle = '<span>Auther</span>'+params.name;
+        this.params = params;
+
       } else {
         this.pageTitle = '<span>People’s Choice</span>Bestselling Books';
         this.params = {};
@@ -71,6 +75,10 @@ export class ProductsComponent extends AbstractBaseComponent {
         }
       } else if(this.params && this.params.type == 'category') {
         filter.categoryId = this.params.value;
+        const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+        this.products = response.data;
+      } else if(this.params && this.params.type == 'supplier') {
+        filter.supplierId = this.params.value;
         const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
         this.products = response.data;
       } else {

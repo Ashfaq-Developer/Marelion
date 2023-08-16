@@ -7,6 +7,8 @@ import { Product } from '../../models/product.model';
 import { GenericEvent } from '../../models/generic-event.model';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { ActivatedRoute, Params, Router } from '@angular/router';
+import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
+import { Category } from '../../models/catgory.model';
 declare const jQuery: any;
 
 @Component({
@@ -24,16 +26,14 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     private localStorageServce: LocalStorageService,
     private ApplicationEvent: ApplicationEvent,
     private router: Router,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private authenticationService: AuthenticationService
   ) {
     super();
   }
 
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe((params: Params) => {
-      console.log('====================================');
-      console.log(params);
-      console.log('====================================');
       this.setInputValue(params);
     })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
@@ -82,7 +82,7 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
   public get TotalAmount() {
     let totalAmount = 0;
     this.cartProducts.forEach((product: Product) => {
-      totalAmount = totalAmount + product.retailPrice;
+      totalAmount = totalAmount + (product.retailPrice * product.quantity);
     })
     return totalAmount;
   }
@@ -129,5 +129,17 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
         jQuery('#product-search-input').val('');
       }
     }
+  }
+
+  public goToCheckout() {
+    if(!this.authenticationService.isAuthenticated()) {
+      this.router.navigate(['/auth'], {queryParams: {message: 'Please log in to proceed to checkout.'}});
+    } else {
+      this.router.navigate(['/shop/checkout']);
+    }
+  }
+
+  public categoryGotoPage(category: Category) {
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
   }
 }

@@ -21,6 +21,7 @@ export abstract class AbstractBaseComponent implements OnDestroy {
     protected massIds: number[] = [];
     protected pageSize = 50;
     protected pageNumber = 1;
+    protected readonly taxPercentage: number = 19;
 
     constructor(
         public sanitizer?: DomSanitizer

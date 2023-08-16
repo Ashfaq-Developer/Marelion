@@ -1,3 +1,5 @@
+import { Product } from "./product.model"
+
 export interface CategoryPaginate{
     data: Category[]
     pageNumber: number
@@ -20,4 +22,5 @@ export interface CategoryPaginate{
     deletedAt: any
     updatedAt: string
     productsCount: number
+    products: Product[]
   }

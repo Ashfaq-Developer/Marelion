@@ -96,9 +96,14 @@ export class SingleProductComponent extends AbstractBaseComponent {
 	});
   }
 
-  public addToCart(product: Product) {
+  public addToCart(product_: Product) {
+    let quantityInput = jQuery('#quantity-'+product_.id);
+    let product = product_;
+    let button = jQuery('#product-'+product_.id);
+    if(quantityInput) {
+      product.quantity = Number(quantityInput.val());
+    }
     this.localStorageService.addTOCart(product);
-    let button = jQuery('#product-'+product.id);
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
   }
@@ -123,5 +128,9 @@ export class SingleProductComponent extends AbstractBaseComponent {
 
   public categoryGotoPage(category: Category) {
     this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
+  }
+
+  public supplierGotoPage(supplierId_: number, name_: string) {
+    this.router.navigate(['/products'], {queryParams: {type: 'supplier', value: supplierId_, name: name_}})
   }
 }

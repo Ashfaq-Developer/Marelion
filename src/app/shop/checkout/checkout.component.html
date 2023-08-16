@@ -74,28 +74,36 @@
                     </div>
                     <div class="methodes">
 
-                        <ul class="d-flex">
-                            <li [class.active]="viewMode=='map'">
-                                <img src="assets/images/paypal-logo.png" (click)="viewMode='map'">
+                        <ul class="d-flex tab-list">
+                            <li [class.active]="viewMode=='card'" class="tab-item p-3 rounded" (click)="viewMode='card'">
+                                <img src="assets/images/visa.png" (click)="viewMode='paypal'">
                             </li>
 
-                            <li [class.active]="viewMode=='list'"> 
-                                <img src="assets/images/visa.png" (click)="viewMode='list'">
+                            <li [class.active]="viewMode=='paypal'" class="tab-item p-3 rounded" (click)="viewMode='paypal'">
+                                <img src="assets/images/paypal-logo.png">
                             </li>
+
                         </ul>
-                        <!-- <div [class.active]="viewMode=='map'" class="paypal-method">
-                            <img src="assets/images/paypal-logo.png" (click)="viewMode='map'">
-                        </div>
 
-                        <div [class.active]="viewMode=='list'" class="visa-method">
-                            <img src="assets/images/visa.png" (click)="viewMode='list'">
-                        </div> -->
                     </div>
 
                     <div [ngSwitch]="viewMode">
-                        <div *ngSwitchCase="'map'">Map View Content</div>
-                        <div *ngSwitchCase="'list'">List View Content</div>
-                        <div *ngSwitchDefault>Otherwise</div>
+                        <div *ngSwitchCase="'card'" class="py-3">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <p class="mt-3">Thank you for choosing our products! To complete your purchase, please click the button below to proceed with the Card payment.</p>
+                                    <button class="tg-btn tg-active">Proceed to Pay</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngSwitchCase="'paypal'">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <p class="mt-3">Thank you for choosing our products! To complete your purchase, please click the button below to proceed with the PayPal payment.</p>
+                                    <button class="tg-btn tg-active">Proceed to Pay</button>
+                                </div>
+                            </div>
+                        </div>
                       </div>
                 </div>
 
@@ -105,10 +113,10 @@
                     </div>
                     <div class="d-flex justify-content-between px-1">
                         <h4>Subtotal</h4>
-                        <h4 class="fw-bold">{{0 | currency: "EUR" : "symbol"}}</h4>
+                        <h4 class="fw-bold">{{totalAmount | currency: "EUR" : "symbol"}}</h4>
                     </div>
                     <div>
-                        <button class="btn btn-dark btn-lg w-100">Proceed</button>
+                        <button class="tg-btn w-100">Proceed</button>
                     </div>
                 </div>
             </div>
