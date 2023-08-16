@@ -34,18 +34,11 @@
                                         <div class="tg-postbookcontent">
                                             <span class="tg-bookprice">
                                                 <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
-                                                <!-- <del>$27.20</del> -->
                                             </span>
-                                            <!-- <span class="tg-bookwriter">You save $4.02</span> -->
                                             <ul class="tg-delevrystock">
-                                                <li><i class="icon-rocket"></i><span>Free delivery worldwide</span></li>
-                                                <li><i class="icon-checkmark-circle"></i><span>Dispatch from the USA in 2 working days </span></li>
                                                 <li><i class="icon-store"></i><span>Status: <em>In Stock</em></span></li>
                                             </ul>
                                             <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product)">Add To Basket</a>
-                                            <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
-                                                <span>add to wishlist</span>
-                                            </a> -->
                                         </div>
                                     </div>
                                 </div>
@@ -66,31 +59,6 @@
                                         </div>
                                         <div class="tg-description">
                                             <p [innerHTML]="product.longDescription"></p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tg-aboutauthor">
-                                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                        <div class="tg-sectionhead">
-                                            <h2>About Author</h2>
-                                        </div>
-                                        <div class="tg-authorbox">
-                                            <figure class="tg-authorimg">
-                                                <img src="assets/images/author/imag-24.jpg" alt="image description">
-                                            </figure>
-                                            <div class="tg-authorinfo">
-                                                <div class="tg-authorhead">
-                                                    <div class="tg-leftarea">
-                                                        <div class="tg-authorname">
-                                                            <h2>{{product.supplier.name}}</h2>
-                                                            <span>Author Since: {{product.supplier.createdAt | date: 'MMM d, yyyy'}}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="tg-rightarea">
-                                                        <a class="tg-btn tg-active" href="javascript:;" (click)="supplierGotoPage(product.supplier.id, product.supplier.name)">View All Books</a>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
