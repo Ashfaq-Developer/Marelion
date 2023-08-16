@@ -4,13 +4,17 @@ import { CheckoutComponent } from './checkout/checkout.component';
 import { RouterModule } from '@angular/router';
 import { CartComponent } from './cart/cart.component';
 import { SharedModule } from '../shared/shared.module';
+import { ProfileComponent } from './profile/profile.component';
+import { AboutComponent } from './about/about.component';
 
 
 
 @NgModule({
   declarations: [
     CheckoutComponent,
-    CartComponent
+    CartComponent,
+    ProfileComponent,
+    AboutComponent
   ],
   imports: [
     CommonModule,

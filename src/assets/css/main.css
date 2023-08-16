@@ -1484,7 +1484,7 @@ li.menu-item-has-mega-menu { position: static; }
 	background-color: #0c131e;
 }
 .tg-btn:disabled {
-	background-color: #b22564b2;
+	background-color: #000000bb;
 	cursor:not-allowed;
 }
 .tg-slidercontent .tg-btns .tg-btn {
