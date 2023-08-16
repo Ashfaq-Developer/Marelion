@@ -66,18 +66,17 @@
                                         <div class="tab-content tg-themetabcontent">
                                             <div role="tabpanel" class="tab-pane" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
                                                 <ul *ngIf="group.categories.length > 0">
-                                                    <li *ngFor="let category of group.categories | slice:0:5;;">
+                                                    <li *ngFor="let category of group.categories | slice:0:5;">
                                                         <div class="tg-linkstitle">
                                                             <h2>{{category.name}}</h2>
                                                         </div>
                                                         <ul>
                                                             <li><a href="javascript:;">Veniam quis nostrud</a></li>
-                                                            <li><a href="javascript:;">Exercitation</a></li>
-                                                            <li><a href="javascript:;">Laboris nisi ut aliuip</a></li>
-                                                            <li><a href="javascript:;">Commodo conseat</a></li>
-                                                            <li><a href="javascript:;">Duis aute irure</a></li>
+                                                            <li><a href="javascript:;">nostrud</a></li>
+                                                            <li><a href="javascript:;">quis nostrud</a></li>
+                                                            <li><a href="javascript:;">nostrud</a></li>
                                                         </ul>
-                                                        <a class="tg-btnviewall" href="javascript:;">View All</a>
+                                                        <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)">View All</a>
                                                     </li>
                                                 </ul>
                                                 <div class="my-5 py-4" *ngIf="group.categories.length == 0">
@@ -135,7 +134,7 @@
                                         <span class="tg-subtotal">Subtotal: <strong>{{TotalAmount | currency: "EUR" : "symbol"}}</strong></span>
                                         <div class="tg-btns">
                                             <a class="tg-btn tg-active" href="javascript:;" [routerLink]="['/shop/cart']">View Cart</a>
-                                            <a class="tg-btn" href="javascript:;">Checkout</a>
+                                            <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>
                                         </div>
                                     </div>
                                 </div>

@@ -152,17 +152,30 @@ export class LocalStorageService {
 
   public addTOCart(product_: Product) {
     let product = product_;
-    product.quantity = 0;
+    product.quantity = 1;
     let cartItems = [];
     let cart = this.getItem('cart');
     if(cart) {
       cartItems = JSON.parse(cart);
-      cartItems.push(product);
-      this.setItem('cart', JSON.stringify(cartItems));
+      let isHasProduct = cartItems.find((product: Product) => {
+        if(product.id == product_.id) {
+          return product;
+        }
+      });
+      if(isHasProduct) {
+        cartItems.map((product: Product) => {
+          if(product.id == product_.id) {
+            product.quantity = product.quantity+1;
+          }
+          return product;
+        })
+      } else {
+        cartItems.push(product);
+      }
     }  else {
       cartItems.push(product);
-      this.setItem('cart', JSON.stringify(cartItems));
     }
+    this.setItem('cart', JSON.stringify(cartItems));
     return true;
   }
 }

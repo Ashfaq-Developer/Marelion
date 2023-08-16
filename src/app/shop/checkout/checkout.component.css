@@ -1,16 +1,17 @@
-.header,.payment{
-    background: #bbbbbb;
+.tab-list {
+    padding: 0px;
 }
-
-ul.paypal-method, .visa-method img{
-    width: 150px;
-}
-
-ul,li{
+.tab-list li{
     list-style: none;
     padding: 0px;
 }
 
-ul li img{
-    width: 150px;
+.tab-item img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.tab-item.active {
+    background: #212529;
 }

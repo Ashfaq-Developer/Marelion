@@ -42,15 +42,10 @@
                                                 <li><i class="icon-checkmark-circle"></i><span>Dispatch from the USA in 2 working days </span></li>
                                                 <li><i class="icon-store"></i><span>Status: <em>In Stock</em></span></li>
                                             </ul>
-                                            <div class="tg-quantityholder">
-                                                <em class="minus">-</em>
-                                                <input type="text" class="result" value="0" id="quantity" name="quantity">
-                                                <em class="plus">+</em>
-                                            </div>
                                             <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product)">Add To Basket</a>
-                                            <a class="tg-btnaddtowishlist" href="javascript:;">
+                                            <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
                                                 <span>add to wishlist</span>
-                                            </a>
+                                            </a> -->
                                         </div>
                                     </div>
                                 </div>
@@ -62,17 +57,7 @@
                                         <div class="tg-booktitle">
                                             <h3>{{product.name}}</h3>
                                         </div>
-                                        <span class="tg-bookwriter">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
-                                        <!-- <div class="tg-share">
-                                            <span>Share:</span>
-                                            <ul class="tg-socialicons">
-                                                <li class="tg-facebook"><a href="javascript:;"><i class="fa fa-facebook"></i></a></li>
-                                                <li class="tg-twitter"><a href="javascript:;"><i class="fa fa-twitter"></i></a></li>
-                                                <li class="tg-linkedin"><a href="javascript:;"><i class="fa fa-linkedin"></i></a></li>
-                                                <li class="tg-googleplus"><a href="javascript:;"><i class="fa fa-google-plus"></i></a></li>
-                                                <li class="tg-rss"><a href="javascript:;"><i class="fa fa-rss"></i></a></li>
-                                            </ul>
-                                        </div> -->
+                                        <span class="tg-bookwriter mt-3">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
                                         <div class="tg-description">
                                             <p [innerHTML]="product.description"></p>
                                         </div>
@@ -102,7 +87,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="tg-rightarea">
-                                                        <a class="tg-btn tg-active" href="javascript:;">View All Books</a>
+                                                        <a class="tg-btn tg-active" href="javascript:;" (click)="supplierGotoPage(product.supplier.id, product.supplier.name)">View All Books</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -134,7 +119,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="tg-sectionhead">
                         <h2><span>Related Products</span>You May Also Like</h2>
-                        <a class="tg-btn" href="javascript:;" [routerLink]="['/products']">View All</a>
+                        <a class="tg-btn" href="javascript:;" (click)="categoryGotoPage(product.category)">View All</a>
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -152,10 +137,10 @@
                                         <div class="tg-frontcover"><img src="assets/images/books/img-01.jpg" alt="image description"></div>
                                         <div class="tg-backcover"><img src="assets/images/books/img-01.jpg" alt="image description"></div>
                                     </div>
-                                    <a class="tg-btnaddtowishlist" href="javascript:;">
+                                    <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
                                         <i class="icon-heart"></i>
                                         <span>add to wishlist</span>
-                                    </a>
+                                    </a> -->
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <ul class="tg-bookscategories">
