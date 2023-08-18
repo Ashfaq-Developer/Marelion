@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { AuthenticationService } from '../authentication.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { LocalStorageService } from '../local-storage.service';
 declare const $: any;
 
 @Component({
@@ -16,15 +17,29 @@ export class LoginComponent extends AbstractBaseComponent{
   public currentTab = 'login-link';
   public loginForm!: FormGroup;
   public signupForm!: FormGroup;
+  public routeMessage: string | null = null;
+  public loginFaild: boolean = false;
+  public signupFaild: boolean = false;
 
   constructor (
     private authenticationService: AuthenticationService,
     private router: Router,
     private appDataService: ApplicationDataService,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private activatedRoute: ActivatedRoute,
   ) {super();}
 
   ngOnInit(): void {
+    if(this.authenticationService.isAuthenticated()) {
+      this.router.navigate(['/auth/profile'], {replaceUrl: true})
+    }
+    this.activatedRoute.queryParams.subscribe((params: any) => {
+      if(params.message) {
+        this.routeMessage = params.message;
+      } else {
+        this.routeMessage = null;
+      }
+    })
     this.initForm();
   }
 
@@ -44,9 +59,11 @@ export class LoginComponent extends AbstractBaseComponent{
         .subscribe({
           next: async () => {
             await this.appDataService.fetchAppDataAsync();
-            this.router.navigate([''], {
-              replaceUrl: true
-            });
+            if(this.routeMessage == 'Please log in to proceed to checkout.') {
+              location.href = '/shop/checkout';
+            } else {
+              location.href = '/';
+            }
             this.httpProcessEnd();
           },
           error: () => {
@@ -55,22 +72,26 @@ export class LoginComponent extends AbstractBaseComponent{
         });
     } catch (error) {
       this.httpProcessEnd();
+      this.loginFaild = true;
     }
   }
 
   private initForm() {
     this.ready = false;
-    this.loginForm = this.formBuilder.group({
-      Email: ['', [Validators.required]],
-      Password: ['', [Validators.required]]
-    });
-    this.signupForm = this.formBuilder.group({
-      FirstName: ['', [Validators.required]],
-      LastName: ['', [Validators.required]],
-      Email: ['', [Validators.required]],
-      Password: ['', [Validators.required]],
-      ConfirmationPassword: ['', [Validators.required]]
-    });
+    if(this.currentTab == 'login-link') {
+      this.loginForm = this.formBuilder.group({
+        Email: ['', [Validators.required]],
+        Password: ['', [Validators.required]]
+      });
+    } else {
+      this.signupForm = this.formBuilder.group({
+        FirstName: ['', [Validators.required]],
+        LastName: ['', [Validators.required]],
+        Email: ['', [Validators.required]],
+        Password: ['', [Validators.required]],
+        ConfirmationPassword: ['', [Validators.required]]
+      });
+    }
     this.ready = true;
   }
 
@@ -94,6 +115,7 @@ export class LoginComponent extends AbstractBaseComponent{
         });
     } catch (error) {
       this.httpProcessEnd();
+      this.signupFaild = true;
     }
   }
 }

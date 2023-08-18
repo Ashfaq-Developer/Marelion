@@ -22,5 +22,6 @@ export interface CategoryPaginate{
     deletedAt: any
     updatedAt: string
     productsCount: number
-    products: Product[]
+    products: Product[];
+    _Products: any[];
   }

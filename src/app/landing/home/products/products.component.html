@@ -35,6 +35,7 @@
                                                         <option value="8">8</option>
                                                         <option value="16">16</option>
                                                         <option value="20">20</option>
+                                                        <option value="">All</option>
                                                     </select>
                                                 </span>
                                             </div>
@@ -68,7 +69,6 @@
                                                 <h3><a href="javascript:void(0);" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 30}}</a></h3>
                                             </div>
                                             <!-- <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span> -->
-                                            <span class="tg-stars"><span></span></span>
                                             <span class="tg-bookprice">
                                                 <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
                                                 <!-- <del>$27.20</del> -->
@@ -92,7 +92,9 @@
                             </div>
                             <div class="tg-widgetcontent">
                                 <ul>
-                                    <li *ngFor="let category of categories"><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
+                                    <ng-container *ngFor="let category of categories">
+                                        <li *ngIf="category.productsCount > 0"><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
+                                    </ng-container>
                                 </ul>
                             </div>
                         </div>

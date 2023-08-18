@@ -9,6 +9,7 @@ import { ApplicationEvent } from 'src/app/core/service/application-event.service
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { Category } from '../../models/catgory.model';
+import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 declare const jQuery: any;
 
 @Component({
@@ -20,6 +21,7 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
 
   public groups: Group[] = [];
   public cartProducts: Product[] = [];
+  public currentUser: any = null;
 
   constructor(
     private sharedService: SharedService,
@@ -27,7 +29,8 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     private ApplicationEvent: ApplicationEvent,
     private router: Router,
     private activatedRoute: ActivatedRoute,
-    private authenticationService: AuthenticationService
+    private authenticationService: AuthenticationService,
+    private applicationDataSerivce: ApplicationDataService
   ) {
     super();
   }
@@ -37,6 +40,7 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
       this.setInputValue(params);
     })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
+    this.getCurrentUser();
     this.getGroups();
     this.getCart();
     this.initJs();
@@ -141,5 +145,11 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
 
   public categoryGotoPage(category: Category) {
     this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
+  }
+
+  private async getCurrentUser() {
+    if(this.authenticationService.isAuthenticated()) {
+      this.currentUser = await this.applicationDataSerivce.getUser();
+    }
   }
 }

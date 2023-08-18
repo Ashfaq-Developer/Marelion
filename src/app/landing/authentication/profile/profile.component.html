@@ -1,0 +1,63 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Profile</h1>
+                    <ol class="tg-breadcrumb">
+                        <li><a href="javascript:void(0);">home</a></li>
+                        <li class="tg-active">Profile</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-md-2 col-lg-3"></div>
+            <div class="col-sm-12 col-md-8 col-lg-6">
+                <div class="profile my-5 ">
+                    <form class="my-5" [formGroup]="profileForm" *ngIf="ready">
+                        <h2 class="text-center fw-bold mt-5 ">Details</h2>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-2">
+                                    <label  class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="First Name" formControlName="firstName">
+                                  </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="mb-2">
+                                    <label  class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="Last Name" formControlName="lastName">
+                                  </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="mb-2">
+                                    <label class="form-label">Email address <span class="text-danger">*</span></label>
+                                    <input type="email" class="form-control rounded-0" value="example@email.com" id="Email address" placeholder="Email address" formControlName="email">
+                                  </div>
+                            </div>
+
+                            <!-- <div class="col-sm-6 col-md-4">
+                                <div class="mb-2">
+                                    <label class="form-label">Mobile</label>
+                                    <input type="number" class="form-control rounded-0" id="Mobile" placeholder="Mobile">
+                                  </div>
+                            </div> -->
+
+                        </div>
+
+                        <div class="gap-3 col-12">
+                            <button class="tg-btn" type="button">Save Update</button>
+                            <button class="tg-btn bg-primary" type="button">CHANGE PASSWORD</button>
+                            <button class="tg-btn bg-danger" type="button" (click)="logout()">Logout</button>
+                          </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

@@ -101,7 +101,11 @@ export class ProductsComponent extends AbstractBaseComponent {
   }
 
   public applyFilter(event: any) {
-    this.filter.pageSize = event.target.value;
+    if(event.target.value != '') {
+      this.filter.pageSize = event.target.value;
+    } else {
+      this.filter.pageSize = 10000;
+    }
     this.getProducts();
   }
 

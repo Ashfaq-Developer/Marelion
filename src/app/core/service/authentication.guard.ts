@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { AuthenticationService } from 'src/app/authentication/authentication.service';
+import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class AuthenticationGuard implements CanActivate {
   constructor(
     private router: Router,
@@ -13,7 +13,7 @@ export class AuthenticationGuard implements CanActivate {
     if (this.authenticationService.isAuthenticated()) {
       return true;
     }
-    this.router.navigate(['/auth/sign-in'], {
+    this.router.navigate(['/auth'], {
       replaceUrl: true
     });
     return false;

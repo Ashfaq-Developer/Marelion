@@ -4,8 +4,7 @@ import { CheckoutComponent } from './checkout/checkout.component';
 import { RouterModule } from '@angular/router';
 import { CartComponent } from './cart/cart.component';
 import { SharedModule } from '../shared/shared.module';
-import { ProfileComponent } from './profile/profile.component';
-import { AboutComponent } from './about/about.component';
+import { AuthenticationGuard } from '../core/service/authentication.guard';
 
 
 
@@ -13,8 +12,6 @@ import { AboutComponent } from './about/about.component';
   declarations: [
     CheckoutComponent,
     CartComponent,
-    ProfileComponent,
-    AboutComponent
   ],
   imports: [
     CommonModule,
@@ -22,6 +19,7 @@ import { AboutComponent } from './about/about.component';
     RouterModule.forChild([
       {
         path: 'checkout',
+        canActivate: [AuthenticationGuard],
         component: CheckoutComponent
       },
       {

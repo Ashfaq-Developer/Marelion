@@ -1,3 +1,15 @@
 .tg-threecolumns .tg-logo{
     width: 250px;
 }
+
+.tg-contactinfo li{
+	width: 100%;
+	float: left;
+	padding: 0 0 0px !important;
+	line-height: inherit;
+	list-style-type: none;
+}
+
+.tg-widget.tg-widgetnavigation ul li {
+    padding: 5px 0 5px 15px;
+}

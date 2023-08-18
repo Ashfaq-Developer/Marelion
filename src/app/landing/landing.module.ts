@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { LandingWrapperComponent } from './landing-wrapper/landing-wrapper.component';
 import { SharedModule } from '../shared/shared.module';
 import { ContactComponent } from './contact/contact.component';
+import { AboutComponent } from './authentication/about/about.component';
 
 
 
 @NgModule({
-  declarations: [LandingWrapperComponent, ContactComponent],
+  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent],
   imports: [
     CommonModule,
     SharedModule,
@@ -20,6 +21,14 @@ import { ContactComponent } from './contact/contact.component';
       {
         path: 'auth',
         loadChildren: () => import('./authentication/authentication.module').then(m => m.AuthenticationModule)
+      },
+      {
+        path: 'contact',
+        component: ContactComponent
+      },
+      {
+        path: 'about',
+        component: AboutComponent
       }
     ])
   ],

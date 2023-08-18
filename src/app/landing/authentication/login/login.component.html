@@ -9,14 +9,16 @@
                 <div class="card-body">
                     <h3>Login</h3>
                     <form [formGroup]="loginForm" *ngIf="ready">
-                        <div class="form-group">
-                            <label for="Email">Email</label>
+                        <div class="alert alert-warning" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
+                        <div class="alert alert-danger" role="alert" *ngIf="loginFaild">Email or Password Incorrect</div>
+                        <div class="form-group mb-2">
+                            <label class="mb-0" for="Email">Email <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'Email'" [control]="loginForm.controls['Email']">
                             <input type="email" id="Email" class="form-control" formControlName="Email">
                             </app-form-error-wrapper>
                         </div>
-                        <div class="form-group">
-                            <label for="Password">Password</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0" for="Password">Password <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'Password'" [control]="loginForm.controls['Password']">
                                 <input type="password" class="form-control" id="Password" formControlName="Password">
                             </app-form-error-wrapper>
@@ -28,35 +30,36 @@
                 </div>
             </div>
             <div class="card" style="max-width: 50rem;" *ngSwitchCase="'signup-link'">
-                <div class="card-body">
+                <div class="card-body" *ngIf="currentTab == 'signup-link'">
                     <h3>Signup</h3>
+                    <div class="alert alert-danger" role="alert" *ngIf="signupFaild ">Email already exists.</div>
                     <form [formGroup]="signupForm" *ngIf="ready">
-                        <div class="form-group">
-                            <label>First Name</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0">First Name <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'First Name'" [control]="loginForm.controls['FirstName']">
                             <input type="text" class="form-control" formControlName="FirstName">
                             </app-form-error-wrapper>
                         </div>
-                        <div class="form-group">
-                            <label>Last Name</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0">Last Name <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'LastName'" [control]="loginForm.controls['LastName']">
                                 <input type="text" class="form-control" formControlName="LastName">
                             </app-form-error-wrapper>
                         </div>
-                        <div class="form-group">
-                            <label>Email</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0">Email <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'Email'" [control]="loginForm.controls['Email']">
                                 <input type="email" class="form-control" formControlName="Email">
                             </app-form-error-wrapper>
                         </div>
-                        <div class="form-group">
-                            <label>Password</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0">Password <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'Password'" [control]="loginForm.controls['Password']">
                                 <input type="password" class="form-control" formControlName="Password">
                             </app-form-error-wrapper>
                         </div>
-                        <div class="form-group">
-                            <label>Confirm Password</label>
+                        <div class="form-group mb-2">
+                            <label class="mb-0">Confirm Password <span class="text-danger">*</span></label>
                             <app-form-error-wrapper [controlName]="'ConfirmationPassword'" [control]="loginForm.controls['ConfirmationPassword']">
                                 <input type="password" class="form-control" formControlName="ConfirmationPassword">
                             </app-form-error-wrapper>

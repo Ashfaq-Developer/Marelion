@@ -13,7 +13,7 @@ export interface Group {
     numberOfCategories: number
     numberOfProducts: number
     hasChildren: any
-    categories: Category[]
+    _Categories: Category[]
     products: any
 }
 

@@ -15,7 +15,7 @@
                         <div class="tg-userlogin">
                             <!-- <figure><a href="javascript:;"><img src="assets/images/users/img-01.jpg" alt="image description"></a></figure> -->
                             <!-- <span>Hi, Melonie</span> -->
-                            <span>Login</span>
+                            <span>{{ currentUser? currentUser.firstName+' '+currentUser.lastName : 'Login'}}</span>
                         </div>
                     </a>
                 </div>
@@ -65,21 +65,18 @@
                                         </ul>
                                         <div class="tab-content tg-themetabcontent">
                                             <div role="tabpanel" class="tab-pane" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
-                                                <ul *ngIf="group.categories.length > 0">
-                                                    <li *ngFor="let category of group.categories | slice:0:5;">
+                                                <ul *ngIf="group._Categories.length > 0">
+                                                    <li *ngFor="let category of group._Categories | slice:0:5;">
                                                         <div class="tg-linkstitle">
                                                             <h2>{{category.name}}</h2>
                                                         </div>
                                                         <ul>
-                                                            <li><a href="javascript:;">Veniam quis nostrud</a></li>
-                                                            <li><a href="javascript:;">nostrud</a></li>
-                                                            <li><a href="javascript:;">quis nostrud</a></li>
-                                                            <li><a href="javascript:;">nostrud</a></li>
+                                                            <li><a href="javascript:;" [routerLink]="['/single-product/'+product.id]" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 15}}</a></li>
                                                         </ul>
                                                         <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)">View All</a>
                                                     </li>
                                                 </ul>
-                                                <div class="my-5 py-4" *ngIf="group.categories.length == 0">
+                                                <div class="my-5 py-4" *ngIf="group._Categories.length == 0">
                                                     <h3 class="text-muted text-center">Not any category</h3>
                                                 </div>
                                                 <ul>
@@ -118,7 +115,7 @@
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts">
                                         <div class="tg-minicarproduct">
                                             <figure>
-                                                <img src="assets/images/products/img-01.jpg" alt="image description">
+                                                <img src="assets/images/products/img-02.jpg" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">
                                                 <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product.name}}</a></h5>

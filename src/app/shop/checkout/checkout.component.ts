@@ -26,12 +26,6 @@ export class CheckoutComponent extends AbstractBaseComponent{
 
   ngOnInit() {
     this.getCart();
-    if(!this.authneticationService.isAuthenticated()) {
-      this.router.navigate(['/']);
-    }
-    if(this.cartProducts.length == 0) {
-      this.router.navigate(['/']);
-    }
   }
 
   private getCart() {

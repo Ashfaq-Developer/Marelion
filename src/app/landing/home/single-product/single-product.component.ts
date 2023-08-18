@@ -133,4 +133,8 @@ export class SingleProductComponent extends AbstractBaseComponent {
   public supplierGotoPage(supplierId_: number, name_: string) {
     this.router.navigate(['/products'], {queryParams: {type: 'supplier', value: supplierId_, name: name_}})
   }
+
+  public goBack() {
+    history.back();
+  }
 }
