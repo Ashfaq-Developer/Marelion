@@ -75,7 +75,7 @@ export class SingleProductComponent extends AbstractBaseComponent {
   initRelatiedProductSlider() {
     jQuery('#tg-relatedproductslider').owlCarousel({
 		nav: true,
-		loop: true,
+		loop: false,
 		margin: 30,
 		dots: true,
 		navText: [

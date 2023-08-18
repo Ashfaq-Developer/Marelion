@@ -22,7 +22,7 @@ export class ProductsComponent extends AbstractBaseComponent {
     pageNumber: 1
   }
   public products: Product[] = [];
-  public pageTitle: string = '<span>People’s Choice</span>Bestselling Books';
+  public pageTitle: string = '<span>All</span>Items';
   public params: any = {};
   public message: string = 'Products not found';
   public categories: Category[] = [];
@@ -50,7 +50,7 @@ export class ProductsComponent extends AbstractBaseComponent {
         this.params = params;
 
       } else {
-        this.pageTitle = '<span>People’s Choice</span>Bestselling Books';
+        this.pageTitle = '<span>All</span>Items';
         this.params = {};
       }
       this.getProducts();

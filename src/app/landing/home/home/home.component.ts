@@ -55,7 +55,7 @@ export class HomeComponent extends AbstractBaseComponent{
     var _tg_bestsellingbooksslider = jQuery('#tg-bestsellingbooksslider');
 	  _tg_bestsellingbooksslider.owlCarousel({
       nav: true,
-      loop: true,
+      loop: false,
       margin: 30,
       dots: true,
       navText: [

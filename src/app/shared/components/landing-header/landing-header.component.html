@@ -6,7 +6,7 @@
                     <ul class="tg-addnav">
                         <li>
                             <a href="javascript:;" [routerLink]="['/contact']">
-                                <i class="icon-envelope"></i>
+                                <i class="fa-solid fa-envelope"></i>
                                 <em>Contact</em>
                             </a>
                         </li>
@@ -108,14 +108,14 @@
                             <div class="dropdown tg-themedropdown tg-minicartdropdown">
                                 <a href="javascript:;" id="tg-minicart" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="tg-themebadge" *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
-                                    <i class="icon-cart"></i>
+                                    <i class="fa-solid fa-cart-shopping"></i>
                                 </a>
                                 <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-minicart">
                                     <div *ngIf="cartProducts.length == 0" class="tg-description"><p>No products were added to the cart!</p></div>
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts">
                                         <div class="tg-minicarproduct">
                                             <figure>
-                                                <img src="assets/images/products/img-02.jpg" alt="image description">
+                                                <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">
                                                 <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product.name}}</a></h5>
