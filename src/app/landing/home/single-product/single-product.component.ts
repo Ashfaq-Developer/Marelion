@@ -127,8 +127,8 @@ export class SingleProductComponent extends AbstractBaseComponent {
     }
   }
 
-  public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
+  public categoryGotoPage(categoryId: number, categoryName: string) {
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: categoryId, name: categoryName}})
   }
 
   public supplierGotoPage(supplierId_: number, name_: string) {
