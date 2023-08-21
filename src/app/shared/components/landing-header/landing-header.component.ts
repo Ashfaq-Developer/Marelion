@@ -43,7 +43,9 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     this.getCurrentUser();
     this.getGroups();
     this.getCart();
-    this.initJs();
+    setTimeout(() => {
+      this.initJs();
+    }, 500);
   }
 
   private async getGroups() {
@@ -51,8 +53,6 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
       this.loadingStart();
       const response: GroupPaginate = await this.sharedService.getGroupsAsync();
       this.groups = response.data;
-      console.log(response);
-
       this.loadingFinished();
     } catch (error) {
     }
@@ -92,9 +92,10 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
   }
 
   private initJs() {
-    jQuery('.tg-themetabnav > li > a').hover(function(obj: any) {
+    jQuery('.tg-themetabnav > li > a').hover( function (obj: any) {
       jQuery(obj).tab('show');
     });
+
     /*--------------------------------------
         SCROLL TO TOP
     --------------------------------------*/
@@ -103,17 +104,13 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
       var _scrollUp = jQuery('html, body');
       _scrollUp.animate({ scrollTop: 0 }, 'slow');
     })
-    /* -------------------------------------
-        COLLAPSE MENU SMALL DEVICES
-    -------------------------------------- */
-    function collapseMenu(){
-      jQuery('.menu-item-has-children, .menu-item-has-mega-menu').prepend('<span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>');
-      jQuery('.menu-item-has-children span, .menu-item-has-mega-menu span').on('click', function(obj: any) {
-        jQuery(obj).next().next().slideToggle(300);
-        jQuery(obj).parent('.menu-item-has-children, .menu-item-has-mega-menu').toggleClass('tg-open');
-      });
-    }
-    collapseMenu();
+
+
+    jQuery('.menu-item-has-children, .menu-item-has-mega-menu').prepend('<span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>');
+    jQuery('.menu-item-has-children .tg-dropdowarrow, .menu-item-has-mega-menu .tg-dropdowarrow').on('click', function() {
+			jQuery('.menu-item-has-children .tg-dropdowarrow').next().next().slideToggle(300);
+			jQuery('.menu-item-has-children .tg-dropdowarrow').parent('.menu-item-has-children, .menu-item-has-mega-menu').toggleClass('tg-open');
+		});
   }
 
   public searchProduct() {
