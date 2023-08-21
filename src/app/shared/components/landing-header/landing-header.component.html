@@ -70,10 +70,11 @@
                                                         <div class="tg-linkstitle">
                                                             <h2>{{category.name}}</h2>
                                                         </div>
-                                                        <ul>
-                                                            <li><a href="javascript:;" [routerLink]="['/single-product/'+product.id]" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 15}}</a></li>
+                                                        <ul *ngIf="category._Products.length > 0">
+                                                            <li><a href="javascript:;" (click)="goToProduct(product.id)" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 15}}</a></li>
                                                         </ul>
-                                                        <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)">View All</a>
+                                                        <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)" *ngIf="category._Products.length > 0">View All</a>
+                                                        <p *ngIf="category._Products.length == 0" class="text-muted text-center">Not Product</p>
                                                     </li>
                                                 </ul>
                                                 <div class="my-5 py-4" *ngIf="group._Categories.length == 0">
@@ -96,11 +97,11 @@
                                     </div>
                                 </li>
                                 <li [routerLinkActive]="['current-menu-item']">
-                                    <a href="javascript:;" [routerLink]="['/home']">Home</a>
+                                    <a href="javascript:;" [routerLink]="['/home']" (click)="hideMobileMenu()">Home</a>
 
                                 </li>
-                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;" [routerLink]="['/about']">About Us</a></li>
-                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;"  [routerLink]="['/contact']">Contact</a></li>
+                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;" [routerLink]="['/about']" (click)="hideMobileMenu()">About Us</a></li>
+                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;"  [routerLink]="['/contact']" (click)="hideMobileMenu()">Contact</a></li>
                             </ul>
                             </div>
                         </nav>

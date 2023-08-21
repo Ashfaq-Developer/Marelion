@@ -8,7 +8,7 @@
 }
 
 .mega-menu .tg-themetabnav {
-    height: 490px;
+    max-height: 490px;
 	overflow-y: auto;
 	padding: 0px;
 }
@@ -61,4 +61,8 @@
 
 .tg-logo {
     padding: 0px;
+}
+
+ul li {
+    vertical-align: top !important;
 }

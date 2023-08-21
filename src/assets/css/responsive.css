@@ -33,7 +33,7 @@
 		font-size: 35px;
 		line-height: 40px;
 	}
-	
+
 	.tg-featureditmcontent .tg-bookprice ins{
 		font-size:30px;
 		line-height:30px;
@@ -284,7 +284,7 @@
 	}
 	.tg-childcomment {padding: 0 0 0 50px;}
 	.tg-map {
-		height: 450px;
+		height: auto;
 		margin:0 0 30px;
 	}
 	.tg-aboutus{display:block;}

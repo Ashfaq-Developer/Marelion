@@ -7,7 +7,7 @@ jQuery(document).on('ready', function() {
 		jQuery(this).tab('show');
 	});
 	/*--------------------------------------
-			SCROLL TO TOP					
+			SCROLL TO TOP
 	--------------------------------------*/
 	var _tg_btnscrolltop = jQuery("#tg-btnbacktotop");
 	_tg_btnscrolltop.on('click', function(){
@@ -26,7 +26,7 @@ jQuery(document).on('ready', function() {
 	}
 	collapseMenu();
 	/*--------------------------------------
-			HOME SLIDER						
+			HOME SLIDER
 	--------------------------------------*/
 	var _tg_homeslider = jQuery('#tg-homeslider');
 	_tg_homeslider.owlCarousel({
@@ -36,8 +36,8 @@ jQuery(document).on('ready', function() {
 		dots: true,
 		autoplay:false,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -45,7 +45,7 @@ jQuery(document).on('ready', function() {
 				],
 	});
 	/*--------------------------------------
-			BEST BOOK SLIDER				
+			BEST BOOK SLIDER
 	--------------------------------------*/
 	var _tg_bestsellingbooksslider = jQuery('#tg-bestsellingbooksslider');
 	_tg_bestsellingbooksslider.owlCarousel({
@@ -54,8 +54,8 @@ jQuery(document).on('ready', function() {
 		margin: 30,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -70,7 +70,7 @@ jQuery(document).on('ready', function() {
 		}
 	});
 	/*--------------------------------------
-			RELATED PRODUCT SLIDER			
+			RELATED PRODUCT SLIDER
 	--------------------------------------*/
 	var _tg_relatedproductslider = jQuery('#tg-relatedproductslider');
 	_tg_relatedproductslider.owlCarousel({
@@ -79,8 +79,8 @@ jQuery(document).on('ready', function() {
 		margin: 30,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -100,7 +100,7 @@ jQuery(document).on('ready', function() {
 	try {
 		var _tg_collectioncounters = jQuery('#tg-collectioncounters');
 		_tg_collectioncounters.appear(function () {
-			
+
 			var _tg_collectioncounter = jQuery('.tg-collectioncounter h3');
 			_tg_collectioncounter.countTo({
 				formatter: function (value, options) {
@@ -110,7 +110,7 @@ jQuery(document).on('ready', function() {
 		});
 	} catch (err) {}
 	/*--------------------------------------
-			PICKED BY AUTHOR SLIDER			
+			PICKED BY AUTHOR SLIDER
 	--------------------------------------*/
 	var _tg_pickedbyauthorslider = jQuery('#tg-pickedbyauthorslider');
 	_tg_pickedbyauthorslider.owlCarousel({
@@ -118,8 +118,8 @@ jQuery(document).on('ready', function() {
 		loop: true,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -132,7 +132,7 @@ jQuery(document).on('ready', function() {
 		}
 	});
 	/*--------------------------------------
-			TESTIMONIALS SLIDER				
+			TESTIMONIALS SLIDER
 	--------------------------------------*/
 	var _tg_testimonialsslider = jQuery('#tg-testimonialsslider');
 	_tg_testimonialsslider.owlCarousel({
@@ -141,8 +141,8 @@ jQuery(document).on('ready', function() {
 		loop: true,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -150,7 +150,7 @@ jQuery(document).on('ready', function() {
 				],
 	});
 	/*--------------------------------------
-			PICKED BY AUTHOR SLIDER			
+			PICKED BY AUTHOR SLIDER
 	--------------------------------------*/
 	var _tg_authorsslider = jQuery('#tg-authorsslider');
 	_tg_authorsslider.owlCarousel({
@@ -158,8 +158,8 @@ jQuery(document).on('ready', function() {
 		loop: true,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -173,7 +173,7 @@ jQuery(document).on('ready', function() {
 		}
 	});
 	/*--------------------------------------
-			TEAMS SLIDER					
+			TEAMS SLIDER
 	--------------------------------------*/
 	var _tg_teamsslider = jQuery('#tg-teamsslider');
 	_tg_teamsslider.owlCarousel({
@@ -181,8 +181,8 @@ jQuery(document).on('ready', function() {
 		loop: true,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -195,7 +195,7 @@ jQuery(document).on('ready', function() {
 		}
 	});
 	/*--------------------------------------
-			NEWS AND ARTICLE SLIDER			
+			NEWS AND ARTICLE SLIDER
 	--------------------------------------*/
 	var _tg_postslider = jQuery('#tg-postslider');
 	_tg_postslider.owlCarousel({
@@ -203,8 +203,8 @@ jQuery(document).on('ready', function() {
 		loop: true,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -218,7 +218,7 @@ jQuery(document).on('ready', function() {
 		}
 	});
 	/*--------------------------------------
-			HOME SLIDER						
+			HOME SLIDER
 	--------------------------------------*/
 	var _tg_successslider = jQuery('#tg-successslider');
 	_tg_successslider.owlCarousel({
@@ -228,8 +228,8 @@ jQuery(document).on('ready', function() {
 		dots: true,
 		autoplay:false,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',

@@ -141,12 +141,23 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
   }
 
   public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}});
+    this.hideMobileMenu();
   }
 
   private async getCurrentUser() {
     if(this.authenticationService.isAuthenticated()) {
       this.currentUser = await this.applicationDataSerivce.getUser();
     }
+  }
+
+  public goToProduct(productId: number) {
+    this.router.navigate(['/single-product/'+productId], {replaceUrl: true});
+    this.hideMobileMenu();
+  }
+
+  public hideMobileMenu() {
+    jQuery('#tg-navigation').removeClass('in');
+    jQuery('#tg-navigation').attr('aria-expanded', 'false');
   }
 }

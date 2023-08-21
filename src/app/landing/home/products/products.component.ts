@@ -98,6 +98,7 @@ export class ProductsComponent extends AbstractBaseComponent {
     let button = $('#product-'+product.id + '> em');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
+    button.css({ 'font-size': '11px' });
   }
 
   public applyFilter(event: any) {

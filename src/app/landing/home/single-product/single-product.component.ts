@@ -79,8 +79,8 @@ export class SingleProductComponent extends AbstractBaseComponent {
 		margin: 30,
 		dots: true,
 		navText: [
-					'<i class="icon-chevron-left"></i>',
-					'<i class="icon-chevron-right"></i>'
+					'<i class="fa-solid fa-arrow-left"></i>',
+					'<i class="fa-solid fa-arrow-right"></i>'
 				],
 		navClass: [
 					'owl-prev tg-btnround tg-btnprev',
@@ -106,6 +106,7 @@ export class SingleProductComponent extends AbstractBaseComponent {
     this.localStorageService.addTOCart(product);
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
+    button.css({ 'font-size': '11px' });
   }
 
   public async getCategories() {

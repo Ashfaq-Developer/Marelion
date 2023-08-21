@@ -6,3 +6,7 @@
 input {
     text-transform: none !important;
 }
+
+.dropdown-backdrop {
+    z-index: 0 !important;
+}
