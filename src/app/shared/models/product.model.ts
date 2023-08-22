@@ -61,8 +61,9 @@ export interface ProductPaginate {
     productModifiers: any
     productTranslation: any
     productMetaData: any
-    masterStock: number,
+    masterStock: number
     quantity: number
+    productImages: ProductImage[]
   }
 
   export interface Supplier {
@@ -82,4 +83,16 @@ export interface ProductPaginate {
     deletedAt: any
     updatedAt: string
     hasChildren: any
+  }
+
+
+  export interface ProductImage {
+    id: number
+    name: string
+    title: string
+    productId: number
+    image: string
+    extension: string
+    createdAt: string
+    updatedAt: string
   }

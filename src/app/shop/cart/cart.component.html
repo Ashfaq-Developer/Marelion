@@ -38,7 +38,11 @@
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let product of cartProducts">
-                                                <td width="100">
+                                                <td width="100" *ngIf="product.productImages">
+                                                    <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" class="product-cart-image" alt="">
+                                                    <img src="https://placehold.co/375x530" *ngIf="product.productImages.length == 0" class="product-cart-image" alt="">
+                                                </td>
+                                                <td width="100" *ngIf="!product.productImages">
                                                     <img src="https://placehold.co/375x530" class="product-cart-image" alt="">
                                                 </td>
                                                  <td class="text-left">

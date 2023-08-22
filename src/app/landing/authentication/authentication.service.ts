@@ -117,7 +117,7 @@ export class AuthenticationService {
   }
 
   public signup(payload: any): Observable<Credentials> {
-    const headers: { [key: string]: string; } = { 'no-redirect': 'true', 'X-Forwarded-For': '127.0.0.1' };
+    const headers: { [key: string]: string; } = { 'no-redirect': 'true', 'X-Forwarded-For': '127.0.0.1', 'Company-Id': '1' };
     return this.httpClient
       .post<Credentials>(this.baseUrl + this.URL_SIGNUP, payload, {
         headers: headers,

@@ -30,7 +30,10 @@
                             <div class="row" *ngIf="!loading && product">
                                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
                                     <div class="tg-postbook">
-                                        <figure class="tg-featureimg"><img src="https://placehold.co/375x530" alt="image description"></figure>
+                                        <figure class="tg-featureimg">
+                                            <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
+                                            <img src="https://placehold.co/375x530" *ngIf="product.productImages.length == 0" alt="image description">
+                                        </figure>
                                         <div class="tg-postbookcontent">
                                             <span class="tg-bookprice">
                                                 <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
@@ -78,19 +81,21 @@
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="w-100" *ngIf="loading">
+                    <div class="w-100" *ngIf="secondLoading">
                         <h2 class="text-center text-muted">Loading...</h2>
                     </div>
-                    <div class="w-100" *ngIf="loading && products.length == 0">
+                    <div class="w-100" *ngIf="!secondLoading && products.length == 0">
                         <h2 class="text-center text-muted">Not related product found</h2>
                     </div>
-                    <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel" *ngIf="!loading && products.length > 0">
+                    <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel" *ngIf="!secondLoading && products.length > 0">
                         <div class="item" *ngFor="let product of products">
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
                                     <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img src="https://placehold.co/375x530" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="https://placehold.co/375x530" alt="image description"></div>
+                                        <div class="tg-frontcover"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
+                                        <div class="tg-frontcover"><img src="https://placehold.co/375x470" *ngIf="product.productImages.length == 0" alt="image description"></div>
+                                        <div class="tg-backcover"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
+                                        <div class="tg-backcover"><img src="https://placehold.co/375x470" *ngIf="product.productImages.length == 0" alt="image description"></div>
                                     </div>
                                     <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
                                         <i class="icon-heart"></i>

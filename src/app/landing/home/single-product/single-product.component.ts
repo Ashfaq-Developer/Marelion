@@ -33,7 +33,6 @@ export class SingleProductComponent extends AbstractBaseComponent {
   ngOnInit() {
     this.activatedRoute.params.subscribe((params: any) => {
       this.getProduct(params.id);
-      this.getCategories();
     });
   }
 
@@ -107,24 +106,6 @@ export class SingleProductComponent extends AbstractBaseComponent {
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
     button.css({ 'font-size': '11px' });
-  }
-
-  public async getCategories() {
-    try {
-      this.secondLoadingStart();
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 30
-      }
-      const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
-      this.categories = response.data;
-      this.secondLoadingFinished();
-    } catch (error) {
-      this.secondLoadingFinished();
-      console.log('====================================');
-      console.log(error);
-      console.log('====================================');
-    }
   }
 
   public categoryGotoPage(categoryId: number, categoryName: string) {

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Product } from 'src/app/shared/models/product.model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 
 function createCookie(name: any, value: any, days: any) {
   let date: any, expires;
@@ -73,7 +74,9 @@ function getSessionName() {
 export class LocalStorageService {
   localStorage: any;
   sessionStorage: any;
-  constructor() {
+  constructor(
+    private alertService: AlertService
+  ) {
     try {
       // Test webstorage existence.
       if (!window.localStorage || !window.sessionStorage) {
@@ -176,6 +179,7 @@ export class LocalStorageService {
       cartItems.push(product);
     }
     this.setItem('cart', JSON.stringify(cartItems));
+    this.alertService.sucessMessage('', 'Product added into cart.');
     return true;
   }
 }

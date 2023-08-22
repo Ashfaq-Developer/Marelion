@@ -1,0 +1,22 @@
+import { Injectable } from "@angular/core";
+import Swal, { SweetAlertIcon } from "sweetalert2";
+
+
+@Injectable({providedIn: 'root'})
+export class AlertService {
+
+    constructor () {
+    }
+
+    public sucessMessage(title: string = '', message: string) {
+        let icon: SweetAlertIcon = 'success';
+        let timer: number = 4000;
+        return Swal.fire({
+            title,
+            text: message,
+            icon,
+            timer,
+            showConfirmButton: false,
+          });
+    }
+}

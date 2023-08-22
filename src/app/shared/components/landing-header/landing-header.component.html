@@ -65,8 +65,8 @@
                                         </ul>
                                         <div class="tab-content tg-themetabcontent">
                                             <div role="tabpanel" class="tab-pane" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
-                                                <ul *ngIf="group._Categories.length > 0">
-                                                    <li *ngFor="let category of group._Categories | slice:0:5;">
+                                                <ul *ngIf="group?._Categories != []">
+                                                    <li *ngFor="let category of group?._Categories | slice:0:5;">
                                                         <div class="tg-linkstitle">
                                                             <h2>{{category.name}}</h2>
                                                         </div>
@@ -74,10 +74,10 @@
                                                             <li><a href="javascript:;" (click)="goToProduct(product.id)" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 15}}</a></li>
                                                         </ul>
                                                         <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)" *ngIf="category._Products.length > 0">View All</a>
-                                                        <p *ngIf="category._Products.length == 0" class="text-muted text-center">Not Product</p>
+                                                        <p *ngIf="category?._Products == []" class="text-muted text-center">Not Product</p>
                                                     </li>
                                                 </ul>
-                                                <div class="my-5 py-4" *ngIf="group._Categories.length == 0">
+                                                <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">
                                                     <h3 class="text-muted text-center">Not any category</h3>
                                                 </div>
                                                 <ul>
@@ -115,7 +115,11 @@
                                     <div *ngIf="cartProducts.length == 0" class="tg-description"><p>No products were added to the cart!</p></div>
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts">
                                         <div class="tg-minicarproduct">
-                                            <figure>
+                                            <figure *ngIf="product.productImages">
+                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
+                                                <img src="https://placehold.co/70x70" *ngIf="product.productImages.length == 0" alt="image description">
+                                            </figure>
+                                            <figure *ngIf="!product.productImages">
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">

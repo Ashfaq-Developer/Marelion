@@ -5,6 +5,7 @@ import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
+import { AlertService } from 'src/app/shared/services/alert.service';
 declare const jQuery: any;
 declare const $: any;
 

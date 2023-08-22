@@ -51,11 +51,11 @@ export abstract class AbstractBaseComponent implements OnDestroy {
     }
 
     protected secondLoadingStart() {
-        this.loading = true;
+        this.secondLoading = true;
     }
 
     protected secondLoadingFinished() {
-        this.loading = false;
+        this.secondLoading = false;
     }
 
     public pagination: any = {

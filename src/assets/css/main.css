@@ -141,7 +141,7 @@ textarea.form-control{
 .form-control:-moz-placeholder { color: #666; } /* Mozilla Firefox 4 to 18 */
 .form-control::-moz-placeholder { color: #666; } /* Mozilla Firefox 19+ */
 .form-control:-ms-input-placeholder { color: #666; } /* Internet Explorer 10-11 */
-.form-control::-ms-input-placeholder { color:#66; } /* Microsoft Edge */
+.form-control::-ms-input-placeholder { color:#6696; } /* Microsoft Edge */
 input:focus,
 .select select:focus,
 .form-control:focus {
@@ -1705,9 +1705,16 @@ li.menu-item-has-mega-menu { position: static; }
 .tg-featureimg {
 	margin: 0;
 	width: 100%;
+	min-height: 260px;
 	float: left;
 	overflow: hidden;
 	position: relative;
+}
+.product-image {
+	width: 100% !important;
+	max-height: 530px !important;
+	min-height: 240px !important;
+	object-fit: contain;
 }
 .tg-bookimg{
 	width: 100%;
@@ -1719,6 +1726,7 @@ li.menu-item-has-mega-menu { position: static; }
 	width: 100%;
 	float: left;
 	position: relative;
+	background-color: #F2F2F2;
 }
 .tg-frontcover:before{
 	top: 0;
@@ -1752,7 +1760,7 @@ li.menu-item-has-mega-menu { position: static; }
 	width: 100%;
 	height: 96%;
 	overflow: hidden;
-	background: #000;
+	background-color: #F3F3F3;
 	position: absolute;
 }
 .tg-backcover img {
@@ -1779,7 +1787,7 @@ li.menu-item-has-mega-menu { position: static; }
 	height: auto;
 	display: block;
 }
-.tg-postbook:hover .tg-featureimg { padding: 9px 13px 9px 0; }
+.tg-postbook:hover .tg-featureimg { padding: 9px 13px 9px 0;}
 .tg-postbook:hover .tg-bookimg {
 	-webkit-transform-style: preserve-3d;
 	-moz-transform-style: preserve-3d;
@@ -3961,7 +3969,7 @@ blockquote .tg-bookwriter{
 	width:100%;
 	float:left;
 }
-.tg-relatedbooks .tg-postbook:hover .tg-featureimg {padding: 9px 13px 9px 0;}
+.tg-relatedbooks .tg-postbook:hover .tg-featureimg {padding: 9px 13px 9px 0; min-height: 240px}
 .tg-relatedbooks .tg-postbook .tg-featureimg{
 	padding:0;
 	background:none;
