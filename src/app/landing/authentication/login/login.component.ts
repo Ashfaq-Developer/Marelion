@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LocalStorageService } from '../local-storage.service';
+import { HttpErrorResponse } from '@angular/common/http';
 declare const $: any;
 
 @Component({
@@ -14,12 +15,12 @@ declare const $: any;
 })
 export class LoginComponent extends AbstractBaseComponent{
 
-  public currentTab = 'login-link';
   public loginForm!: FormGroup;
-  public signupForm!: FormGroup;
   public routeMessage: string | null = null;
-  public loginFaild: boolean = false;
-  public signupFaild: boolean = false;
+  public isLoginFaild: boolean = false;
+  public isDetailWrong: boolean = false;
+  public message: string = '';
+  public type: string = '';
 
   constructor (
     private authenticationService: AuthenticationService,
@@ -39,20 +40,29 @@ export class LoginComponent extends AbstractBaseComponent{
       } else {
         this.routeMessage = null;
       }
+      switch (params.type) {
+        case 'alert':
+          this.type = 'warning';
+          break;
+        case 'success':
+          this.type = 'success';
+          break;
+        case 'error':
+          this.type = 'danger';
+          break;
+        default:
+          this.type = '';
+          break;
+      }
     })
-    this.initForm();
-  }
-
-  public changeTab(tabLink: string) {
-    $('.tab-button').removeClass('active');
-    $('#'+tabLink).addClass('active');
-    this.currentTab = tabLink;
     this.initForm();
   }
 
   public async login() {
     try {
       this.httpProcessStart();
+      this.isDetailWrong = false;
+      this.message = '';
       const credentials: any = this.loginForm.value;
       this.authenticationService
         .login(credentials)
@@ -66,56 +76,26 @@ export class LoginComponent extends AbstractBaseComponent{
             }
             this.httpProcessEnd();
           },
-          error: () => {
+          error: (error: HttpErrorResponse) => {
+            if(error.status == 401) {
+              this.isDetailWrong = true;
+              this.message = error.error.message;
+            }
             this.httpProcessEnd();
           }
         });
     } catch (error) {
       this.httpProcessEnd();
-      this.loginFaild = true;
+      this.isLoginFaild = true;
     }
   }
 
   private initForm() {
-    this.ready = false;
-    if(this.currentTab == 'login-link') {
-      this.loginForm = this.formBuilder.group({
-        Email: ['', [Validators.required]],
-        Password: ['', [Validators.required]]
-      });
-    } else {
-      this.signupForm = this.formBuilder.group({
-        FirstName: ['', [Validators.required]],
-        LastName: ['', [Validators.required]],
-        Email: ['', [Validators.required]],
-        Password: ['', [Validators.required]],
-        ConfirmationPassword: ['', [Validators.required]]
-      });
-    }
+    this.loginForm = this.formBuilder.group({
+      Email: ['', [Validators.required]],
+      Password: ['', [Validators.required]]
+    });
     this.ready = true;
   }
 
-  public async signup() {
-    try {
-      this.httpProcessStart();
-      const payload: any = this.signupForm.value;
-      this.authenticationService
-        .signup(payload)
-        .subscribe({
-          next: async () => {
-            await this.appDataService.fetchAppDataAsync();
-            this.router.navigate([''], {
-              replaceUrl: true
-            });
-            this.httpProcessEnd();
-          },
-          error: () => {
-            this.httpProcessEnd();
-          }
-        });
-    } catch (error) {
-      this.httpProcessEnd();
-      this.signupFaild = true;
-    }
-  }
 }

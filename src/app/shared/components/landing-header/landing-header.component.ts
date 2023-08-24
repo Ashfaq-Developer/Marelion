@@ -134,7 +134,7 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
 
   public goToCheckout() {
     if(!this.authenticationService.isAuthenticated()) {
-      this.router.navigate(['/auth'], {queryParams: {message: 'Please log in to proceed to checkout.'}});
+      this.router.navigate(['/auth'], {queryParams: {message: 'Please log in to proceed to checkout.', type: 'alert'}});
     } else {
       this.router.navigate(['/shop/checkout']);
     }

@@ -122,11 +122,5 @@ export class AuthenticationService {
       .post<Credentials>(this.baseUrl + this.URL_SIGNUP, payload, {
         headers: headers,
       })
-      .pipe(
-        map((body: Credentials) => {
-          this.setCredentials(body);
-          return body;
-        })
-      );
   }
 }

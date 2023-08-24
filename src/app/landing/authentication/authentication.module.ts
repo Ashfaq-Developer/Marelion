@@ -6,13 +6,17 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ProfileComponent } from './profile/profile.component';
 import { AuthenticationGuard } from 'src/app/core/service/authentication.guard';
+import { SignUpComponent } from './sign-up/sign-up.component';
+import { EmailAutoVerificationComponent } from './email-auto-verification/email-auto-verification.component';
 
 
 
 @NgModule({
   declarations: [
     LoginComponent,
-    ProfileComponent
+    ProfileComponent,
+    SignUpComponent,
+    EmailAutoVerificationComponent
   ],
   imports: [
     CommonModule,
@@ -24,9 +28,17 @@ import { AuthenticationGuard } from 'src/app/core/service/authentication.guard';
         component: LoginComponent
       },
       {
+        path: 'signup',
+        component: SignUpComponent
+      },
+      {
         path: 'profile',
         canActivate: [AuthenticationGuard],
         component: ProfileComponent
+      },
+      {
+        path: 'email/confirm/:token',
+        component: EmailAutoVerificationComponent
       }
     ])
   ]

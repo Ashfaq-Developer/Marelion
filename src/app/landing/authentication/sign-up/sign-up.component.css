@@ -1,0 +1,9 @@
+.tab-button {
+    font-size: 26px;
+    padding: 5px 20px;
+    font-weight: 600;
+}
+
+.tab-button.active {
+    border-bottom: 2px solid #0c131e;
+}
