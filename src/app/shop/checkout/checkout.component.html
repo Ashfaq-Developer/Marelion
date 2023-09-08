@@ -1,4 +1,3 @@
-<app-landing-header></app-landing-header>
 <div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
     <div class="container">
         <div class="row">
@@ -19,55 +18,85 @@
         <div class="container">
             <div class="row">
                 <div class="col-9">
-                    <div class="header p-2 px-2 rounded mb-2 bg-dark">
+                    <div class="header p-2 px-2 rounded mb-2 bg-dark d-flex justify-content-between">
                         <h4 class="m-0 text-white">SHIPPING</h4>
+                        <div>
+                            <a href="javascript:;" class="text-white">Add New Adrress</a>
+                        </div>
                     </div>
-                    <form>
+                    <div>
                         <div class="row">
-                            <div class="col-sm-6">
-                                <div class="mb-4">
-                                    <label for="First Name">First Name</label>
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput1" placeholder="First Name">
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="mb-5">
-                                    <label for="First Name">First Name</label>
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput2" placeholder="Last Name">
-                                </div>
-                            </div>
-
-                            <div class="col-12">
-                                <div class="mb-5">
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput3" placeholder="Address">
-                                </div>
-                            </div>
-
-                            <div class="col-12">
-                                <div class="mb-5">
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput4" placeholder="Apt/Suit/Unit (Option)">
-                                </div>
-                            </div>
-
                             <div class="col-6">
-                                <div class="mb-5">
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput5" placeholder="City">
+                                <div class="card p-3">
+                                    <div class="d-flex justify-content-between">
+                                        <p>Umair Amjad</p>
+                                        <button type="button" class="btn-edit">EDIT</button>
+                                    </div>
+                                    <p class="phone">03275649113</p>
+                                    <p class="Address">Punjab, Lalamusa,Bihar Colony,DIGIBITS,side of Ghousia Masjid GT.Road</p>
+                                    <button type="button" class="btn-office">Office</button>
                                 </div>
                             </div>
-
+            
                             <div class="col-6">
-                                <div class="mb-5">
-                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput6" placeholder="Province">
+                                <div class="card p-3">
+                                    <div class="d-flex justify-content-between">
+                                        <p>Umair Amjad</p>
+                                        <button type="button" class="btn-edit">EDIT</button>
+                                    </div>
+                                    <p class="phone">03275649113</p>
+                                    <p class="Address">Punjab, Lalamusa,Bihar Colony,DIGIBITS,side of Ghousia Masjid GT.Road</p>
+                                    <button type="button" class="btn-office">Office</button>
                                 </div>
+                            </div>
+            
+                            <div class="col-6">
+                                <div class="card p-3 mt-5">
+                                    <div class="d-flex justify-content-between">
+                                        <p>Umair Amjad</p>
+                                        <button type="button" class="btn-edit">EDIT</button>
+                                    </div>
+                                    <p class="phone">03275649113</p>
+                                    <p class="Address">Punjab, Lalamusa,Bihar Colony,DIGIBITS,side of Ghousia Masjid GT.Road</p>
+                                    <button type="button" class="btn-office">Office</button>
+                                </div>
+                            </div>
+            
+                            <div class="col-6">
+                                <div class="card p-3 mt-5">
+                                    <div class="d-flex justify-content-between">
+                                        <p>Umair Amjad</p>
+                                        <button type="button" class="btn-edit">EDIT</button>
+                                    </div>
+                                    <p class="phone">03275649113</p>
+                                    <p class="Address">Punjab, Lalamusa,Bihar Colony,DIGIBITS,side of Ghousia Masjid GT.Road</p>
+                                    <button type="button" class="btn-office">Office</button>
+                                </div>
+                            </div>
+            
+                            <div class="col-6">
+                                <div class="card p-3 mt-5">
+                                    <div class="d-flex justify-content-between">
+                                        <p>Umair Amjad</p>
+                                        <button type="button" class="btn-edit">EDIT</button>
+                                    </div>
+                                    <p class="phone">03275649113</p>
+                                    <p class="Address">Punjab, Lalamusa,Bihar Colony,DIGIBITS,side of Ghousia Masjid GT.Road</p>
+                                    <button type="button" class="btn-office">Office</button>
+                            </div>
                             </div>
 
                             <div class="col-6">
                                 <div class="mb-5">
                                     <input type="text" class="form-control form-control-lg" id="exampleFormControlInput7" placeholder="Postal Code">
                                 </div>
+
+                            <div class="col-6">
+                                <div class="mb-5">
+                                    <input type="text" class="form-control form-control-lg" id="exampleFormControlInput7" placeholder="Postal Code">
                             </div>
                         </div>
-                    </form>
+                    </div>
 
                     <div class="header p-2 px-2 rounded mb-2 bg-dark">
                         <h4 class="m-0 text-white">Payment</h4>
@@ -87,7 +116,7 @@
 
                     </div>
 
-                    <div [ngSwitch]="viewMode">
+                    <ng-template [ngSwitch]="viewMode">
                         <div *ngSwitchCase="'card'" class="py-3">
                             <div class="row">
                                 <div class="col-sm-6">
@@ -104,7 +133,7 @@
                                 </div>
                             </div>
                         </div>
-                      </div>
+                    </ng-template>
                 </div>
 
                 <div class="col-3">
@@ -122,5 +151,3 @@
             </div>
         </div>
     </div>
-</main>
-<app-landing-footer></app-landing-footer>
