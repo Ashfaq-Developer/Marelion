@@ -11,7 +11,7 @@ import { AuthenticationGuard } from '../core/service/authentication.guard';
 @NgModule({
   declarations: [
     CheckoutComponent,
-    CartComponent,
+    CartComponent
   ],
   imports: [
     CommonModule,

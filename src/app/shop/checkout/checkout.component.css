@@ -15,3 +15,20 @@
 .tab-item.active {
     background: #212529;
 }
+
+.card p{
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.card .btn-edit{
+    color: dodgerblue;
+    font-weight: 400;
+    background: none;
+}
+
+.card .btn-office{
+    display: contents;
+    font-weight: 400;
+    background-color: red;
+}

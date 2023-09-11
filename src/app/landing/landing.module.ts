@@ -5,11 +5,12 @@ import { LandingWrapperComponent } from './landing-wrapper/landing-wrapper.compo
 import { SharedModule } from '../shared/shared.module';
 import { ContactComponent } from './contact/contact.component';
 import { AboutComponent } from './authentication/about/about.component';
+import { CookiesComponent } from './cookies/cookies.component';
 
 
 
 @NgModule({
-  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent],
+  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent, CookiesComponent],
   imports: [
     CommonModule,
     SharedModule,
@@ -29,6 +30,10 @@ import { AboutComponent } from './authentication/about/about.component';
       {
         path: 'about',
         component: AboutComponent
+      },
+      {
+        path: 'cookies',
+        component: CookiesComponent
       }
     ])
   ],
