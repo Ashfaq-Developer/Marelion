@@ -6,7 +6,9 @@ import { ApplicationDataService } from 'src/app/core/service/application-data.se
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LocalStorageService } from '../local-storage.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SocialAuthService } from '../social-auth.service';
 declare const $: any;
+declare const gapi: any;
 
 @Component({
   selector: 'app-login',
@@ -21,6 +23,8 @@ export class LoginComponent extends AbstractBaseComponent{
   public isDetailWrong: boolean = false;
   public message: string = '';
   public type: string = '';
+  public user: any;
+  public loggedIn: boolean;
 
   constructor (
     private authenticationService: AuthenticationService,
@@ -28,6 +32,7 @@ export class LoginComponent extends AbstractBaseComponent{
     private appDataService: ApplicationDataService,
     private formBuilder: FormBuilder,
     private activatedRoute: ActivatedRoute,
+    private socialAuthService: SocialAuthService
   ) {super();}
 
   ngOnInit(): void {
@@ -97,5 +102,17 @@ export class LoginComponent extends AbstractBaseComponent{
     });
     this.ready = true;
   }
+
+  public async loginWithGoogle() {
+    this.socialAuthService.signInWithGoogle().then((googleUSer)=>{
+      console.log('google user',googleUSer );
+      const user = googleUSer.getAuthResponse();
+      console.log('actual user',user);
+    }).catch(error=>{
+      console.log('error is ',error);
+
+    });
+  }
+
 
 }

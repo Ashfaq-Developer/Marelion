@@ -28,6 +28,11 @@
                     <div class="w-100 d-flex justify-content-end">
                         <button class="tg-btn" [disabled]="!loginForm.valid || httpProcess" (click)="login()">{{httpProcess ? 'Logining...' :'LOGIN'}}</button>
                     </div>
+                    <div>
+                        <p>OR</p>
+                    <button class="btn btn-dark w-100 my-1"><img src="assets/images/facebook-logo.png" width="20" alt=""> Login With Facebook</button>
+                    <button class="btn btn-dark w-100 my-1" (click)="loginWithGoogle()"><img src="assets/images/google-logo.webp" width="20" alt=""> Login with Google</button>
+                    </div>
                 </div>
             </div>
         </div>

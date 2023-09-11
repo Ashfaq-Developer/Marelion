@@ -16,7 +16,7 @@ import { EmailAutoVerificationComponent } from './email-auto-verification/email-
     LoginComponent,
     ProfileComponent,
     SignUpComponent,
-    EmailAutoVerificationComponent
+    EmailAutoVerificationComponent,
   ],
   imports: [
     CommonModule,
