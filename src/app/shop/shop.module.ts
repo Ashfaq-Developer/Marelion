@@ -5,17 +5,21 @@ import { RouterModule } from '@angular/router';
 import { CartComponent } from './cart/cart.component';
 import { SharedModule } from '../shared/shared.module';
 import { AuthenticationGuard } from '../core/service/authentication.guard';
+import { CreateUpdateAddressComponent } from './create-update-address/create-update-address.component';
+import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 
 @NgModule({
   declarations: [
     CheckoutComponent,
-    CartComponent
+    CartComponent,
+    CreateUpdateAddressComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
+    NgbModalModule,
     RouterModule.forChild([
       {
         path: 'checkout',
@@ -27,6 +31,12 @@ import { AuthenticationGuard } from '../core/service/authentication.guard';
         component: CartComponent
       }
     ])
+  ],
+  exports: [
+    CreateUpdateAddressComponent
+  ],
+  providers: [
+    CreateUpdateAddressComponent
   ]
 })
 export class ShopModule { }

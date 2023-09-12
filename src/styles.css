@@ -14,3 +14,12 @@ input {
 .dropdown-backdrop {
     z-index: 0 !important;
 }
+
+.modal-backdrop.fade
+{
+  opacity: 0.5 !important;
+}
+.modal-open .modal
+{
+  opacity: 1 !important;
+}
