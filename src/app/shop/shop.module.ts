@@ -7,6 +7,7 @@ import { SharedModule } from '../shared/shared.module';
 import { AuthenticationGuard } from '../core/service/authentication.guard';
 import { CreateUpdateAddressComponent } from './create-update-address/create-update-address.component';
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -19,6 +20,7 @@ import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
   imports: [
     CommonModule,
     SharedModule,
+    ReactiveFormsModule,
     NgbModalModule,
     RouterModule.forChild([
       {
