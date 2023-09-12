@@ -3,34 +3,36 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ProductsResponse, SeasonsResponse } from '../models/products.model';
 import { LocalStorageService } from '../../landing/authentication/local-storage.service';
-import { Checkout, IProducts, IProductsResponse, Order, PaymentRespons } from '../models/vendor.model';
+import { Checkout, IProducts, IProductsResponse, Order, PaymentRespons, RemoveAllProductPaload } from '../models/vendor.model';
 import { BaseAPIClass } from 'src/app/core/class/baseAPI.class';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class VendorService extends BaseAPIClass {
-  private readonly VENDOR_TOKEN = "VENDOR_TOKEN";
+  private readonly VENDOR_TOKEN = "credentials";
   private readonly VENDOR_ORDER = "VENDOR_ORDER";
-  private readonly URL_GET_VENDOR_APP_DATA: string = "vendor-api/app-data";
-  private readonly URL_GET_VENDOR_PING: string = "vendor-api/ping";
-  private readonly URL_VENDOR_QUICK_LOGIN: string = "vendor-api/auth/quick-login";
-  private readonly URL_GET_PRODUCTS_LIST: string = "vendor-api/open/products/list";
-  private readonly URL_GET_ORDER_BY_ID: string = 'vendor-api/order/get/{orderId}';
-  private readonly URL_ADD_PRODUCT_QUANTITY_IN_ORDER: string = 'vendor-api/order/add_product_quantity';
-  private readonly URL_ADD_PROD_TO_ORDER: string = 'vendor-api/order/add_product';
-  private readonly URL_REMOVE_PROD_FROM_ORDER: string = 'vendor-api/order/remove-product';
-  private readonly URL_ASSIGN_ORDER_TO_USER: string = 'vendor-api/orders/{orderId}/reassign';
-  private readonly URL_PROCEED_TO_CHECKOUT: string = 'vendor-api/pay/{orderId}/{paymentProvider}/process';
-  private readonly URL_PAYMENT_PROCCESSED: string = 'vendor-api/payment/check/{orderUUID}/{responseType}';
-  private readonly URL_GET_CUSTOMER_WITH_ADDRESSES: string = 'vendor-api/customers/{id}/show';
-  private readonly URL_SAVE_CUSTOMER_ADDRESSES: string = 'vendor-api/customers/{id}/update-with-address';
-  private readonly URL_RECALCULATE_ORDER: string = 'vendor-api/order/{orderId}/shipping-cost/{countryCode}';
-  private readonly URL_FETCH_ORDER_BY_UUID: string = 'vendor-api/order/uuid/{orderUUID}';
-  private readonly URL_GET_ORDER_PRODUCT_IMAGE: string = 'vendor-api/media/{moduleId}/{relationId}';
-  private readonly URL_RECALCULATE_POSTAGE: string = 'vendor-api/shipping-services/{countryCode}/{city}';
-  private readonly URL_RECALCULATE_POSTAGE_RATE: string = 'vendor-api/order/{orderId}/shipping-service/{shippingServiceId}';
+  private readonly URL_GET_VENDOR_APP_DATA: string = "app-data";
+  private readonly URL_GET_VENDOR_PING: string = "ping";
+  private readonly URL_VENDOR_QUICK_LOGIN: string = "auth/quick-login";
+  private readonly URL_GET_PRODUCTS_LIST: string = "open/products/list";
+  private readonly URL_GET_ORDER_BY_ID: string = 'order/get/{orderId}';
+  private readonly URL_ADD_PRODUCT_QUANTITY_IN_ORDER: string = 'order/add_product_quantity';
+  private readonly URL_ADD_PROD_TO_ORDER: string = 'order/add_product';
+  private readonly URL_REMOVE_PROD_FROM_ORDER: string = 'order/remove-product';
+  private readonly URL_ASSIGN_ORDER_TO_USER: string = 'orders/{orderId}/reassign';
+  private readonly URL_PROCEED_TO_CHECKOUT: string = 'pay/{orderId}/{paymentProvider}/process';
+  private readonly URL_PAYMENT_PROCCESSED: string = 'payment/check/{orderUUID}/{responseType}';
+  private readonly URL_GET_CUSTOMER_WITH_ADDRESSES: string = 'customers/{id}/show';
+  private readonly URL_SAVE_CUSTOMER_ADDRESSES: string = 'customers/{id}/update-with-address';
+  private readonly URL_RECALCULATE_ORDER: string = 'order/{orderId}/shipping-cost/{countryCode}';
+  private readonly URL_FETCH_ORDER_BY_UUID: string = 'order/uuid/{orderUUID}';
+  private readonly URL_GET_ORDER_PRODUCT_IMAGE: string = 'media/{moduleId}/{relationId}';
+  private readonly URL_RECALCULATE_POSTAGE: string = 'shipping-services/{countryCode}/{city}';
+  private readonly URL_RECALCULATE_POSTAGE_RATE: string = 'order/{orderId}/shipping-service/{shippingServiceId}';
+  private readonly URL_REMOVE_ALL_PRODUCT_FROM_ORDER: string = 'order/remove-all-products';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -99,6 +101,10 @@ export class VendorService extends BaseAPIClass {
     return JSON.parse(order);
   }
 
+  public removeOrder(): void {
+    this.localStorageService.clearItem(this.VENDOR_ORDER);
+  }
+
   protected override getAuthorizationHeader(token: string) {
     return `Bearer ${token}`;
   }
@@ -123,7 +129,8 @@ export class VendorService extends BaseAPIClass {
       "Access-Control-Allow-Credentials": "true",
       "Access-Control-Allow-Methods": "GET,HEAD,OPTIONS,POST,PUT",
       "Access-Control-Allow-Headers": "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers",
-      Authorization: token ? this.getAuthorizationHeader(token) : ''
+      'Authorization': token ? this.getAuthorizationHeader(token) : '',
+      'Company-Id': String(environment.companyId)
     };
     return headers;
   }
@@ -189,6 +196,10 @@ export class VendorService extends BaseAPIClass {
   public async recalculateOrderPostageRate(postageId: number, orderId: number) {
     const url = this.URL_RECALCULATE_POSTAGE_RATE.replace('{shippingServiceId}', postageId.toString()).replace('{orderId}', orderId.toString());
     return await firstValueFrom(this.postAsync<any>(url, {}, {}, false));
+  }
+
+  public async removeAllProductFromOrder(payload: RemoveAllProductPaload) {
+    return await firstValueFrom(this.postAsync<any>(this.URL_REMOVE_ALL_PRODUCT_FROM_ORDER, payload, {}, false));
   }
 }
 export interface VendorUser {

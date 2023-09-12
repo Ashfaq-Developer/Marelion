@@ -81,7 +81,13 @@ export class AuthenticationService {
   }
 
   public getAccessToken(): string | null {
-    return this.credentials ? this.credentials.token : null;
+    let credentialsString = this.localStorageService.getItem(this.credentialsKey);
+    if(credentialsString) {
+      this._credentials = JSON.parse(credentialsString);
+      return this.credentials.token;
+    } else {
+      return null
+    }
   }
 
   public getAuthType() {

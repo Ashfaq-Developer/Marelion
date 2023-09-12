@@ -10,6 +10,9 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { Category } from '../../models/catgory.model';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
+import { Vendor } from '../../Vendor';
+import { ApplicationEventService } from '../../services/applcation-event.service';
+import { VendorService } from '../../services/vendor.service';
 declare const jQuery: any;
 
 @Component({
@@ -17,7 +20,7 @@ declare const jQuery: any;
   templateUrl: './landing-header.component.html',
   styleUrls: ['./landing-header.component.css']
 })
-export class LandingHeaderComponent extends AbstractBaseComponent{
+export class LandingHeaderComponent extends Vendor{
 
   public groups: Group[] = [];
   public cartProducts: Product[] = [];
@@ -27,12 +30,14 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     private sharedService: SharedService,
     private localStorageServce: LocalStorageService,
     private ApplicationEvent: ApplicationEvent,
-    private router: Router,
+    protected override router: Router,
     private activatedRoute: ActivatedRoute,
     private authenticationService: AuthenticationService,
-    private applicationDataSerivce: ApplicationDataService
+    private applicationDataSerivce: ApplicationDataService,
+    protected applicationEventService: ApplicationEventService,
+    protected override vendorService: VendorService
   ) {
-    super();
+    super(vendorService, router, applicationEventService);
   }
 
   ngOnInit() {
@@ -58,13 +63,10 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     }
   }
 
-  private getCart() {
-    let cartStorage = this.localStorageServce.getItem('cart');
-    if(cartStorage) {
-      this.cartProducts = JSON.parse(cartStorage);
-    } else {
-      this.cartProducts = [];
-    }
+  private async getCart() {
+    this.loadingStart();
+    this.cartProducts = await this.getOrderProducts();
+    this.loadingFinished();
   }
 
   private eventHandler(event: GenericEvent) {
@@ -78,17 +80,9 @@ export class LandingHeaderComponent extends AbstractBaseComponent{
     }
   }
 
-  public clearCart() {
-    this.localStorageServce.clearItem('cart');
+  public async clearCart() {
+    await this.removeAllProduct();
     this.ApplicationEvent.fireGenericEvent({name: 'product-added-to-cart'})
-  }
-
-  public get TotalAmount() {
-    let totalAmount = 0;
-    this.cartProducts.forEach((product: Product) => {
-      totalAmount = totalAmount + (product.retailPrice * product.quantity);
-    })
-    return totalAmount;
   }
 
   private initJs() {

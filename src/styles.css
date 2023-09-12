@@ -23,3 +23,7 @@ input {
 {
   opacity: 1 !important;
 }
+
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}

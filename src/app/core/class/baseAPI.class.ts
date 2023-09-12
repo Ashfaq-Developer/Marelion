@@ -52,7 +52,7 @@ export abstract class BaseAPIClass {
       [key: string]: any
     } = {},
     ignoreAuth: boolean = false) {
-    try {
+    // try {
       const authHeaders = this.getAuthHeadersAsync(ignoreAuth);
       const mergedHeaders = {
         ...headers,
@@ -62,9 +62,9 @@ export abstract class BaseAPIClass {
         headers: mergedHeaders,
       });
       return httpResult;
-    } catch (error) {
-      alert(error);
-    }
+    // } catch (error) {
+    //   alert(error);
+    // }
   }
 
   public putAsync < TData > (url: string, data: object = {}, headers: { [key: string]: any } = {}, ignoreAuth: boolean = false) {
@@ -114,7 +114,7 @@ export abstract class BaseAPIClass {
     const headers: { [key: string]: string } = {
       'no-redirect': 'true',
       'auth-type': this.authService.getAuthType(),
-      Authorization: token ? this.getAuthorizationHeader(token) : '',
+      'Authorization': token ? this.getAuthorizationHeader(token) : '',
       'Company-Id': String(environment.companyId)
     };
     return headers;

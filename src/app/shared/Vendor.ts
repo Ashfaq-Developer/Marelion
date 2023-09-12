@@ -1,20 +1,27 @@
 import { Router } from "@angular/router";
 import { environment } from "src/environments/environment";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { VendorService } from "./services/vendor.service";
 import { Order, OrderProduct, OrderResponse } from "./models/vendor.model";
+import { Injectable } from "@angular/core";
+import { VendorService } from "./services/vendor.service";
+import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 
-export class Vendor {
+
+export class Vendor extends AbstractBaseComponent{
     public currentOrder: Order = null;
 
   constructor(
     protected vendorService: VendorService,
     protected router: Router,
     protected eventService: ApplicationEventService) {
+      super();
   }
 
     public updateProductQuantity(productId: number, increase: boolean, event: any) {
       event.target.disabled = true;
+      if(this.currentOrder == null) {
+        this.loadOrder();
+      }
       const existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
       if(existingOrderProduct != null) {
         if(increase) {
@@ -59,6 +66,9 @@ export class Vendor {
 
     public async addProductToOrderAsync(productId: number) {
       try {
+        if(this.currentOrder == null) {
+          this.loadOrder();
+        }
         const orderId = this.currentOrder == null ? -1 : this.currentOrder.id;
         const orderResponse: OrderResponse = await this.vendorService.addProductToOrder(orderId, productId);
         this.currentOrder = orderResponse.data.order;
@@ -123,8 +133,11 @@ export class Vendor {
     }
 
     public getTotalWithVat() {
-      const vatAmount = Number((this.getTotal() * 20) / 100);
-      return Number(this.getTotal() + vatAmount) || 0;
+      return Number(this.getTotal() + this.getVatAmount()) || 0;
+    }
+
+    public getVatAmount() {
+      return Number((this.getTotal() * 19) / 100);
     }
 
     public productsCount() {
@@ -132,7 +145,7 @@ export class Vendor {
       return this.currentOrder.products.length;
     }
 
-  public async removeItem(orderId: number, productId: number, event: any) {
+  public async removeItem(orderId: number, productId: number) {
     const response: any = await this.vendorService.removeProductFromOrder(orderId, productId);
     if (response?.data?.currentOrder) {
       this.currentOrder = response.data.currentOrder;
@@ -173,6 +186,20 @@ export class Vendor {
       } else {
         document.location = "http://wartags.wotma-events.com";
       }
+    }
+
+    public async removeAllProduct() {
+      try {
+        if(this.currentOrder == null) {
+          this.loadOrder();
+        }
+        const response: any  = await this.vendorService.removeAllProductFromOrder({orderId: this.currentOrder.id});
+        if(response) {
+          this.vendorService.removeOrder();
+        }
+      } catch (error) {
+      }
+
     }
 
     // public getPorductImage(key: string, value: string) {

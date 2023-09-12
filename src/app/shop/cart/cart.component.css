@@ -33,3 +33,7 @@ table tr td {
     background: #0c131e;
     color: #fff;
 }
+
+.disabled {
+    background-color: #f2f2f2;
+}

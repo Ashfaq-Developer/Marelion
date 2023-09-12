@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
-import { VendorService } from 'src/app/shared/services/vendor.service';
 
 @Component({
   selector: 'app-create-update-address',
@@ -13,7 +12,6 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
   public addressForm:  FormGroup;
 
   constructor(
-    private vendorService: VendorService,
     private formBuidler: FormBuilder
   ) {super();}
 

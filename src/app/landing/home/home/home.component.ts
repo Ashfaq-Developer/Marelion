@@ -6,6 +6,10 @@ import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { AlertService } from 'src/app/shared/services/alert.service';
+import { Vendor } from 'src/app/shared/Vendor';
+import { VendorService } from 'src/app/shared/services/vendor.service';
+import { Router } from '@angular/router';
+import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 declare const jQuery: any;
 declare const $: any;
 
@@ -14,15 +18,21 @@ declare const $: any;
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent extends AbstractBaseComponent{
+export class HomeComponent extends Vendor{
 
   public products: Product[] = [];
 
   constructor (
     private sharedService: SharedService,
     private localStorageService: LocalStorageService,
-    private applicationEvent: ApplicationEvent
-  ) {super();}
+    private applicationEvent: ApplicationEvent,
+    private alertService: AlertService,
+    protected override vendorService: VendorService,
+    protected override router: Router,
+    protected applicationEventService: ApplicationEventService
+  ) {
+    super(vendorService, router, applicationEventService);
+  }
 
   ngOnInit() {
     this.getProducts();
@@ -278,9 +288,15 @@ export class HomeComponent extends AbstractBaseComponent{
     }
   }
 
-  public addToCart(product: Product) {
-    this.localStorageService.addTOCart(product);
+  public async addToCart(product: Product, event: any) {
     let button = $('#product-'+product.id + '> em');
+    button.html("Adding...");
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
+    }
+    this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
     button.css({ 'font-size': '11px' });

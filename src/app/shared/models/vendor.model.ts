@@ -442,6 +442,10 @@ export interface CustomerAddress {
   updatedAt: string
 }
 
+export interface RemoveAllProductPaload {
+  orderId: number;
+}
+
 export const COUNTRIES = [
   { name: "Albania", code: "AL" },
   { name: "Åland Islands", code: "AX" },

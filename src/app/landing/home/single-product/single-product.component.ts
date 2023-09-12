@@ -1,20 +1,24 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
 import { Category, CategoryPaginate } from 'src/app/shared/models/catgory.model';
+import { Vendor } from 'src/app/shared/Vendor';
+import { AlertService } from 'src/app/shared/services/alert.service';
+import { VendorService } from 'src/app/shared/services/vendor.service';
+import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 declare const jQuery: any;
+declare const $: any;
 
 @Component({
   selector: 'app-single-product',
   templateUrl: './single-product.component.html',
   styleUrls: ['./single-product.component.css']
 })
-export class SingleProductComponent extends AbstractBaseComponent {
+export class SingleProductComponent extends Vendor {
 
   public product: Product;
   public products: Product[] = [];
@@ -25,9 +29,12 @@ export class SingleProductComponent extends AbstractBaseComponent {
     private activatedRoute: ActivatedRoute,
     private localStorageService: LocalStorageService,
     private applicationEvent: ApplicationEvent,
-    private router: Router
+    private alertService: AlertService,
+    protected override vendorService: VendorService,
+    protected override router: Router,
+    protected applicationEventService: ApplicationEventService
   ) {
-    super();
+    super(vendorService, router, applicationEventService);
   }
 
   ngOnInit() {
@@ -95,14 +102,15 @@ export class SingleProductComponent extends AbstractBaseComponent {
 	});
   }
 
-  public addToCart(product_: Product) {
-    let quantityInput = jQuery('#quantity-'+product_.id);
-    let product = product_;
-    let button = jQuery('#product-'+product_.id);
-    if(quantityInput) {
-      product.quantity = Number(quantityInput.val());
+  public async addToCart(product: Product, event: any) {
+    let button = $('#product-'+product.id + '> em');
+    button.html("Adding...");
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
     }
-    this.localStorageService.addTOCart(product);
+    this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
     button.css({ 'font-size': '11px' });

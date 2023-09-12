@@ -123,8 +123,8 @@
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">
-                                                <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product.name}}</a></h5>
-                                                <h6><a href="javascript:;">{{product.retailPrice | currency: "EUR" : "symbol"}}</a></h6>
+                                                <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product?.productName}}</a></h5>
+                                                <h6><a href="javascript:;">{{product.subTotal | currency: "EUR" : "symbol"}}</a></h6>
                                             </div>
                                         </div>
                                     </div>
@@ -133,7 +133,7 @@
                                             <i class="fa fa-trash-o"></i>
                                             <span>Clear Your Cart</span>
                                         </a>
-                                        <span class="tg-subtotal">Subtotal: <strong>{{TotalAmount | currency: "EUR" : "symbol"}}</strong></span>
+                                        <span class="tg-subtotal">Subtotal: <strong>{{getTotal() | currency: "EUR" : "symbol"}}</strong></span>
                                         <div class="tg-btns">
                                             <a class="tg-btn tg-active" href="javascript:;" [routerLink]="['/shop/cart']">View Cart</a>
                                             <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>

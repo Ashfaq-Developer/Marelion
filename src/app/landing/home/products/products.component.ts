@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
-import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
 import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
-import { GenericEvent } from 'src/app/shared/models/generic-event.model';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Category, CategoryPaginate } from 'src/app/shared/models/catgory.model';
+import { Vendor } from 'src/app/shared/Vendor';
+import { VendorService } from 'src/app/shared/services/vendor.service';
+import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
+import { AlertService } from 'src/app/shared/services/alert.service';
 declare const $: any;
 
 @Component({
@@ -15,7 +17,7 @@ declare const $: any;
   templateUrl: './products.component.html',
   styleUrls: ['./products.component.css']
 })
-export class ProductsComponent extends AbstractBaseComponent {
+export class ProductsComponent extends Vendor {
 
   public filter: PaginationFilter = {
     pageSize: 8,
@@ -32,9 +34,12 @@ export class ProductsComponent extends AbstractBaseComponent {
     private localStorageService: LocalStorageService,
     private applicationEvent: ApplicationEvent,
     private activedRoute: ActivatedRoute,
-    private router: Router
+    private alertService: AlertService,
+    protected override vendorService: VendorService,
+    protected override router: Router,
+    protected applicationEventService: ApplicationEventService
   ) {
-    super();
+    super(vendorService, router, applicationEventService);
   }
 
   ngOnInit () {
@@ -93,9 +98,15 @@ export class ProductsComponent extends AbstractBaseComponent {
     }
   }
 
-  public addToCart(product: Product) {
-    this.localStorageService.addTOCart(product);
+  public async addToCart(product: Product, event: any) {
     let button = $('#product-'+product.id + '> em');
+    button.html("Adding...");
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
+    }
+    this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
     button.css({ 'font-size': '11px' });

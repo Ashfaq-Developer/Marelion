@@ -15,7 +15,7 @@ import { LoaderComponent } from './components/loader/loader.component';
     LandingFooterComponent,
     FormErrorWrapperComponent,
     TruncatePipe,
-    LoaderComponent
+    LoaderComponent,
   ],
   imports: [
     CommonModule,

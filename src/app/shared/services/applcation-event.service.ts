@@ -1,5 +1,5 @@
 import { EventEmitter, Injectable, Output } from "@angular/core";
-import { GenericEvent } from "../shared/models/generic-event.model";
+import { GenericEvent } from "../models/generic-event.model";
 
 @Injectable({ providedIn: 'root' })
 

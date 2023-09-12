@@ -63,7 +63,10 @@ export interface ProductPaginate {
     productMetaData: any
     masterStock: number
     quantity: number
-    productImages: ProductImage[]
+    productImages: ProductImage[],
+    productName: string
+    subTotal: number
+    unitPrice: number
   }
 
   export interface Supplier {

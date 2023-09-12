@@ -41,7 +41,7 @@
                                             <ul class="tg-delevrystock">
                                                 <li><i class="icon-store"></i><span>Status: <em>In Stock</em></span></li>
                                             </ul>
-                                            <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product)">Add To Basket</a>
+                                            <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product, $event)">Add To Basket</a>
                                             <a class="tg-btn tg-active tg-btn-lg bg-danger" href="javascript:;" (click)="goBack()">Go Back</a>
                                         </div>
                                     </div>
@@ -115,7 +115,7 @@
                                         <ins>{{product.retailPrice | currency : 'EUR' : 'symbol'}}</ins>
                                         <!-- <del>$27.20</del> -->
                                     </span>
-                                    <a class="tg-btn tg-btnstyletwo" href="javascript:;" (click)="addToCart(product)">
+                                    <a class="tg-btn tg-btnstyletwo" href="javascript:;" (click)="addToCart(product, $event)">
                                         <i class="fa fa-shopping-basket"></i>
                                         <em id="product-{{product.id}}">Add To Basket</em>
                                     </a>

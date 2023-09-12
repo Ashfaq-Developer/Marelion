@@ -4,8 +4,11 @@ import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.componen
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
+import { Vendor } from 'src/app/shared/Vendor';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
 import { Product } from 'src/app/shared/models/product.model';
+import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
+import { VendorService } from 'src/app/shared/services/vendor.service';
 declare const $: any;
 
 @Component({
@@ -13,7 +16,7 @@ declare const $: any;
   templateUrl: './cart.component.html',
   styleUrls: ['./cart.component.css']
 })
-export class CartComponent extends AbstractBaseComponent {
+export class CartComponent extends Vendor {
 
   public cartProducts: Product[] = [];
   public shippingFee: number = 0;
@@ -26,30 +29,23 @@ export class CartComponent extends AbstractBaseComponent {
     private localStorageServce: LocalStorageService,
     private applicationEvent: ApplicationEvent,
     private authenticationService: AuthenticationService,
-    private router: Router
+    protected override router: Router,
+    protected vendorServce: VendorService,
+    protected applicationEventService: ApplicationEventService
   ) {
-    super();
+    super(vendorServce, router, applicationEventService);
   }
 
   ngOnInit() {
     this.applicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
-    this.getCart();
     this.calculation();
   }
 
-  private getCart() {
-    let cartStorage = this.localStorageServce.getItem('cart');
-    if(cartStorage) {
-      this.cartProducts = JSON.parse(cartStorage);
-    } else {
-      this.cartProducts = [];
-    }
-  }
+
 
   private eventHandler(event: GenericEvent) {
     switch (event.name) {
       case 'product-added-to-cart':
-        this.getCart();
         this.calculation();
         break;
 
@@ -58,25 +54,13 @@ export class CartComponent extends AbstractBaseComponent {
     }
   }
 
-  public increaseQuanity(product_: Product) {
-    this.cartProducts.map((product: Product) => {
-      if(product.id == product_.id) {
-        product.quantity = product.quantity + 1;
-      }
-    });
-    this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+  public async increaseQuanity(product_: Product, event: any) {
+    await this.updateProductQuantity(product_.id, true, event);
     this.calculation();
   }
 
-  public decreaseQuanity(product_: Product) {
-    this.cartProducts.map((product: Product) => {
-      if(product.id == product_.id) {
-        if(!(product.quantity <= 1)) {
-          product.quantity = product.quantity - 1;
-        }
-      }
-    });
-    this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
+  public async decreaseQuanity(product_: Product, event: any) {
+    await this.updateProductQuantity(product_.id, false, event);
     this.calculation();
   }
 
@@ -101,11 +85,7 @@ export class CartComponent extends AbstractBaseComponent {
 
   private calculation() {
     this.total = 0;
-    this.cartProducts.forEach((product: Product) => {
-      this.total = this.total + (product.retailPrice * product.quantity);
-    });
-    this.tax = (this.taxPercentage / 100) * this.total;
-    this.grandTotal = this.total + this.shippingFee + this.tax;
+
   }
 
   public removeProduct(product_: Product) {

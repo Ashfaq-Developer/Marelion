@@ -21,10 +21,10 @@
                     <div id="tg-content" class="tg-content">
                         <div class="tg-products">
                             <div class="tg-sectionhead">
-                                <h2>My Cart ({{cartProducts.length}})</h2>
+                                <h2>My Cart ({{getOrderProducts().length}})</h2>
                             </div>
                             <div class="tg-productgrid">
-                                <div *ngIf="cartProducts.length > 0" class="table-responsive border-0">
+                                <div *ngIf="getOrderProducts().length > 0" class="table-responsive border-0">
                                     <table class="table">
                                         <thead>
                                             <tr>
@@ -37,29 +37,29 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr *ngFor="let product of cartProducts">
-                                                <td width="100" *ngIf="product.productImages">
-                                                    <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" class="product-cart-image" alt="">
-                                                    <img src="https://placehold.co/375x530" *ngIf="product.productImages.length == 0" class="product-cart-image" alt="">
+                                            <tr *ngFor="let orderProduct of getOrderProducts()">
+                                                <td width="100" *ngIf="orderProduct.productImages">
+                                                    <img [src]="'data:image/jpeg;base64,'+orderProduct.productImages[0].image" *ngIf="orderProduct.productImages.length > 0" class="product-cart-image" alt="">
+                                                    <img src="https://placehold.co/375x530" *ngIf="orderProduct.productImages.length == 0" class="product-cart-image" alt="">
                                                 </td>
-                                                <td width="100" *ngIf="!product.productImages">
+                                                <td width="100" *ngIf="!orderProduct.productImages">
                                                     <img src="https://placehold.co/375x530" class="product-cart-image" alt="">
                                                 </td>
                                                  <td class="text-left">
 
-                                                    <h4 class="mb-0">{{product.name}}</h4>
+                                                    <h4 class="mb-0">{{orderProduct.productName}}</h4>
                                                 </td>
-                                                <td class="text-center"><h4>{{product.retailPrice | currency: "EUR" : "symbol"}}</h4></td>
+                                                <td class="text-center"><h4>{{orderProduct.unitPrice | currency: "EUR" : "symbol"}}</h4></td>
                                                 <td class="d-felx justify-content-center">
                                                     <div class="d-flex quantity-wrapper justify-content-center">
-                                                        <button (click)="decreaseQuanity(product)"><i class="fa-solid fa-minus"></i></button>
-                                                        <input class="text-center" id="{{product.id}}" type="number" (keyup)="onChangeQuanity(product, $event)" value="{{product.quantity ? product.quantity : 1}}">
-                                                        <button (click)="increaseQuanity(product)"><i class="fa-solid fa-plus"></i></button>
+                                                        <button type="button" (click)="updateProductQuantity(orderProduct?.product?.id, false, $event)"><i class="fa-solid fa-minus"></i></button>
+                                                        <input class="text-center cursor-not-allowed disabled" id="{{orderProduct.id}}" type="number" (keyup)="onChangeQuanity(orderProduct?.product?.id, $event)" value="{{orderProduct.quantity}}" [disabled]="true" readonly>
+                                                        <button type="button"(click)="updateProductQuantity(orderProduct?.product?.id, true, $event)"><i class="fa-solid fa-plus"></i></button>
                                                     </div>
                                                 </td>
-                                                <td class="text-center"><h4>{{product.retailPrice * (product.quantity ? product.quantity : 1) | currency: "EUR" : "symbol"}}</h4></td>
+                                                <td class="text-center"><h4>{{orderProduct.subTotal | currency: "EUR" : "symbol"}}</h4></td>
                                                 <td class="text-right">
-                                                    <a href="javascript:;" (click)="removeProduct(product)">
+                                                    <a href="javascript:;" (click)="removeItem(orderProduct?.orderId, orderProduct?.product?.id)">
                                                         <i class="fa-solid fa-x"></i>
                                                     </a>
                                                 </td>
@@ -67,7 +67,7 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                <div class="row" *ngIf="cartProducts.length == 0">
+                                <div class="row" *ngIf="getOrderProducts().length == 0">
                                     <div class="col-sm-12">
                                         <h1 class="text-center text-muted">Your cart is empty!</h1>
                                         <div class="d-flex justify-content-center">
@@ -75,20 +75,20 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row" *ngIf="cartProducts.length > 0">
+                                <div class="row" *ngIf="getOrderProducts().length > 0">
                                     <div class="col-sm-6"></div>
                                     <div class="col-sm-6">
                                         <div class="border-bottom d-flex justify-content-between">
                                             <h4 class="mb-0 my-2 mb-2">Subtotal:</h4>
-                                            <h4 class="mb-0 my-2 mb-2">{{total | currency: "EUR" : "symbol"}}</h4>
+                                            <h4 class="mb-0 my-2 mb-2">{{getTotal() | currency: "EUR" : "symbol"}}</h4>
                                         </div>
                                         <div class="border-bottom d-flex justify-content-between">
                                             <h4 class="mb-0 my-2 mb-2">Tax ({{taxPercentage}}%):</h4>
-                                            <h4 class="mb-0 my-2 mb-2">{{tax | currency: "EUR" : "symbol"}}</h4>
+                                            <h4 class="mb-0 my-2 mb-2">{{getVatAmount() | currency: "EUR" : "symbol"}}</h4>
                                         </div>
                                         <div class="border-bottom d-flex justify-content-between align-items-center">
                                             <h3 class="mb-0">Grand Total:</h3>
-                                            <h2 class="mb-0">{{grandTotal | currency: "EUR" : "symbol"}}</h2>
+                                            <h2 class="mb-0">{{getTotalWithVat() | currency: "EUR" : "symbol"}}</h2>
                                         </div>
                                         <div class="d-flex justify-content-end mt-4">
                                             <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">CHECKOUT</a>
