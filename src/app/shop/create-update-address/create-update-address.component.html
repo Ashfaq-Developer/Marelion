@@ -1,145 +1,100 @@
-<div class="modal-header">
+<div class="modal-header p-4">
 	<h4 class="modal-title">Create Address</h4>
 	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
 </div>
-<div class="modal-body">
-	<form class="row" [formGroup]="addressForm" *ngIf="ready">
+<div class="modal-body p-4">
+	<form class="row " [formGroup]="addressForm" *ngIf="ready">
 		<div class="col-md-12">
-			<label for="lastName" class="form-label">Address</label>
-			<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['address']">
-			  <input type="text" class="form-control" id="address" formControlName="address">
+			<div class="mb-4">
+				<label for="lastName" class="form-label">Address</label>
+				<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['street']">
+				  <input type="text" class="form-control" id="street" formControlName="street">
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<!-- <div class="col-md-6">
+			<div class="mb-4">
+				<label for="name" class="form-label">Moble Number</label>
+			<app-form-error-wrapper [controlName]="'Number'" [control]="addressForm.controls['number']">
+			<input type="text" class="form-control" id="number" formControlName="number">
+			</app-form-error-wrapper>
+			</div>
+		</div> -->
+		<div class="col-md-6">
+			<label for="lastName" class="form-label">Landmark (Optional)</label>
+			<app-form-error-wrapper [controlName]="'Landmark'" [control]="addressForm.controls['flat']">
+			  <input type="text" class="form-control" id="landmark" formControlName="flat">
 		    </app-form-error-wrapper>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-5">
-				<label for="name" class="form-label">Moble Number</label>
-			<app-form-error-wrapper [controlName]="'Number'" [control]="addressForm.controls['number']">
-			<input type="text" class="form-control" id="number" formControlName="number">  
-			</app-form-error-wrapper>
+			<div class="mb-4">
+				<label for="name" class="form-label">Province</label>
+				<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['province']">
+				<input type="text" class="form-control" id="province" formControlName="province">
+				</app-form-error-wrapper>
 			</div>
 		</div>
 		<div class="col-md-6">
-			<label for="lastName" class="form-label">Landmark (Optional)</label>
-			<app-form-error-wrapper [controlName]="'Landmark'" [control]="addressForm.controls['landmark']">
-			  <input type="text" class="form-control" id="landmark" formControlName="landmark">
-		    </app-form-error-wrapper>
+			<div class="mb-4">
+				<label for="name" class="form-label">City</label>
+				<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
+				<input type="text" class="form-control" id="city" formControlName="city">
+				</app-form-error-wrapper>
+			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-5">
-				<label for="name" class="form-label">Province</label>
-			<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['province']">
-			<input type="text" class="form-control" id="province" formControlName="province">  
-			</app-form-error-wrapper>
+			<div class="mb-4">
+				<label for="name" class="form-label">Area</label>
+				<app-form-error-wrapper [controlName]="'Area'" [control]="addressForm.controls['area']">
+				<input type="text" class="form-control" id="area" formControlName="area">
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="mb-4">
+				<label for="name" class="form-label">Post Code</label>
+				<app-form-error-wrapper [controlName]="'Post Code'" [control]="addressForm.controls['postCode']">
+				<input type="text" class="form-control" id="postCode" formControlName="postCode">
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="mb-4">
+				<label for="name" class="form-label">Country</label>
+				<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
+				<select class="form-control"  id="country" formControlName="country">
+					<option *ngFor="let country of countries" value="{{country.code}}">{{country.name}}</option>
+				  </select>
+				</app-form-error-wrapper>
 			</div>
 		</div>
 		<div class="col-md-6">
 			<label for="lastName" class="form-label">Select a label for effective delivery:</label>
 			<div class="row">
 				<div class="col-6">
-					<div class="btn-home py-2">
-						<button type="button" class="bg-transparent">Home</button>
-					</div>
+					<button class="tg-btn py-2 {{selectedAddressName == 'home' ? 'bg-dark text-white': 'bg-white text-dark'}}"  (click)="changeAddressName('home')">
+						<i class="fa-solid fa-house"></i> Home
+					</button>
 				</div>
 
 				<div class="col-6">
-					<div class="btn-home py-2">
-						<button type="button" class="bg-transparent">Office</button>
-					</div>
+					<button class="tg-btn py-2 {{selectedAddressName == 'office' ? 'bg-dark text-white': 'bg-white text-dark'}}" (click)="changeAddressName('office')">
+						<i class="fa-solid fa-building"></i> Office
+					</button>
 				</div>
 			</div>
 		</div>
 		<div class="col-md-6">
-			<label for="name" class="form-label">City</label>
-			<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
-			<input type="text" class="form-control" id="city" formControlName="city">  
-			</app-form-error-wrapper>
-		</div>
-		<div class="col-md-6">
-			<label for="lastName" class="form-label">Default Address (Optional)</label>
-			<!-- <app-form-error-wrapper [controlName]="'Post Code'" [control]="addressForm.controls['postCode']">
-			  <input type="text" class="form-control" id="postCode" formControlName="postCode">
-		    </app-form-error-wrapper> -->
-			<div class="box border p-3">
-				<div class="form-check">
-					<input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
-					<label class="form-check-label" for="flexCheckDefault">
-					  Default delivery address
-					</label>
-				  </div>
-				  <div class="form-check">
-					<input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked>
-					<label class="form-check-label" for="flexCheckChecked">
-					  Default billing address
-					</label>
-				</div>
-				<p>Your existing default address setting will be replaced if you make some changes here.</p>
+			<div class="form-check mt-3">
+				<input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" formControlName="isDefaultAddress">
+				<label class="form-check-label" for="flexCheckDefault">
+					Default delivery address
+				</label>
 			</div>
 		</div>
-		<div class="col-md-6">
-			<label for="name" class="form-label">Area</label>
-			<app-form-error-wrapper [controlName]="'Area'" [control]="addressForm.controls['area']">
-			<input type="text" class="form-control" id="area" formControlName="area">  
-			</app-form-error-wrapper>
-		</div>
-		<!-- <div class="col-12 col-lg-4 mb-3">
-			<label class="form-label">Street</label>
-			<app-form-error-wrapper [controlName]="'Street'" [control]="addressForm.controls['street']">
-			  <input type="text" class="form-control form-control-solid" placeholder="Street" id="street" formControlName="street">
-			</app-form-error-wrapper>  
-		</div> 
-		<div class="col-12 col-md-4 mb-3">
-			<label class="form-label">Area</label>
-			<app-form-error-wrapper [controlName]="'Area'" [control]="addressForm.controls['area']">
-			   <input type="text" class="form-control form-control-solid" placeholder="Area" formControlName="area">
-		    </app-form-error-wrapper>
-		</div>
-		<div class="col-12 col-md-4 mb-3">
-			<label class="form-label">Building</label>
-			<app-form-error-wrapper [controlName]="'Building'" [control]="addressForm.controls['building']">
-			  <input type="text" class="form-control form-control-solid" placeholder="Building" formControlName="building">
-			</app-form-error-wrapper>  
-		</div>
-		<div class="col-12 col-lg-4 mb-3">
-			<label class="form-label">City</label>
-			<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
-			   <input type="text" class="form-control form-control-solid" placeholder="City" formControlName="city">
-		    </app-form-error-wrapper>
-		</div>
-		<div class="col-12 col-lg-4 mb-3">
-			<label class="form-label">Country</label>
-			<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
-			  <input type="text" class="form-control form-control-solid" placeholder="Country" formControlName="country">
-			</app-form-error-wrapper>
-		</div>
-		<div class="col-12 col-md-4 mb-3">
-			<label class="form-label">Flat</label>
-			<app-form-error-wrapper [controlName]="'Flat'" [control]="addressForm.controls['flat']">
-			  <input type="text" class="form-control form-control-solid" placeholder="Flat" formControlName="flat">
-		    </app-form-error-wrapper>
-		</div> -->
-		<!-- <div class="col-12 col-md-4 mb-3">
-			<label class="form-label">Select a label for effective delivery:</label>
-			<div class="d-grid col-6 gap-2 d-md-block">
-				<button class="btn btn-primary" type="button">Button</button>
-				<button class="btn btn-primary" type="button">Button</button>
-			</div>
-			<div class="row">
-				<div class="col-6">
-					<div class="btn-home py-2">
-						<button type="button" class="bg-transparent">Home</button>
-					</div>
-				</div>
-
-				<div class="col-6">
-					<div class="btn-home py-2">
-						<button type="button" class="bg-transparent">Office</button>
-					</div>
-				</div>
-			</div>
-		</div> -->
 	</form>
 </div>
-<div class="modal-footer">
-	<button type="button" class="Button btn btn-primary">Save changes</button>
-	<button type="button" class="Button btn btn-secondary" data-dismiss="modal">Close</button>
+<div class="modal-footer p-4">
+	<button type="button" class="tg-btn" [disabled]="!this.addressForm.valid || httpProcess" (click)="saveChanges()">Save changes</button>
+	<button type="button" class="tg-btn bg-danger" (click)="close()">Close</button>
 </div>

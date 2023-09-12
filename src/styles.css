@@ -27,3 +27,11 @@ input {
 .cursor-not-allowed {
   cursor: not-allowed !important;
 }
+
+.text-dark {
+  color: #000 !important;
+}
+
+.text-capitalize {
+  text-transform: capitalize !important;
+}
