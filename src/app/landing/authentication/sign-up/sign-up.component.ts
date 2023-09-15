@@ -32,7 +32,8 @@ export class SignUpComponent extends AbstractBaseComponent {
       LastName: ['', [Validators.required]],
       Email: ['', [Validators.required]],
       Password: ['', [Validators.required]],
-      ConfirmationPassword: ['', [Validators.required]]
+      ConfirmationPassword: ['', [Validators.required]],
+      IsCustomer: [true, [Validators.required]]
     });
     this.ready = true;
   }

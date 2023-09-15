@@ -28,9 +28,9 @@
 		</div>
 		<div class="col-md-6">
 			<div class="mb-4">
-				<label for="name" class="form-label">Province</label>
-				<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['province']">
-				<input type="text" class="form-control" id="province" formControlName="province">
+				<label for="building" class="form-label">Province</label>
+				<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['building']">
+				<input type="text" class="form-control" id="building" formControlName="building">
 				</app-form-error-wrapper>
 			</div>
 		</div>
@@ -95,6 +95,6 @@
 	</form>
 </div>
 <div class="modal-footer p-4">
-	<button type="button" class="tg-btn" [disabled]="!this.addressForm.valid || httpProcess" (click)="saveChanges()">Save changes</button>
 	<button type="button" class="tg-btn bg-danger" (click)="close()">Close</button>
+	<button type="button" class="tg-btn" [disabled]="!this.addressForm.valid || httpProcess" (click)="saveChanges()">Save changes</button>
 </div>

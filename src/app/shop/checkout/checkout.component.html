@@ -30,12 +30,17 @@
                                 <app-loader></app-loader>
                             </div>
                             <div class="col-6" *ngFor="let address of addressList">
-                                <div class="card p-3">
+                                <div class="card p-3 {{(address.id == defaultAddress.id) ? 'border-dark' : ''}} cursor-pointer" (click)="selectedAddress(address)">
                                     <div class="d-flex {{(address.name == '') ? 'justify-content-end' : 'justify-content-between'}}  mb-3">
-                                        <span class="badge bg-primary mb-0 w-auto text-capitalize" *ngIf="address.name != ''">{{address.name}}</span>
+                                        <div>
+                                            <span class="badge {{address.name == 'home' ? 'bg-danger' : 'bg-success'}} mb-0 w-auto text-capitalize me-2" *ngIf="address.name != ''">{{address.name}}</span>
+                                            <span class="badge bg-dark mb-0 w-auto text-capitalize" *ngIf="address.isDefaultAddress">Default</span>
+                                        </div>
+
                                         <button type="button" class="btn-edit" (click)="showAddressModal(address)">EDIT</button>
                                     </div>
                                     <p class="Address">{{address?.street || '--' }}</p>
+                                    <p class="Address">{{address?.postCode || '--' }}, {{address.country}}</p>
                                 </div>
                             </div>
 

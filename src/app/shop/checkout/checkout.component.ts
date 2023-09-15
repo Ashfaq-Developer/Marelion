@@ -74,4 +74,8 @@ export class CheckoutComponent extends Vendor {
       this.loadingFinished();
     }
   }
+
+  selectedAddress(address) {
+    this.defaultAddress = address;
+  }
 }
