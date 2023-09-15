@@ -26,7 +26,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_PROCEED_TO_CHECKOUT: string = 'pay/{orderId}/{paymentProvider}/process';
   private readonly URL_PAYMENT_PROCCESSED: string = 'payment/check/{orderUUID}/{responseType}';
   private readonly URL_GET_CUSTOMER_WITH_ADDRESSES: string = 'customers/{id}/show';
-  private readonly URL_SAVE_CUSTOMER_ADDRESSES: string = 'customers/{id}/update-with-address';
+  private readonly URL_SAVE_CUSTOMER_ADDRESSES: string = 'customers-address/update-or-create';
   private readonly URL_RECALCULATE_ORDER: string = 'order/{orderId}/shipping-cost/{countryCode}';
   private readonly URL_FETCH_ORDER_BY_UUID: string = 'order/uuid/{orderUUID}';
   private readonly URL_GET_ORDER_PRODUCT_IMAGE: string = 'media/{moduleId}/{relationId}';
@@ -156,8 +156,8 @@ export class VendorService extends BaseAPIClass {
   }
 
   public async saveCustomerAddressesAsync(id: number, payload: any) {
-    const url = this.URL_SAVE_CUSTOMER_ADDRESSES.replace('{id}', id.toString());
-    return await firstValueFrom(this.postAsync<any>(url, payload, {}, false));
+    // const url = this.URL_SAVE_CUSTOMER_ADDRESSES.replace('{id}', id.toString());
+    return await firstValueFrom(this.postAsync<any>(this.URL_SAVE_CUSTOMER_ADDRESSES, payload, {}, false));
   }
 
   public getTranslatedValue(products: IProducts[], productId: number, key: string, currentLan: string) {

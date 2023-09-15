@@ -35,7 +35,6 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
       street: [this.getValue(model, 'street', ''), [ Validators.required]],
       postCode: [this.getValue(model, 'postCode', ''), [Validators.required]],
       city: [this.getValue(model, 'city', ''), [Validators.required]],
-      province: [this.getValue(model, 'province', ''), [Validators.required]],
       area: [this.getValue(model, 'area', ''), [Validators.required]],
       country: [this.getValue(model, 'country', ''), [Validators.required]],
       flat: [this.getValue(model, 'flat', ''), []],
