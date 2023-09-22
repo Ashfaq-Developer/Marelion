@@ -4,11 +4,9 @@ import { AuthenticationService } from '../authentication.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { LocalStorageService } from '../local-storage.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SocialAuthService } from '../social-auth.service';
-declare const $: any;
-declare const gapi: any;
+declare const FB: any;
 
 @Component({
   selector: 'app-login',
@@ -111,6 +109,15 @@ export class LoginComponent extends AbstractBaseComponent{
     }).catch(error=>{
       console.log('error is ',error);
 
+    });
+  }
+
+
+  public loginWithFacebook() {
+    FB.login((response: any) => {
+      console.log('====================================');
+      console.log(response);
+      console.log('====================================');
     });
   }
 

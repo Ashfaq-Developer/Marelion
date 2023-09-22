@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { AuthenticationService } from '../authentication.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { SocialAuthService } from '../social-auth.service';
+declare const FB: any;
 
 @Component({
   selector: 'app-sign-up',
@@ -19,7 +21,8 @@ export class SignUpComponent extends AbstractBaseComponent {
 
   constructor (
     private formBuilder: FormBuilder,
-    private authenticationService: AuthenticationService
+    private authenticationService: AuthenticationService,
+    private socialAuthService: SocialAuthService
   ) {super();}
 
   ngOnInit () {
@@ -66,6 +69,26 @@ export class SignUpComponent extends AbstractBaseComponent {
       this.httpProcessEnd();
       this.isSignupFailed = true;
     }
+  }
+
+  public async loginWithGoogle() {
+    this.socialAuthService.signInWithGoogle().then((googleUSer)=>{
+      console.log('google user',googleUSer );
+      const user = googleUSer.getAuthResponse();
+      console.log('actual user',user);
+    }).catch(error=>{
+      console.log('error is ',error);
+
+    });
+  }
+
+
+  public loginWithFacebook() {
+    FB.login((response: any) => {
+      console.log('====================================');
+      console.log(response);
+      console.log('====================================');
+    });
   }
 
 }
