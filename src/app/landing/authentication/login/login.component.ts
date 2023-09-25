@@ -25,8 +25,8 @@ export class LoginComponent extends AbstractBaseComponent{
   public type: string = '';
   public user: any;
   public loggedIn: boolean;
-  private readonly FACEBOOK_APP_ID: string = '121101894426635';
-  private readonly FACEBOOK_SECRET: string = 'e89380a49cd48531caf54b0b5f2dd7e9';
+  private readonly FACEBOOK_APP_ID: string = '692921015698151';
+  private readonly FACEBOOK_SECRET: string = '297706b4711c0bd75688dd842de6b91b';
 
 
   constructor (
