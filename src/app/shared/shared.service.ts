@@ -20,6 +20,7 @@ export class SharedService extends BaseAPIClass {
   protected readonly URL_GET_CATEGORIES: string  = 'open/categories/list';
   protected readonly URL_GET_SINGLE_PRODUCT: string  = 'open/product/{id}/view';
   private readonly URL_EMAIL_VERIFICAION: string = 'auth/verify-email';
+  private readonly URL_UPDATE_PROFILE: string = 'users/{id}/update';
 
   constructor(
     protected override httpClient: HttpClient,
@@ -50,5 +51,9 @@ export class SharedService extends BaseAPIClass {
 
    public async asyncEmailTokenVarification(payload: EmailVerficationPayload) {
     return await firstValueFrom(this.postAsync<Response>(this.URL_EMAIL_VERIFICAION, payload, {}, true));
+   }
+
+   public async asyncUpdateProfile(payload: any) {
+    return await firstValueFrom(this.postAsync((this.URL_UPDATE_PROFILE.replace('{id}', String(payload.id))), payload, {}, true));
    }
 }

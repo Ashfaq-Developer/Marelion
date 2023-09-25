@@ -2,8 +2,11 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { AuthenticationService } from '../authentication.service';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { SocialAuthService } from '../social-auth.service';
+import { LoginSignupWithFacebookPayload } from '../authentication.model';
+import { firstValueFrom } from 'rxjs';
+import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 declare const FB: any;
 
 @Component({
@@ -22,7 +25,9 @@ export class SignUpComponent extends AbstractBaseComponent {
   constructor (
     private formBuilder: FormBuilder,
     private authenticationService: AuthenticationService,
-    private socialAuthService: SocialAuthService
+    private socialAuthService: SocialAuthService,
+    private httpClient: HttpClient,
+    private appDataService: ApplicationDataService,
   ) {super();}
 
   ngOnInit () {
@@ -73,22 +78,33 @@ export class SignUpComponent extends AbstractBaseComponent {
 
   public async loginWithGoogle() {
     this.socialAuthService.signInWithGoogle().then((googleUSer)=>{
-      console.log('google user',googleUSer );
-      const user = googleUSer.getAuthResponse();
-      console.log('actual user',user);
     }).catch(error=>{
       console.log('error is ',error);
-
     });
   }
 
 
-  public loginWithFacebook() {
-    FB.login((response: any) => {
-      console.log('====================================');
-      console.log(response);
-      console.log('====================================');
-    });
+  public async loginWithFacebook() {
+    try {
+      this.httpProcessStart();
+      FB.login(async (response: any) => {
+        const meResponse: any = await firstValueFrom(this.httpClient.get("https://graph.facebook.com/me?fields=first_name,last_name,email,id&access_token=" + response.authResponse.accessToken));
+        const payload: LoginSignupWithFacebookPayload = {
+          facebookId: response.authResponse.userID,
+          facebookToken: response.authResponse.accessToken,
+          email: meResponse.email,
+          lastName: meResponse.last_name,
+          firstName: meResponse.first_name
+        }
+        const userResponse: any = await this.socialAuthService.loginSignupWithFacebook(payload);
+        this.authenticationService.setCredentials(userResponse);
+        await this.appDataService.fetchAppDataAsync();
+        location.href = '/';
+      }, {scope: "email"});
+      this.httpProcessEnd();
+    } catch (error) {
+      this.httpProcessEnd();
+    }
   }
 
 }

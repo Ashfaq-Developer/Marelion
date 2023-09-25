@@ -20,32 +20,33 @@
                 <div class="profile my-5 ">
                     <form class="my-5" [formGroup]="profileForm" *ngIf="ready">
                         <h2 class="text-center fw-bold mt-5 ">Details</h2>
+                        <div class="alert alert-success" role="alert" *ngIf="isChangesUpdated">profile update successfully</div>
                         <div class="row">
                             <div class="col-sm-6">
                                 <div class="mb-2">
                                     <label  class="form-label">First Name <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="First Name" formControlName="firstName">
+                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="First Name" formControlName="FirstName">
                                   </div>
                             </div>
 
                             <div class="col-sm-6">
                                 <div class="mb-2">
                                     <label  class="form-label">Last Name <span class="text-danger">*</span></label>
-                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="Last Name" formControlName="lastName">
+                                    <input type="text" class="form-control rounded-0" id="Full Name" placeholder="Last Name" formControlName="LastName">
                                   </div>
                             </div>
 
                             <div class="col-sm-6">
                                 <div class="mb-2">
                                     <label class="form-label">Email address <span class="text-danger">*</span></label>
-                                    <input type="email" class="form-control rounded-0" value="example@email.com" id="Email address" placeholder="Email address" formControlName="email">
+                                    <input type="email" class="form-control rounded-0 disabled" value="{{profile.email}}" id="Email address" placeholder="Email address" [disabled]="true" readonly>
                                   </div>
                             </div>
 
                             <div class="col-sm-6">
                                 <div class="mb-2">
                                     <label class="form-label">Mobile</label>
-                                    <input type="number" class="form-control rounded-0" id="Mobile" placeholder="Mobile" formControlName="mobile">
+                                    <input type="number" class="form-control rounded-0" id="Mobile" placeholder="Mobile" formControlName="Mobile">
                                   </div>
                             </div>
 
@@ -54,7 +55,7 @@
                         <div class="gap-3 col-12 text-right mt-3">
                             <!-- <button class="tg-btn bg-primary" type="button">CHANGE PASSWORD</button> -->
                             <button class="tg-btn bg-danger" type="button" (click)="logout()">Logout</button>
-                            <button class="tg-btn" type="button" [disabled]="!profileForm.valid || httpProcess">Update</button>
+                            <button class="tg-btn" type="button" [disabled]="!profileForm.valid || httpProcess" (click)="saveChanges()">Update</button>
                         </div>
                     </form>
                 </div>

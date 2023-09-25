@@ -44,3 +44,20 @@
     password: string;
     confirm_password: string;
 }
+
+export interface LoginSignupWithFacebookPayload {
+  facebookId: string;
+  facebookToken: string;
+  email: string;
+  lastName: string;
+  firstName: string;
+}
+
+
+export interface LoginSignupWithGooglePayload {
+  googleId: string;
+  googleToken: string;
+  email: string;
+  lastName: string;
+  firstName: string;
+}

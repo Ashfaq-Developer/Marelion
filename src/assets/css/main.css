@@ -624,7 +624,7 @@ li.tg-rss a { background:#ff6600; }
 	padding: 0 20px;
 }
 .tg-themetabnav li.active a,
-.tg-themetabnav li:hover a { background: #fafafa }
+.tg-themetabnav li:hover a { background: #000; color: #fff; }
 .tg-themetabcontent {
 	width: 100%;
 	float: left;

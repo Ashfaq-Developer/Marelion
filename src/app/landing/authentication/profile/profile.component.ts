@@ -7,6 +7,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Vendor } from 'src/app/shared/Vendor';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
+import { SharedService } from 'src/app/shared/shared.service';
 
 @Component({
   selector: 'app-profile',
@@ -24,6 +25,7 @@ export class ProfileComponent extends Vendor {
     private formBuilder: FormBuilder,
     protected override router: Router,
     protected vendorServce: VendorService,
+    private sharedService: SharedService,
     protected applicationEventService: ApplicationEventService
   ) {
     super(vendorServce, router, applicationEventService);
@@ -39,23 +41,17 @@ export class ProfileComponent extends Vendor {
   }
 
   public async getCurrentProfile() {
-    if(this.currentOrder == null) {
-      this.loadOrder();
-    }
-    const response = await this.vendorServce.getCustomerWithAddressAsync(this.currentOrder.customer.id);
-    this.profile = response.data[0];
-    console.log(this.profile);
-
+    this.profile = await this.applicationDataService.getUser();
     this.initForm();
   }
 
   private initForm() {
     this.profileForm = this.formBuilder.group({
-      customerId: [this.profile.id, []],
-      firstName: [this.profile.firstName, [Validators.required]],
-      lastName: [this.profile.lastName, [Validators.required]],
-      email: [this.profile.email, [Validators.required]],
-      mobile: [this.profile.mobile, []]
+      id: [this.profile.id, []],
+      FirstName: [this.profile.firstName, [Validators.required]],
+      LastName: [this.profile.lastName, [Validators.required]],
+      // Email: [this.profile.email, [Validators.required]],
+      Mobile: [this.profile.mobile, []],
     });
     this.ready = true;
   }
@@ -63,7 +59,7 @@ export class ProfileComponent extends Vendor {
   public saveChanges() {
     try {
       this.httpProcessStart();
-      this.vendorService.saveCustomerAddressesAsync(this.profileForm.value.customerId, this.profileForm.value).then((response) => {
+      this.sharedService.asyncUpdateProfile(this.profileForm.value).then((response) => {
         this.isChangesUpdated = true;
         this.httpProcessEnd();
       }, (error) => {
