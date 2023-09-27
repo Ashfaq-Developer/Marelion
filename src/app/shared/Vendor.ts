@@ -5,6 +5,10 @@ import { Order, OrderProduct, OrderResponse } from "./models/vendor.model";
 import { Injectable } from "@angular/core";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
+import { SharedService } from "./shared.service";
+import { WishlistPayload } from "./models/wishlist.model";
+import { AlertService } from "./services/alert.service";
+import { AuthenticationService } from "../landing/authentication/authentication.service";
 
 
 export class Vendor extends AbstractBaseComponent{
@@ -13,7 +17,10 @@ export class Vendor extends AbstractBaseComponent{
   constructor(
     protected vendorService: VendorService,
     protected router: Router,
-    protected eventService: ApplicationEventService) {
+    protected eventService: ApplicationEventService,
+    protected sharedService: SharedService,
+    protected alertService: AlertService,
+    protected authenticationService: AuthenticationService) {
       super();
   }
 
@@ -200,6 +207,45 @@ export class Vendor extends AbstractBaseComponent{
       } catch (error) {
       }
 
+    }
+
+    public async addProductToWishlist(productId: number) {
+      try {
+        this.httpProcessStart();
+        if(this.authenticationService.isAuthenticated()) {
+          const payload: WishlistPayload = {productId: productId};
+          const response: any = await this.sharedService.asyncCreateWishlist(payload);
+          console.log('====================================');
+          console.log(response);
+          console.log('====================================');
+          this.eventService.fireGenericEvent({name: 'product-added-to-cart'});
+          this.alertService.sucessMessage("", "Product added to wishlist");
+        } else {
+          this.alertService.errorMessage("", "Login Required");
+        }
+        this.httpProcessEnd();
+      } catch (error) {
+        this.httpProcessEnd();
+      }
+    }
+
+    public async deleteProductToWishlist(id: number) {
+      try {
+        this.httpProcessStart();
+          if(this.authenticationService.isAuthenticated()) {
+          const response: any = await this.sharedService.asyncDeleteWishlist(id);
+          console.log('====================================');
+          console.log(response);
+          console.log('====================================');
+          this.eventService.fireGenericEvent({name: 'product-added-to-cart'});
+          this.alertService.sucessMessage("", "Product deleted from wishlist");
+        } else {
+          this.alertService.errorMessage("", "Login Required");
+        }
+        this.httpProcessEnd();
+      } catch (error) {
+        this.httpProcessEnd();
+      }
     }
 
     // public getPorductImage(key: string, value: string) {

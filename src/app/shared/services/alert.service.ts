@@ -19,4 +19,16 @@ export class AlertService {
             showConfirmButton: false,
           });
     }
+
+    public errorMessage(title: string = '', message: string) {
+        let icon: SweetAlertIcon = 'error';
+        let timer: number = 4000;
+        return Swal.fire({
+            title,
+            text: message,
+            icon,
+            timer,
+            showConfirmButton: false,
+          });
+    }
 }

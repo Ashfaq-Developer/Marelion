@@ -8,6 +8,7 @@ import { ProductPaginate } from './models/product.model';
 import { PaginationFilter } from './models/pagination.model';
 import { CategoryPaginate } from './models/catgory.model';
 import { EmailVerficationPayload, Response } from './models/response';
+import { WishlistPayload } from './models/wishlist.model';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +22,10 @@ export class SharedService extends BaseAPIClass {
   protected readonly URL_GET_SINGLE_PRODUCT: string  = 'open/product/{id}/view';
   private readonly URL_EMAIL_VERIFICAION: string = 'auth/verify-email';
   private readonly URL_UPDATE_PROFILE: string = 'users/{id}/update';
+  private readonly URL_GET_CURRENT_USER_WISHLIST: string = 'wishlist/list-by-user';
+  private readonly URL_ADD_PRODUCT_IN_WISHLIST: string = 'wishlist/create';
+  private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';
+
 
   constructor(
     protected override httpClient: HttpClient,
@@ -55,5 +60,17 @@ export class SharedService extends BaseAPIClass {
 
    public async asyncUpdateProfile(payload: any) {
     return await firstValueFrom(this.postAsync((this.URL_UPDATE_PROFILE.replace('{id}', String(payload.id))), payload, {}, true));
+   }
+
+   public async asyncGetCurrentUserWislist() {
+    return firstValueFrom(this.getAsync(this.URL_GET_CURRENT_USER_WISHLIST, {}, {}, false));
+   }
+
+   public async asyncCreateWishlist(payload: WishlistPayload) {
+    return firstValueFrom(this.postAsync<Response>(this.URL_ADD_PRODUCT_IN_WISHLIST, payload, {}, false));
+   }
+
+   public async asyncDeleteWishlist(id: number) {
+    return await firstValueFrom(this.getAsync((this.URL_DELETE_PRODUCT_IN_WISHLIST.replace('{id}', String(id))), {}, {}, true));
    }
 }

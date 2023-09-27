@@ -42,6 +42,7 @@
                                                 <li><i class="icon-store"></i><span>Status: <em>In Stock</em></span></li>
                                             </ul>
                                             <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product, $event)">Add To Basket</a>
+                                            <a class="tg-btn tg-active tg-btn-lg bg-secondary" href="javascript:;" id="product-{{product.id}}" (click)="addProductToWishlist(product.id)">Add To Wishlist</a>
                                             <a class="tg-btn tg-active tg-btn-lg bg-danger" href="javascript:;" (click)="goBack()">Go Back</a>
                                         </div>
                                     </div>
@@ -97,10 +98,10 @@
                                         <div class="tg-backcover"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
                                         <div class="tg-backcover"><img src="https://placehold.co/375x470" *ngIf="product.productImages.length == 0" alt="image description"></div>
                                     </div>
-                                    <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
+                                    <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
                                         <i class="icon-heart"></i>
                                         <span>add to wishlist</span>
-                                    </a> -->
+                                    </a>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <ul class="tg-bookscategories">
@@ -119,8 +120,6 @@
                                         <i class="fa fa-shopping-basket"></i>
                                         <em id="product-{{product.id}}">Add To Basket</em>
                                     </a>
-
-
                                 </div>
                             </div>
                         </div>

@@ -10,6 +10,7 @@ import { Vendor } from 'src/app/shared/Vendor';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { Router } from '@angular/router';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
+import { AuthenticationService } from '../../authentication/authentication.service';
 declare const jQuery: any;
 declare const $: any;
 
@@ -23,15 +24,15 @@ export class HomeComponent extends Vendor{
   public products: Product[] = [];
 
   constructor (
-    private sharedService: SharedService,
-    private localStorageService: LocalStorageService,
+    protected override sharedService: SharedService,
     private applicationEvent: ApplicationEvent,
-    private alertService: AlertService,
+    protected override alertService: AlertService,
     protected override vendorService: VendorService,
     protected override router: Router,
-    protected applicationEventService: ApplicationEventService
+    protected applicationEventService: ApplicationEventService,
+    protected authenticationSercvice: AuthenticationService
   ) {
-    super(vendorService, router, applicationEventService);
+    super(vendorService, router, applicationEventService, sharedService, alertService, authenticationSercvice);
   }
 
   ngOnInit() {

@@ -73,3 +73,31 @@ ul li {
     object-fit: contain;
     background-color: #f3f3f3;
 }
+
+.custom-mega-menu-link {
+    line-height: 1;
+	font-size: 12px;
+    padding: 5px 0px;
+    transition: 0.25s linear;
+    color: #484848;
+}
+
+.custom-mega-menu-link:hover {
+    text-decoration: underline;
+    color: #000;
+}
+
+.tg-headervtwo .tg-navigation > ul {
+    padding: 0px;
+}
+
+@media (max-width: 991px) {
+    .group:focus {
+        color: #000;
+        font-weight: 700;
+    }
+
+    .tg-navigation {
+        height: 50vh;
+    }
+}

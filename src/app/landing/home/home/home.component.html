@@ -36,10 +36,10 @@
                                         <div class="tg-backcover"><img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
                                         <div class="tg-backcover"><img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description"></div>
                                     </div>
-                                    <!-- <a class="tg-btnaddtowishlist" href="javascript:;">
+                                    <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
                                         <i class="icon-heart"></i>
                                         <span>add to wishlist</span>
-                                    </a> -->
+                                    </a>
                                 </figure>
                                 <div class="tg-postbookcontent">
                                     <ul class="tg-bookscategories">

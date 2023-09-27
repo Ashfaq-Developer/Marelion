@@ -7,6 +7,9 @@ import { Router } from '@angular/router';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { CustomerAddress } from 'src/app/shared/models/vendor.model';
+import { SharedService } from 'src/app/shared/shared.service';
+import { AlertService } from 'src/app/shared/services/alert.service';
+import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 
 @Component({
   selector: 'app-checkout',
@@ -28,9 +31,12 @@ export class CheckoutComponent extends Vendor {
     private modalService: NgbModal,
     protected override router: Router,
     protected vendorServce: VendorService,
-    protected applicationEventService: ApplicationEventService
+    protected applicationEventService: ApplicationEventService,
+    protected override sharedService: SharedService,
+    protected override alertService: AlertService,
+    protected authenticationSercvice: AuthenticationService
   ) {
-    super(vendorServce, router, applicationEventService);
+    super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationSercvice);
 
   }
 

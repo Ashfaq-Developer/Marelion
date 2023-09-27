@@ -13,6 +13,7 @@ import { ApplicationDataService } from 'src/app/core/service/application-data.se
 import { Vendor } from '../../Vendor';
 import { ApplicationEventService } from '../../services/applcation-event.service';
 import { VendorService } from '../../services/vendor.service';
+import { AlertService } from '../../services/alert.service';
 declare const jQuery: any;
 
 @Component({
@@ -25,19 +26,21 @@ export class LandingHeaderComponent extends Vendor{
   public groups: Group[] = [];
   public cartProducts: Product[] = [];
   public currentUser: any = null;
+  public wishlist: any = [];
 
   constructor(
-    private sharedService: SharedService,
+    protected override sharedService: SharedService,
     private localStorageServce: LocalStorageService,
     private ApplicationEvent: ApplicationEvent,
     protected override router: Router,
     private activatedRoute: ActivatedRoute,
-    private authenticationService: AuthenticationService,
+    protected override authenticationService: AuthenticationService,
     private applicationDataSerivce: ApplicationDataService,
     protected applicationEventService: ApplicationEventService,
-    protected override vendorService: VendorService
+    protected override vendorService: VendorService,
+    protected override alertService: AlertService
   ) {
-    super(vendorService, router, applicationEventService);
+    super(vendorService, router, applicationEventService, sharedService, alertService, authenticationService);
   }
 
   ngOnInit() {
@@ -45,9 +48,11 @@ export class LandingHeaderComponent extends Vendor{
       this.setInputValue(params);
     })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
+    this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
     this.getCurrentUser();
     this.getGroups();
     this.getCart();
+    this.getCurrentUserWishlist();
     setTimeout(() => {
       this.initJs();
     }, 500);
@@ -73,6 +78,7 @@ export class LandingHeaderComponent extends Vendor{
     switch (event.name) {
       case 'product-added-to-cart':
         this.getCart();
+        this.getCurrentUserWishlist();
         break;
 
       default:
@@ -105,6 +111,14 @@ export class LandingHeaderComponent extends Vendor{
 			jQuery('.menu-item-has-children .tg-dropdowarrow').next().next().slideToggle(300);
 			jQuery('.menu-item-has-children .tg-dropdowarrow').parent('.menu-item-has-children, .menu-item-has-mega-menu').toggleClass('tg-open');
 		});
+
+
+    document.addEventListener('click',function(e: any){
+      // Hamburger menu
+      if(e.target.classList.contains('hamburger-toggle')){
+        e.target.children[0].classList.toggle('active');
+      }
+    })
   }
 
   public searchProduct() {
@@ -154,4 +168,21 @@ export class LandingHeaderComponent extends Vendor{
     jQuery('#tg-navigation').removeClass('in');
     jQuery('#tg-navigation').attr('aria-expanded', 'false');
   }
+
+  private async getCurrentUserWishlist() {
+    try {
+      if(this.authenticationService.isAuthenticated()) {
+        const response: any = await this.sharedService.asyncGetCurrentUserWislist();
+        this.wishlist = response;
+        console.log('====================================');
+        console.log(response);
+        console.log('====================================');
+      } else {
+        this.wishlist = [];
+      }
+    } catch (error) {
+
+    }
+  }
+
 }

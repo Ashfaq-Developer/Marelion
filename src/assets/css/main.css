@@ -678,7 +678,7 @@ li.tg-rss a { background:#ff6600; }
 	color: #fff;
 	padding: 0 10px;
 	text-align: center;
-	background: #f16945;
+	background: #000;
 	display: inline-block;
 	vertical-align: middle;
 	text-transform: capitalize;
@@ -925,7 +925,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	border-radius: 50%;
 	position: absolute;
 	text-align: center;
-	background: #f16945;
+	background: #000;
 	vertical-align: top;
 	display: inline-block;
 	color: #fff !important;
@@ -3460,7 +3460,7 @@ blockquote .tg-bookwriter{
 	line-height:30px;
 	border-radius:50%;
 	position:absolute;
-	background:#f16945;
+	background:#000;
 }
 .tg-featurebook .tg-featureditm figure{margin:0;}
 .tg-featurebook .tg-featureditmcontent{

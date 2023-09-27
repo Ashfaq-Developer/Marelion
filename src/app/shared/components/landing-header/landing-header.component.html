@@ -56,7 +56,7 @@
                             <div id="tg-navigation" class="collapse navbar-collapse tg-navigation">
                                 <ul>
                                 <li class="menu-item-has-children menu-item-has-mega-menu">
-                                    <a href="javascript:;">All Categories</a>
+                                    <a href="javascript:;">All Groups</a>
                                     <div class="mega-menu">
                                         <ul class="tg-themetabnav" role="tablist">
                                             <li role="presentation" *ngFor="let group of groups">
@@ -96,16 +96,72 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li [routerLinkActive]="['current-menu-item']">
+                                <!-- <li [routerLinkActive]="['current-menu-item']">
                                     <a href="javascript:;" [routerLink]="['/home']" (click)="hideMobileMenu()">Home</a>
 
                                 </li>
                                 <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;" [routerLink]="['/about']" (click)="hideMobileMenu()">About Us</a></li>
-                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;"  [routerLink]="['/contact']" (click)="hideMobileMenu()">Contact</a></li>
+                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;"  [routerLink]="['/contact']" (click)="hideMobileMenu()">Contact</a></li> -->
+                                <li id="group-{{group.id}}" *ngFor="let group of groups | slice:0:8">
+                                    <a href="javascript:;" data-bs-toggle="dropdown" data-bs-auto-close="outside" class="group">{{group.name | truncate: 15}}</a>
+                                    <div class="dropdown-menu shadow" style="width: 100%;">
+                                        <div class="mega-content px-4">
+                                            <div class="container">
+                                                <div class="row"  *ngIf="group?._Categories != []">
+                                                    <div class="col-12 col-sm-4 col-md-3 py-4"  *ngFor="let category of group?._Categories | slice:0:4">
+                                                        <h4 class="text-dark fw-bold">{{category.name | truncate: 40}}</h4>
+                                                        <p *ngIf="category._Products.length == 0">No Products</p>
+                                                        <a class="custom-mega-menu-link" href="javascrpt:;" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 40}}</a>
+                                                    </div>
+                                                </div>
+                                                <div class="row" *ngIf="group._Categories.length == 0">
+                                                    <div class="col-12">
+                                                        <h4 class="text-center my-5 py-5">No Categories</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
                             </ul>
                             </div>
                         </nav>
                         <div class="tg-wishlistandcart button-cart-wishilist">
+                            <div class="dropdown tg-themedropdown tg-wishlistdropdown">
+                                <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="tg-themebadge" *ngIf="wishlist.length > 0">{{wishlist.length}}</span>
+                                    <i class="fa-solid fa-heart"></i>
+                                </a>
+                                <div class="dropdown-menu tg-themedropdownmenu pt-0" aria-labelledby="tg-wishlisst">
+                                    <div *ngIf="wishlist.length == 0" class="tg-description pt-4"><p>No products were added to the wishlist!</p></div>
+                                    <div class="tg-minicartbody" *ngFor="let wishlist of wishlist">
+                                        <div class="tg-minicarproduct pt-4">
+                                            <figure *ngIf="wishlist.product.productImages">
+                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+wishlist.product.productImages[0].image" *ngIf="wishlist.product.productImages.length > 0" alt="image description">
+                                                <img src="https://placehold.co/70x70" *ngIf="wishlist.product.productImages.length == 0" alt="image description">
+                                            </figure>
+                                            <figure *ngIf="!wishlist.product.productImages">
+                                                <img src="https://placehold.co/70x70" alt="image description">
+                                            </figure>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="tg-minicarproductdata">
+                                                    <h5><a href="javascript:;"  [routerLink]="['/single-product/'+wishlist.product.id]">{{wishlist.product.name}}</a></h5>
+                                                    <h6>
+                                                        <a href="javascript:;">
+                                                            {{wishlist.product.retailPrice | currency: "EUR" : "symbol"}}
+                                                        </a>
+                                                    </h6>
+                                                </div>
+                                                <div>
+                                                    <a href="javascript:;" (click)="deleteProductToWishlist(wishlist.id)">
+                                                        <i class="fa-solid fa-times" style="font-size: 16px;"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="dropdown tg-themedropdown tg-minicartdropdown">
                                 <a href="javascript:;" id="tg-minicart" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="tg-themebadge" *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>

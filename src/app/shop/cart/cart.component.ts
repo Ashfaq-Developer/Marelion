@@ -7,8 +7,10 @@ import { LocalStorageService } from 'src/app/landing/authentication/local-storag
 import { Vendor } from 'src/app/shared/Vendor';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
 import { Product } from 'src/app/shared/models/product.model';
+import { AlertService } from 'src/app/shared/services/alert.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { VendorService } from 'src/app/shared/services/vendor.service';
+import { SharedService } from 'src/app/shared/shared.service';
 declare const $: any;
 
 @Component({
@@ -28,12 +30,14 @@ export class CartComponent extends Vendor {
   constructor(
     private localStorageServce: LocalStorageService,
     private applicationEvent: ApplicationEvent,
-    private authenticationService: AuthenticationService,
+    protected override authenticationService: AuthenticationService,
     protected override router: Router,
     protected vendorServce: VendorService,
-    protected applicationEventService: ApplicationEventService
+    protected applicationEventService: ApplicationEventService,
+    protected override sharedService: SharedService,
+    protected override alertService: AlertService
   ) {
-    super(vendorServce, router, applicationEventService);
+    super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationService);
   }
 
   ngOnInit() {
