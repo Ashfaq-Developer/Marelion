@@ -1,0 +1,16 @@
+.custom-select-box {
+    cursor: pointer;
+    transition: 0.50s linear;
+}
+
+.custom-select-box:hover {
+    background-color: #F2F2F2 !important;
+}
+
+.custom-select-box.active {
+    background-color: #000 !important;
+}
+
+.custom-select-box.active > * {
+    color: #fff;
+}

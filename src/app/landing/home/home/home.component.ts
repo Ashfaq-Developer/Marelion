@@ -1,9 +1,7 @@
 import { Component } from '@angular/core';
-import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
 import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
-import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { AlertService } from 'src/app/shared/services/alert.service';
 import { Vendor } from 'src/app/shared/Vendor';
@@ -11,6 +9,8 @@ import { VendorService } from 'src/app/shared/services/vendor.service';
 import { Router } from '@angular/router';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { AuthenticationService } from '../../authentication/authentication.service';
+import { Category } from 'src/app/shared/models/catgory.model';
+import { Response } from 'src/app/shared/models/response';
 declare const jQuery: any;
 declare const $: any;
 
@@ -22,6 +22,9 @@ declare const $: any;
 export class HomeComponent extends Vendor{
 
   public products: Product[] = [];
+  public featureCats: Category[] = [];
+  public selectedCatId: number = null;
+  public bookSlide: any;
 
   constructor (
     protected override sharedService: SharedService,
@@ -37,6 +40,7 @@ export class HomeComponent extends Vendor{
 
   ngOnInit() {
     this.getProducts();
+    this.getFeatureCategories();
     setTimeout ( () => {
       this.initHomeSlider();
     }, 200)
@@ -64,8 +68,8 @@ export class HomeComponent extends Vendor{
   private booksSlider() {
 
     // Best Book Slider
-    var _tg_bestsellingbooksslider = jQuery('#tg-bestsellingbooksslider');
-	  _tg_bestsellingbooksslider.owlCarousel({
+    this.bookSlide = jQuery('#tg-bestsellingbooksslider');
+	  this.bookSlide.owlCarousel({
       nav: true,
       loop: false,
       margin: 30,
@@ -268,13 +272,24 @@ export class HomeComponent extends Vendor{
     });
   }
 
-  private async getProducts() {
+  private async getProducts(categoryId: number = null) {
     try {
+      this.products = [];
       this.loadingStart();
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 10
-      };
+      let filter: PaginationFilter;
+      if(categoryId) {
+        filter = {
+          pageNumber: 1,
+          pageSize: 10,
+          categoryId: categoryId
+        };
+
+      } else {
+        filter = {
+          pageNumber: 1,
+          pageSize: 10
+        };
+      }
       const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
       this.products = response.data;
       this.loadingFinished();
@@ -301,6 +316,25 @@ export class HomeComponent extends Vendor{
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     button.html("Added To Basket");
     button.css({ 'font-size': '11px' });
+  }
+
+  public async getFeatureCategories() {
+    try {
+      this.loadingStart();
+      const response: Response = await this.vendorService.getFeatureCategories();
+      this.featureCats = response.data;
+      this.loadingFinished();
+    } catch (error) {
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+    }
+  }
+
+  public setCatForProduct(id: number) {
+    $('#tg-bestsellingbooksslider').owlCarousel('destroy');
+    this.selectedCatId = id;
+    this.getProducts(this.selectedCatId);
   }
 
 }

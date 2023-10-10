@@ -1,5 +1,5 @@
 <header id="tg-header" class="tg-header tg-headervtwo tg-haslayout">
-    <div class="tg-topbar">
+    <!-- <div class="tg-topbar">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -13,16 +13,14 @@
                     </ul>
                     <a href="javascript:;" [routerLink]="['/auth']">
                         <div class="tg-userlogin">
-                            <!-- <figure><a href="javascript:;"><img src="assets/images/users/img-01.jpg" alt="image description"></a></figure> -->
-                            <!-- <span>Hi, Melonie</span> -->
                             <span>{{ currentUser? currentUser.firstName+' '+currentUser.lastName : 'Login'}}</span>
                         </div>
                     </a>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="tg-middlecontainer">
+    </div> -->
+    <!-- <div class="tg-middlecontainer">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
@@ -34,6 +32,102 @@
                                 <button type="submit" class="tg-btn" (click)="searchProduct()">Search</button>
                             </fieldset>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <div class="tg-middlecontainer">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <strong class="tg-logo"><a href="javascript:;" [routerLink]="['/']"><img src="assets/images/logo.png" width="200" alt="logo"></a></strong>
+                    <div class="tg-wishlistandcart">
+                        <div class="dropdown tg-themedropdown tg-wishlistdropdown">
+                            <a href="javascript:;" [routerLink]="['/auth']" id="tg-wishlisst" class="tg-btnthemedropdown bg-light">
+                                <span>{{ currentUser? currentUser.firstName+' '+currentUser.lastName : 'Login'}}</span>
+                            </a>
+                        </div>
+                        <div class="dropdown tg-themedropdown tg-wishlistdropdown">
+                            <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown bg-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="tg-themebadge" *ngIf="wishlist.length > 0">{{wishlist.length}}</span>
+                                <i class="fa-solid fa-heart text-dark me-1"></i>
+                                <span>Wishlist</span>
+                            </a>
+                            <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-wishlisst">
+                                <div *ngIf="wishlist.length == 0" class="tg-description"><p>No products were added to the wishlist!</p></div>
+                                <div class="tg-minicartbody" *ngFor="let wishlist of wishlist">
+                                    <div class="tg-minicarproduct pt-4">
+                                        <figure *ngIf="wishlist.product.productImages">
+                                            <img class="cart-product" [src]="'data:image/jpeg;base64,'+wishlist.product.productImages[0].image" *ngIf="wishlist.product.productImages.length > 0" alt="image description">
+                                            <img src="https://placehold.co/70x70" *ngIf="wishlist.product.productImages.length == 0" alt="image description">
+                                        </figure>
+                                        <figure *ngIf="!wishlist.product.productImages">
+                                            <img src="https://placehold.co/70x70" alt="image description">
+                                        </figure>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="tg-minicarproductdata">
+                                                <h5><a href="javascript:;"  [routerLink]="['/single-product/'+wishlist.product.id]">{{wishlist.product.name}}</a></h5>
+                                                <h6>
+                                                    <a href="javascript:;">
+                                                        {{wishlist.product.retailPrice | currency: "EUR" : "symbol"}}
+                                                    </a>
+                                                </h6>
+                                            </div>
+                                            <div>
+                                                <a href="javascript:;" (click)="deleteProductToWishlist(wishlist.id)">
+                                                    <i class="fa-solid fa-times" style="font-size: 16px;"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown tg-themedropdown tg-minicartdropdown">
+                            <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="tg-themebadge" *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
+                                <i class="fa-solid fa-cart-shopping text-dark me-1"></i>
+                                <span>{{getTotal() | currency: "EUR" : "symbol"}}</span>
+                            </a>
+                            <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-minicart">
+                                <div *ngIf="cartProducts.length == 0" class="tg-description"><p>No products were added to the cart!</p></div>
+                                <div class="tg-minicartbody" *ngFor="let product of cartProducts">
+                                    <div class="tg-minicarproduct">
+                                        <figure *ngIf="product.productImages">
+                                            <img class="cart-product" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
+                                            <img src="https://placehold.co/70x70" *ngIf="product.productImages.length == 0" alt="image description">
+                                        </figure>
+                                        <figure *ngIf="!product.productImages">
+                                            <img src="https://placehold.co/70x70" alt="image description">
+                                        </figure>
+                                        <div class="tg-minicarproductdata">
+                                            <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product?.productName}}</a></h5>
+                                            <h6><a href="javascript:;">{{product.subTotal | currency: "EUR" : "symbol"}}</a></h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tg-minicartfoot" *ngIf="cartProducts.length > 0">
+                                    <a class="tg-btnemptycart" href="javascript:;" (click)="clearCart()">
+                                        <i class="fa fa-trash-o"></i>
+                                        <span>Clear Your Cart</span>
+                                    </a>
+                                    <span class="tg-subtotal">Subtotal: <strong>{{getTotal() | currency: "EUR" : "symbol"}}</strong></span>
+                                    <div class="tg-btns">
+                                        <a class="tg-btn tg-active" href="javascript:;" [routerLink]="['/shop/cart']">View Cart</a>
+                                        <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tg-searchbox me-sm-0 me-md-3">
+                        <form class="tg-formtheme tg-formsearch">
+                            <fieldset>
+                                <input type="text" name="search"id="product-search-input" class="typeahead form-control" placeholder="Search products">
+                                <button type="submit" class="tg-btn" (click)="searchProduct()">Search</button>
+                            </fieldset>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -96,13 +190,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <!-- <li [routerLinkActive]="['current-menu-item']">
-                                    <a href="javascript:;" [routerLink]="['/home']" (click)="hideMobileMenu()">Home</a>
-
-                                </li>
-                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;" [routerLink]="['/about']" (click)="hideMobileMenu()">About Us</a></li>
-                                <li [routerLinkActive]="['current-menu-item']"><a href="javascript:;"  [routerLink]="['/contact']" (click)="hideMobileMenu()">Contact</a></li> -->
-                                <li id="group-{{group.id}}" *ngFor="let group of groups | slice:0:8">
+                                <li id="group-{{group.id}}" *ngFor="let group of groups | slice:0:13">
                                     <a href="javascript:;" data-bs-toggle="dropdown" data-bs-auto-close="outside" class="group">{{group.name | truncate: 15}}</a>
                                     <div class="dropdown-menu shadow" style="width: 100%;">
                                         <div class="mega-content px-4">
@@ -126,78 +214,6 @@
                             </ul>
                             </div>
                         </nav>
-                        <div class="tg-wishlistandcart button-cart-wishilist">
-                            <div class="dropdown tg-themedropdown tg-wishlistdropdown">
-                                <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge" *ngIf="wishlist.length > 0">{{wishlist.length}}</span>
-                                    <i class="fa-solid fa-heart"></i>
-                                </a>
-                                <div class="dropdown-menu tg-themedropdownmenu pt-0" aria-labelledby="tg-wishlisst">
-                                    <div *ngIf="wishlist.length == 0" class="tg-description pt-4"><p>No products were added to the wishlist!</p></div>
-                                    <div class="tg-minicartbody" *ngFor="let wishlist of wishlist">
-                                        <div class="tg-minicarproduct pt-4">
-                                            <figure *ngIf="wishlist.product.productImages">
-                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+wishlist.product.productImages[0].image" *ngIf="wishlist.product.productImages.length > 0" alt="image description">
-                                                <img src="https://placehold.co/70x70" *ngIf="wishlist.product.productImages.length == 0" alt="image description">
-                                            </figure>
-                                            <figure *ngIf="!wishlist.product.productImages">
-                                                <img src="https://placehold.co/70x70" alt="image description">
-                                            </figure>
-                                            <div class="d-flex justify-content-between align-items-center">
-                                                <div class="tg-minicarproductdata">
-                                                    <h5><a href="javascript:;"  [routerLink]="['/single-product/'+wishlist.product.id]">{{wishlist.product.name}}</a></h5>
-                                                    <h6>
-                                                        <a href="javascript:;">
-                                                            {{wishlist.product.retailPrice | currency: "EUR" : "symbol"}}
-                                                        </a>
-                                                    </h6>
-                                                </div>
-                                                <div>
-                                                    <a href="javascript:;" (click)="deleteProductToWishlist(wishlist.id)">
-                                                        <i class="fa-solid fa-times" style="font-size: 16px;"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="dropdown tg-themedropdown tg-minicartdropdown">
-                                <a href="javascript:;" id="tg-minicart" class="tg-btnthemedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge" *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
-                                    <i class="fa-solid fa-cart-shopping"></i>
-                                </a>
-                                <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-minicart">
-                                    <div *ngIf="cartProducts.length == 0" class="tg-description"><p>No products were added to the cart!</p></div>
-                                    <div class="tg-minicartbody" *ngFor="let product of cartProducts">
-                                        <div class="tg-minicarproduct">
-                                            <figure *ngIf="product.productImages">
-                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-                                                <img src="https://placehold.co/70x70" *ngIf="product.productImages.length == 0" alt="image description">
-                                            </figure>
-                                            <figure *ngIf="!product.productImages">
-                                                <img src="https://placehold.co/70x70" alt="image description">
-                                            </figure>
-                                            <div class="tg-minicarproductdata">
-                                                <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product?.productName}}</a></h5>
-                                                <h6><a href="javascript:;">{{product.subTotal | currency: "EUR" : "symbol"}}</a></h6>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tg-minicartfoot" *ngIf="cartProducts.length > 0">
-                                        <a class="tg-btnemptycart" href="javascript:;" (click)="clearCart()">
-                                            <i class="fa fa-trash-o"></i>
-                                            <span>Clear Your Cart</span>
-                                        </a>
-                                        <span class="tg-subtotal">Subtotal: <strong>{{getTotal() | currency: "EUR" : "symbol"}}</strong></span>
-                                        <div class="tg-btns">
-                                            <a class="tg-btn tg-active" href="javascript:;" [routerLink]="['/shop/cart']">View Cart</a>
-                                            <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-import { firstValueFrom } from 'rxjs';
+import { first, firstValueFrom } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ProductsResponse, SeasonsResponse } from '../models/products.model';
@@ -33,6 +33,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_RECALCULATE_POSTAGE: string = 'shipping-services/{countryCode}/{city}';
   private readonly URL_RECALCULATE_POSTAGE_RATE: string = 'order/{orderId}/shipping-service/{shippingServiceId}';
   private readonly URL_REMOVE_ALL_PRODUCT_FROM_ORDER: string = 'order/remove-all-products';
+  private readonly URL_GET_FEATURED_CATEGORIES: string  = 'open/category/featured';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -200,6 +201,10 @@ export class VendorService extends BaseAPIClass {
 
   public async removeAllProductFromOrder(payload: RemoveAllProductPaload) {
     return await firstValueFrom(this.postAsync<any>(this.URL_REMOVE_ALL_PRODUCT_FROM_ORDER, payload, {}, false));
+  }
+
+  public async getFeatureCategories() {
+    return await firstValueFrom(this.getAsync<any>(this.URL_GET_FEATURED_CATEGORIES, {}, {}, true));
   }
 }
 export interface VendorUser {
