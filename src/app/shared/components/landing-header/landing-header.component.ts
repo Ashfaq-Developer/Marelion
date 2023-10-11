@@ -100,7 +100,7 @@ export class LandingHeaderComponent extends Vendor{
         SCROLL TO TOP
     --------------------------------------*/
     var _tg_btnscrolltop = jQuery("#tg-btnbacktotop");
-    _tg_btnscrolltop.on('click', function(){
+    _tg_btnscrolltop.on('hover', function(){
       var _scrollUp = jQuery('html, body');
       _scrollUp.animate({ scrollTop: 0 }, 'slow');
     })
@@ -174,9 +174,6 @@ export class LandingHeaderComponent extends Vendor{
       if(this.authenticationService.isAuthenticated()) {
         const response: any = await this.sharedService.asyncGetCurrentUserWislist();
         this.wishlist = response;
-        console.log('====================================');
-        console.log(response);
-        console.log('====================================');
       } else {
         this.wishlist = [];
       }
