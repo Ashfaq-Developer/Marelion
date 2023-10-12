@@ -185,4 +185,11 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
+  onMegNavItemHover(groupId: number) {
+    jQuery('.nav-item-mega').removeClass('active');
+    jQuery('.tab-pane').removeClass('active');
+    jQuery('.group-'+groupId).addClass('active');
+    jQuery('.group-pine-'+groupId).addClass('active');
+  }
+
 }

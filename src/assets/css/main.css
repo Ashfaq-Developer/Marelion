@@ -356,7 +356,7 @@ address { font-style: italic; }
 	height:30px;
 	color: #fff;
 	display:block;
-	background:#000;
+	background:#0c131e;
 	overflow:hidden;
 	line-height: 30px;
 	position:relative;
@@ -624,7 +624,7 @@ li.tg-rss a { background:#ff6600; }
 	padding: 0 20px;
 }
 .tg-themetabnav li.active a,
-.tg-themetabnav li:hover a { background: #000; color: #fff; }
+.tg-themetabnav li:hover a { background: #0c131e; color: #fff; }
 .tg-themetabcontent {
 	width: 100%;
 	float: left;
@@ -677,7 +677,7 @@ li.tg-rss a { background:#ff6600; }
 	color: #fff;
 	padding: 0 10px;
 	text-align: center;
-	background: #000;
+	background: #0c131e;
 	display: inline-block;
 	vertical-align: middle;
 	text-transform: capitalize;
@@ -924,7 +924,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	border-radius: 50%;
 	position: absolute;
 	text-align: center;
-	background: #000;
+	background: #0c131e;
 	vertical-align: top;
 	display: inline-block;
 	color: #fff !important;
@@ -3459,7 +3459,7 @@ blockquote .tg-bookwriter{
 	line-height:30px;
 	border-radius:50%;
 	position:absolute;
-	background:#000;
+	background:#0c131e;
 }
 .tg-featurebook .tg-featureditm figure{margin:0;}
 .tg-featurebook .tg-featureditmcontent{

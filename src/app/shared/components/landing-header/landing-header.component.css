@@ -84,7 +84,7 @@ ul li {
 
 .custom-mega-menu-link:hover {
     text-decoration: underline;
-    color: #000;
+    color: #0c131e;
 }
 
 .tg-headervtwo .tg-navigation > ul {
@@ -93,11 +93,16 @@ ul li {
 
 @media (max-width: 991px) {
     .group:focus {
-        color: #000;
+        color: #0c131e;
         font-weight: 700;
     }
 
     .tg-navigation {
         height: 50vh;
     }
+}
+
+.nav-hover:hover {
+    background-color: #0c131e;
+    color: #fff;
 }

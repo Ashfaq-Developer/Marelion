@@ -153,12 +153,12 @@
                                     <a href="javascript:;">All Groups</a>
                                     <div class="mega-menu">
                                         <ul class="tg-themetabnav" role="tablist">
-                                            <li role="presentation" *ngFor="let group of groups">
-                                                <a href="#group-{{group.id}}" [attr.aria-controls]="'group-'+group.id" role="tab" data-toggle="tab">{{group.name}}</a>
+                                            <li role="presentation" class="nav-item-mega group-{{group.id}}" *ngFor="let group of groups">
+                                                <a href="#group-{{group.id}}" [attr.aria-controls]="'group-'+group.id" role="tab" data-toggle="tab" (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
                                             </li>
                                         </ul>
                                         <div class="tab-content tg-themetabcontent">
-                                            <div role="tabpanel" class="tab-pane" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
+                                            <div role="tabpanel" class="tab-pane  group-pine-{{group.id}}" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
                                                 <ul *ngIf="group?._Categories != []">
                                                     <li *ngFor="let category of group?._Categories | slice:0:5;">
                                                         <div class="tg-linkstitle">
@@ -190,26 +190,12 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li id="group-{{group.id}}" *ngFor="let group of groups | slice:0:13">
-                                    <a href="javascript:;" data-bs-toggle="dropdown" data-bs-auto-close="outside" class="group">{{group.name | truncate: 15}}</a>
-                                    <div class="dropdown-menu shadow" style="width: 100%;">
-                                        <div class="mega-content px-4">
-                                            <div class="container">
-                                                <div class="row"  *ngIf="group?._Categories != []">
-                                                    <div class="col-12 col-sm-4 col-md-3 py-4"  *ngFor="let category of group?._Categories | slice:0:4">
-                                                        <h4 class="text-dark fw-bold">{{category.name | truncate: 40}}</h4>
-                                                        <p *ngIf="category._Products.length == 0">No Products</p>
-                                                        <a class="custom-mega-menu-link" href="javascrpt:;" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 40}}</a>
-                                                    </div>
-                                                </div>
-                                                <div class="row" *ngIf="group._Categories.length == 0">
-                                                    <div class="col-12">
-                                                        <h4 class="text-center my-5 py-5">No Categories</h4>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <li *ngFor="let group of groups | slice:0:8" class="menu-item-has-children">
+                                    <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
+                                    <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
+                                    <ul class="sub-menu p-0">
+                                        <li class="nav-hover" *ngFor="let category of group?._Categories | slice:0:10"><a href="javascript:;" class="nav-hover" (click)="categoryGotoPage(category)">{{category.name | truncate: 40}}</a></li>
+                                    </ul>
                                 </li>
                             </ul>
                             </div>
