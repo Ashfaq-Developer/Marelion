@@ -34,6 +34,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_RECALCULATE_POSTAGE_RATE: string = 'order/{orderId}/shipping-service/{shippingServiceId}';
   private readonly URL_REMOVE_ALL_PRODUCT_FROM_ORDER: string = 'order/remove-all-products';
   private readonly URL_GET_FEATURED_CATEGORIES: string  = 'open/category/featured';
+  private readonly URL_GET_FEATURED_GROUPS: string  = 'open/groups/featured';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -205,6 +206,10 @@ export class VendorService extends BaseAPIClass {
 
   public async getFeatureCategories() {
     return await firstValueFrom(this.getAsync<any>(this.URL_GET_FEATURED_CATEGORIES, {}, {}, true));
+  }
+
+  public async getFeatureGroups() {
+    return await firstValueFrom(this.getAsync<any>(this.URL_GET_FEATURED_GROUPS, {}, {}, true));
   }
 }
 export interface VendorUser {
