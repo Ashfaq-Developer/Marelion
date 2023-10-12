@@ -321,7 +321,7 @@ address { font-style: italic; }
 }
 .tg-btn {
 	color: #666;
-	padding: 0 50px;
+	padding: 0 20px;
 	background: #fff;
 	position:relative;
 	text-align:center;
@@ -1327,13 +1327,13 @@ li.menu-item-has-mega-menu { position: static; }
 }
 .tg-headervtwo .tg-searchbox{
 	padding:0;
-	width:auto;
+	width: 50%;
 	float:right;
 	position:static;
 }
 .tg-headervtwo .tg-formsearch fieldset{
 	border:0;
-	padding:0 180px 0 0;
+	/* padding:0 180px 0 0; */
 }
 .tg-headervtwo .tg-formsearch fieldset .form-control{
 	height:50px;
