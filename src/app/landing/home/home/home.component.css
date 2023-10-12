@@ -11,6 +11,14 @@
     background-color: #0c131e !important;
 }
 
-.custom-select-box.active > * {
+.custom-select-box.active>* {
     color: #fff;
+}
+
+.banner {
+    background: url('/assets/images/slider/img-03.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    max-height: 70vh;
+    background-position: left center;
 }

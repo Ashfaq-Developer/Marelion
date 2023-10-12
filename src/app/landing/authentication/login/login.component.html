@@ -1,38 +1,43 @@
-<div class="container">
+<div class="container-fluid container-wrap">
     <div class="w-100 d-flex justify-content-center my-5 py-5">
-        <div >
-            <div class="w-100 d-flex justify-content-between">
-                <a href="javascript:;" id="login-link" class="tab-button active" [routerLink]="['/auth']">LOGIN</a>
-                <a href="javascript:;" id="signup-link" class="tab-button" [routerLink]="['/auth/signup']">SIGNUP</a>
-            </div>
-            <div class="card" style="max-width: 50rem;">
-                <div class="card-body">
-                    <h3>Login</h3>
-                    <form [formGroup]="loginForm" *ngIf="ready">
-                        <div class="alert alert-{{type}}" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
-                        <div class="alert alert-danger" role="alert" *ngIf="isLoginFaild">Login failed.</div>
-                        <div class="alert alert-danger" role="alert" *ngIf="isDetailWrong">{{message}}</div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0" for="Email">Email <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'Email'" [control]="loginForm.controls['Email']">
+        <div class="card" style="padding: 2rem;">
+            <div class="card-body">
+                <h3 class="title text-center">Login</h3>
+                <form [formGroup]="loginForm" *ngIf="ready">
+                    <div class="alert alert-{{type}}" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
+                    <div class="alert alert-danger" role="alert" *ngIf="isLoginFaild">Login failed.</div>
+                    <div class="alert alert-danger" role="alert" *ngIf="isDetailWrong">{{message}}</div>
+                    <div class="form-group mb-2">
+                        <label class="mb-0" for="Email">Email <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'Email'" [control]="loginForm.controls['Email']">
                             <input type="email" id="Email" class="form-control" formControlName="Email">
-                            </app-form-error-wrapper>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0" for="Password">Password <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'Password'" [control]="loginForm.controls['Password']">
-                                <input type="password" class="form-control" id="Password" formControlName="Password">
-                            </app-form-error-wrapper>
-                        </div>
-                    </form>
-                    <div class="w-100 d-flex justify-content-end">
-                        <button class="tg-btn" [disabled]="!loginForm.valid || httpProcess" (click)="login()">{{httpProcess ? 'Logining...' :'LOGIN'}}</button>
+                        </app-form-error-wrapper>
                     </div>
-                    <div>
-                        <p class="text-center mb-0">OR</p>
-                        <button class="tg-btn w-100 my-1" [disabled]="httpProcess" (click)="loginWithFacebook()"><img src="assets/images/facebook-logo.png" width="20" alt="">&nbsp;&nbsp; Login With Facebook</button>
-                        <button class="tg-btn w-100 my-1" [disabled]="httpProcess" (click)="loginWithGoogle()"><img src="assets/images/google-logo.webp" width="20" alt="">&nbsp; &nbsp; Login with Google</button>
+                    <div class="form-group mb-2">
+                        <label class="mb-0" for="Password">Password <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'Password'" [control]="loginForm.controls['Password']">
+                            <input type="password" class="form-control" id="Password" formControlName="Password">
+                        </app-form-error-wrapper>
                     </div>
+                </form>
+                <button class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
+                    (click)="login()">{{httpProcess
+                    ? 'Logining...' :'Login'}}</button>
+
+                <p class="text-underline text-right"><u role="button" tabindex="0"
+                        [routerLink]="['/auth/signup']">Create Account</u></p>
+                <p class="text-center or">Or</p>
+                <div>
+                    <button class="tg-btn w-100 my-1 fb" [disabled]="httpProcess" (click)="loginWithFacebook()">
+                        <i class="fa-brands fa-facebook fa-lg" style="color: #ffffff;"></i>
+                        &nbsp; &nbsp;
+                        Login With Facebook
+                    </button>
+                    <button class="tg-btn w-100 my-1 google" [disabled]="httpProcess" (click)="loginWithGoogle()">
+                        <i class="fa-brands fa-google fa-lg" style="color: #ffffff;"></i>
+                        &nbsp; &nbsp;
+                        Login with Google
+                    </button>
                 </div>
             </div>
         </div>

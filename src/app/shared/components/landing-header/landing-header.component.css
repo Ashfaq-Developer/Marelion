@@ -1,28 +1,34 @@
-.tg-userlogin {
-    cursor: pointer;
+.tg-themedropdown {
+    background: transparent;
 }
 
-.tg-userlogin:hover {
-    background-color: #0c131e;
-    color: #fff;
+.tg-themebadge {
+    background: #f16945;
+    color: #fff !important;
+}
+
+.search {
+    flex-grow: 1;
+    flex-shrink: 1;
+    justify-content: space-between;
 }
 
 .mega-menu .tg-themetabnav {
     max-height: 490px;
-	overflow-y: auto;
-	padding: 0px;
+    overflow-y: auto;
+    padding: 0px;
 }
 
-.mega-menu .tg-themetabcontent > div > ul {
+.mega-menu .tg-themetabcontent>div>ul {
     overflow-x: scroll;
     padding: 0px;
 }
 
-.mega-menu .tg-themetabcontent > div > ul > li {
+.mega-menu .tg-themetabcontent>div>ul>li {
     width: 200px
 }
 
-.mega-menu .tg-themetabcontent > div > ul > li ul {
+.mega-menu .tg-themetabcontent>div>ul>li ul {
     padding: 0px;
 }
 
@@ -36,6 +42,7 @@
     z-index: 100000;
     border-radius: 5px;
 }
+
 .suggestion-wrapper.active {
     display: block;
 }
@@ -43,6 +50,7 @@
 .suggestion-wrapper ul {
     padding-left: 0;
 }
+
 .suggestion-wrapper ul li {
     list-style: none;
     padding: 5px 20px;
@@ -50,6 +58,7 @@
     cursor: pointer;
     transition: 0.25s linear;
 }
+
 .suggestion-wrapper ul li:hover {
     background-color: #f2f2f2;
     color: #0c131e;
@@ -76,7 +85,7 @@ ul li {
 
 .custom-mega-menu-link {
     line-height: 1;
-	font-size: 12px;
+    font-size: 12px;
     padding: 5px 0px;
     transition: 0.25s linear;
     color: #484848;
@@ -87,11 +96,24 @@ ul li {
     color: #0c131e;
 }
 
-.tg-headervtwo .tg-navigation > ul {
+.tg-headervtwo .tg-navigation>ul {
     padding: 0px;
 }
 
+@media (max-width: 480px) {
+    .tg-headervtwo .tg-formsearch fieldset button {
+        width: 6rem !important;
+        position: absolute;
+        margin: 0;
+    }
+}
+
+
 @media (max-width: 991px) {
+    .search {
+        flex-wrap: wrap;
+    }
+
     .group:focus {
         color: #0c131e;
         font-weight: 700;

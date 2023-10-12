@@ -7,3 +7,50 @@
 .tab-button.active {
     border-bottom: 2px solid #0c131e;
 }
+
+.container-wrap {
+    background-image: linear-gradient(115deg, rgb(0 0 0 / 90%), rgb(50 48 79 / 70%)), url(https://images.pexels.com/photos/3747472/pexels-photo-3747472.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+}
+
+.tg-btn {
+    font-size: 16px;
+    font-weight: 600;
+    color: white !important;
+}
+
+.tg-btn:hover {
+    box-shadow: none;
+    /* border: 1px transparent; */
+}
+
+.login {
+    background-color: #37af65;
+}
+
+.or {
+    border: 1px solid gray;
+    border-radius: 50%;
+    padding: 8px;
+    margin: 10px auto;
+    width: 40px;
+    color: gray;
+}
+
+.fb {
+    background-color: #4267b3;
+}
+
+.google {
+    background-color: #d62d20;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 600;
+}

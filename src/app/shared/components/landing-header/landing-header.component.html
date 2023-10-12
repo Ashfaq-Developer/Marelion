@@ -37,49 +37,72 @@
             </div>
         </div>
     </div> -->
-    <div class="tg-middlecontainer">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <strong class="tg-logo"><a href="javascript:;" [routerLink]="['/']"><img src="assets/images/logo.png" width="200" alt="logo"></a></strong>
-                    <div class="d-flex align-items-center">
-                        <div class="tg-searchbox me-sm-0 me-md-3">
-                            <form class="tg-formtheme tg-formsearch">
-                                <fieldset>
-                                    <input type="text" name="search"id="product-search-input" class="typeahead form-control" placeholder="Search products">
-                                    <button type="submit" class="tg-btn" (click)="searchProduct()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <div class="tg-middlecontainer p-0 mb-1">
+        <div class="container-fluid">
+            <div class="row row-gap-3 align-items-center">
+                <div class="col-lg-2 col-12">
+                    <strong class="tg-logo">
+                        <a href="javascript:;" [routerLink]="['/']">
+                            <img src="assets/images/logo.png" width="200" alt="logo">
+                        </a>
+                    </strong>
+                </div>
+                <div class="col-lg-10 col-12">
+                    <div class="row align-items-center">
+                        <div class="col-md-7 col-12">
+                            <form class="tg-formtheme tg-formsearch" action="javascript:;">
+                                <fieldset class="m-0">
+                                    <input type="text" name="search" id="product-search-input"
+                                        class="typeahead form-control" placeholder="Search Produts..."
+                                        (keydown.enter)="searchProduct()">
+                                    <button type="button" style="background: transparent;width: 6rem;"
+                                        (click)="searchProduct()"><i class="icon-magnifier text-secondary"></i></button>
                                 </fieldset>
                             </form>
                         </div>
-                        <div class="tg-wishlistandcart">
-                            <div class="dropdown tg-themedropdown tg-wishlistdropdown">
-                                <a href="javascript:;" [routerLink]="['/auth']" id="tg-wishlisst" class="tg-btnthemedropdown bg-light">
-                                    <span>{{ currentUser? currentUser.firstName+' '+currentUser.lastName : 'Login'}}</span>
+                        <div class="tg-wishlistandcart col-md-5 col-12 d-flex justify-content-end ms-auto">
+                            <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button"
+                                [routerLink]="['/auth']">
+                                <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light">
+                                    <i class="icon-user text-dark me-1"></i>
+                                    <span>{{ currentUser? 'Hi, ' + currentUser.firstName+' '+currentUser.lastName :
+                                        'Login'}}</span>
                                 </a>
                             </div>
                             <div class="dropdown tg-themedropdown tg-wishlistdropdown">
-                                <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown bg-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown bg-light"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <span class="tg-themebadge" *ngIf="wishlist.length > 0">{{wishlist.length}}</span>
-                                    <i class="fa-solid fa-heart text-dark me-1"></i>
+                                    <i class="icon-heart text-dark me-1"></i>
                                     <span>Wishlist</span>
                                 </a>
                                 <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-wishlisst">
-                                    <div *ngIf="wishlist.length == 0" class="tg-description"><p>No products were added to the wishlist!</p></div>
+                                    <div *ngIf="wishlist.length == 0" class="tg-description">
+                                        <p>No products were added to the wishlist!</p>
+                                    </div>
                                     <div class="tg-minicartbody" *ngFor="let wishlist of wishlist">
                                         <div class="tg-minicarproduct pt-4">
                                             <figure *ngIf="wishlist.product.productImages">
-                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+wishlist.product.productImages[0].image" *ngIf="wishlist.product.productImages.length > 0" alt="image description">
-                                                <img src="https://placehold.co/70x70" *ngIf="wishlist.product.productImages.length == 0" alt="image description">
+                                                <img class="cart-product"
+                                                    [src]="'data:image/jpeg;base64,'+wishlist.product.productImages[0].image"
+                                                    *ngIf="wishlist.product.productImages.length > 0"
+                                                    alt="image description">
+                                                <img src="https://placehold.co/70x70"
+                                                    *ngIf="wishlist.product.productImages.length == 0"
+                                                    alt="image description">
                                             </figure>
                                             <figure *ngIf="!wishlist.product.productImages">
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="d-flex justify-content-between align-items-center">
                                                 <div class="tg-minicarproductdata">
-                                                    <h5><a href="javascript:;"  [routerLink]="['/single-product/'+wishlist.product.id]">{{wishlist.product.name}}</a></h5>
+                                                    <h5><a href="javascript:;"
+                                                            [routerLink]="['/single-product/'+wishlist.product.id]">{{wishlist.product.name}}</a>
+                                                    </h5>
                                                     <h6>
                                                         <a href="javascript:;">
-                                                            {{wishlist.product.retailPrice | currency: "EUR" : "symbol"}}
+                                                            {{wishlist.product.retailPrice | currency: "EUR" :
+                                                            "symbol"}}
                                                         </a>
                                                     </h6>
                                                 </div>
@@ -94,25 +117,35 @@
                                 </div>
                             </div>
                             <div class="dropdown tg-themedropdown tg-minicartdropdown">
-                                <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge" *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
-                                    <i class="fa-solid fa-cart-shopping text-dark me-1"></i>
+                                <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <span class="tg-themebadge"
+                                        *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
+                                    <i class="icon-cart text-dark me-1"></i>
                                     <span>{{getTotal() | currency: "EUR" : "symbol"}}</span>
                                 </a>
                                 <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-minicart">
-                                    <div *ngIf="cartProducts.length == 0" class="tg-description"><p>No products were added to the cart!</p></div>
+                                    <div *ngIf="cartProducts.length == 0" class="tg-description">
+                                        <p>No products were added to the cart!</p>
+                                    </div>
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts">
                                         <div class="tg-minicarproduct">
                                             <figure *ngIf="product.productImages">
-                                                <img class="cart-product" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-                                                <img src="https://placehold.co/70x70" *ngIf="product.productImages.length == 0" alt="image description">
+                                                <img class="cart-product"
+                                                    [src]="'data:image/jpeg;base64,'+product.productImages[0].image"
+                                                    *ngIf="product.productImages.length > 0" alt="image description">
+                                                <img src="https://placehold.co/70x70"
+                                                    *ngIf="product.productImages.length == 0" alt="image description">
                                             </figure>
                                             <figure *ngIf="!product.productImages">
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">
-                                                <h5><a href="javascript:;"  [routerLink]="['/single-product/'+product.id]">{{product?.productName}}</a></h5>
-                                                <h6><a href="javascript:;">{{product.subTotal | currency: "EUR" : "symbol"}}</a></h6>
+                                                <h5><a href="javascript:;"
+                                                        [routerLink]="['/single-product/'+product.id]">{{product?.productName}}</a>
+                                                </h5>
+                                                <h6><a href="javascript:;">{{product.subTotal | currency: "EUR" :
+                                                        "symbol"}}</a></h6>
                                             </div>
                                         </div>
                                     </div>
@@ -121,9 +154,11 @@
                                             <i class="fa fa-trash-o"></i>
                                             <span>Clear Your Cart</span>
                                         </a>
-                                        <span class="tg-subtotal">Subtotal: <strong>{{getTotal() | currency: "EUR" : "symbol"}}</strong></span>
+                                        <span class="tg-subtotal">Subtotal: <strong>{{getTotal() | currency: "EUR" :
+                                                "symbol"}}</strong></span>
                                         <div class="tg-btns">
-                                            <a class="tg-btn tg-active" href="javascript:;" [routerLink]="['/shop/cart']">View Cart</a>
+                                            <a class="tg-btn tg-active" href="javascript:;"
+                                                [routerLink]="['/shop/cart']">View Cart</a>
                                             <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>
                                         </div>
                                     </div>
@@ -142,7 +177,8 @@
                     <div class="tg-navigationholder">
                         <nav id="tg-nav" class="tg-nav">
                             <div class="navbar-header">
-                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#tg-navigation" aria-expanded="false">
+                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
+                                    data-target="#tg-navigation" aria-expanded="false">
                                     <span class="sr-only">Toggle navigation</span>
                                     <span class="icon-bar"></span>
                                     <span class="icon-bar"></span>
@@ -151,57 +187,77 @@
                             </div>
                             <div id="tg-navigation" class="collapse navbar-collapse tg-navigation">
                                 <ul>
-                                <li class="menu-item-has-children menu-item-has-mega-menu">
-                                    <a href="javascript:;">All Groups</a>
-                                    <div class="mega-menu">
-                                        <ul class="tg-themetabnav" role="tablist">
-                                            <li role="presentation" class="nav-item-mega group-{{group.id}}" *ngFor="let group of groups">
-                                                <a href="#group-{{group.id}}" [attr.aria-controls]="'group-'+group.id" role="tab" data-toggle="tab" (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
-                                            </li>
-                                        </ul>
-                                        <div class="tab-content tg-themetabcontent">
-                                            <div role="tabpanel" class="tab-pane  group-pine-{{group.id}}" [ngClass]="{'active': i == 0}" id="group-{{group.id}}" *ngFor="let group of groups; let i = index">
-                                                <ul *ngIf="group?._Categories != []">
-                                                    <li *ngFor="let category of group?._Categories | slice:0:5;">
-                                                        <div class="tg-linkstitle">
-                                                            <h2>{{category.name}}</h2>
-                                                        </div>
-                                                        <ul *ngIf="category._Products.length > 0">
-                                                            <li><a href="javascript:;" (click)="goToProduct(product.id)" *ngFor="let product of category._Products | slice:0:5">{{product.name | truncate: 15}}</a></li>
-                                                        </ul>
-                                                        <a class="tg-btnviewall" href="javascript:;" (click)="categoryGotoPage(category)" *ngIf="category._Products.length > 0">View All</a>
-                                                        <p *ngIf="category?._Products == []" class="text-muted text-center">Not Product</p>
-                                                    </li>
-                                                </ul>
-                                                <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">
-                                                    <h3 class="text-muted text-center">Not any category</h3>
-                                                </div>
-                                                <ul>
-                                                    <li>
-                                                        <figure><img src="assets/images/img-01.png" alt="image description"></figure>
-                                                        <div class="tg-textbox">
-                                                            <h3>More Than<span>12,0657,53</span>Books Collection</h3>
-                                                            <div class="tg-description">
-                                                                <p>Consectetur adipisicing elit sed doe eiusmod tempor incididunt laebore toloregna aliqua enim.</p>
+                                    <li class="menu-item-has-children menu-item-has-mega-menu">
+                                        <a href="javascript:;"><i class="fa-solid fa-bars-staggered"></i></a>
+                                        <div class="mega-menu">
+                                            <ul class="tg-themetabnav" role="tablist">
+                                                <li role="presentation" class="nav-item-mega group-{{group.id}}"
+                                                    *ngFor="let group of groups">
+                                                    <a href="#group-{{group.id}}"
+                                                        [attr.aria-controls]="'group-'+group.id" role="tab"
+                                                        data-toggle="tab"
+                                                        (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content tg-themetabcontent">
+                                                <div role="tabpanel" class="tab-pane  group-pine-{{group.id}}"
+                                                    [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
+                                                    *ngFor="let group of groups; let i = index">
+                                                    <ul *ngIf="group?._Categories != []">
+                                                        <li *ngFor="let category of group?._Categories | slice:0:5;">
+                                                            <div class="tg-linkstitle">
+                                                                <h2>{{category.name}}</h2>
                                                             </div>
-                                                            <a class="tg-btn" href="javascript:;">view all</a>
-                                                        </div>
-                                                    </li>
-                                                </ul>
+                                                            <ul *ngIf="category._Products.length > 0">
+                                                                <li><a href="javascript:;"
+                                                                        (click)="goToProduct(product.id)"
+                                                                        *ngFor="let product of category._Products | slice:0:5">{{product.name
+                                                                        | truncate: 15}}</a></li>
+                                                            </ul>
+                                                            <a class="tg-btnviewall" href="javascript:;"
+                                                                (click)="categoryGotoPage(category)"
+                                                                *ngIf="category._Products.length > 0">View All</a>
+                                                            <p *ngIf="category?._Products == []"
+                                                                class="text-muted text-center">Not Product</p>
+                                                        </li>
+                                                    </ul>
+                                                    <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">
+                                                        <h3 class="text-muted text-center">Not any category</h3>
+                                                    </div>
+                                                    <!-- <ul>
+                                                        <li>
+                                                            <figure><img src="assets/images/img-01.png"
+                                                                    alt="image description"></figure>
+                                                            <div class="tg-textbox">
+                                                                <h3>More Than<span>12,0657,53</span>Books Collection
+                                                                </h3>
+                                                                <div class="tg-description">
+                                                                    <p>Consectetur adipisicing elit sed doe eiusmod
+                                                                        tempor incididunt laebore toloregna aliqua enim.
+                                                                    </p>
+                                                                </div>
+                                                                <a class="tg-btn" href="javascript:;">view all</a>
+                                                            </div>
+                                                        </li>
+                                                    </ul> -->
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </li>
-                                <li *ngFor="let group of groups | slice:0:8" class="menu-item-has-children">
-                                    <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
-                                    <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
-                                    <ul class="sub-menu p-0">
-                                        <li class="nav-hover" *ngFor="let category of group?._Categories | slice:0:10"><a href="javascript:;" class="nav-hover" (click)="categoryGotoPage(category)">{{category.name | truncate: 40}}</a></li>
-                                    </ul>
-                                </li>
-                            </ul>
+                                    </li>
+                                    <li *ngFor="let group of groups | slice:0:8" class="menu-item-has-children">
+                                        <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
+                                        <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
+                                        <ul class="sub-menu p-0">
+                                            <li class="nav-hover"
+                                                *ngFor="let category of group?._Categories | slice:0:10"><a
+                                                    href="javascript:;" class="nav-hover"
+                                                    (click)="categoryGotoPage(category)">{{category.name | truncate:
+                                                    40}}</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
                             </div>
-                        </nav>  
+                        </nav>
                     </div>
                 </div>
             </div>

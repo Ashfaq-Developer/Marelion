@@ -1,60 +1,68 @@
-<div class="container">
+<div class="container-fluid container-wrap">
     <div class="w-100 d-flex justify-content-center my-5 py-5">
-        <div>
-            <div class="w-100 d-flex justify-content-between">
-                <a href="javascript:;" id="login-link" class="tab-button" [routerLink]="['/auth']">LOGIN</a>
-                <a href="javascript:;" id="signup-link" class="tab-button active" [routerLink]="['/auth/signup']">SIGNUP</a>
-            </div>
-            <div class="card" style="max-width: 50rem;">
-                <div class="card-body">
-                    <h3>Signup</h3>
-                    <div class="alert alert-danger" role="alert" *ngIf="isUserExists">Email already exists.</div>
-                    <div class="alert alert-danger" role="alert" *ngIf="isSignupFailed">Signup failed.</div>
-                    <div class="alert alert-success" role="alert" *ngIf="isSignSuccess">
-                        <h4 class="alert-heading">Account Created!</h4>
-                        <p>A verification email has been sent to your email address. Please check your inbox and follow the instructions to complete the verification process</p>
-                      </div>
-                    <form [formGroup]="signupForm" *ngIf="ready">
-                        <div class="form-group mb-2">
-                            <label class="mb-0">First Name <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'First Name'" [control]="signupForm.controls['FirstName']">
-                            <input type="text" class="form-control" formControlName="FirstName">
-                            </app-form-error-wrapper>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0">Last Name <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'LastName'" [control]="signupForm.controls['LastName']">
-                                <input type="text" class="form-control" formControlName="LastName">
-                            </app-form-error-wrapper>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0">Email <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'Email'" [control]="signupForm.controls['Email']">
-                                <input type="email" class="form-control" formControlName="Email">
-                            </app-form-error-wrapper>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0">Password <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'Password'" [control]="signupForm.controls['Password']">
-                                <input type="password" class="form-control" formControlName="Password">
-                            </app-form-error-wrapper>
-                        </div>
-                        <div class="form-group mb-2">
-                            <label class="mb-0">Confirm Password <span class="text-danger">*</span></label>
-                            <app-form-error-wrapper [controlName]="'ConfirmationPassword'" [control]="signupForm.controls['ConfirmationPassword']">
-                                <input type="password" class="form-control" formControlName="ConfirmationPassword">
-                            </app-form-error-wrapper>
-                        </div>
-                    </form>
-                    <div class="w-100 d-flex justify-content-end">
-                        <button class="tg-btn" [disabled]="!signupForm.valid|| httpProcess" (click)="signup()">{{httpProcess ? 'Signuping...' : 'Signup'}}</button>
-                    </div>
-                    <div>
-                        <p class="text-center mb-0">OR</p>
-                        <button class="tg-btn w-100 my-1" (click)="loginWithFacebook()"><img src="assets/images/facebook-logo.png" width="20" alt="">&nbsp;&nbsp; Signup With Facebook</button>
-                        <button class="tg-btn w-100 my-1" (click)="loginWithGoogle()"><img src="assets/images/google-logo.webp" width="20" alt="">&nbsp; &nbsp; Signup with Google</button>
-                    </div>
+        <div class="card" style="padding: 2rem;">
+            <div class="card-body">
+                <h3 class="title text-center">Signup</h3>
+                <div class="alert alert-danger" role="alert" *ngIf="isUserExists">Email already exists.</div>
+                <div class="alert alert-danger" role="alert" *ngIf="isSignupFailed">Signup failed.</div>
+                <div class="alert alert-success" role="alert" *ngIf="isSignSuccess">
+                    <h4 class="alert-heading">Account Created!</h4>
+                    <p>A verification email has been sent to your email address. Please check your inbox and follow
+                        the instructions to complete the verification process</p>
                 </div>
+                <form [formGroup]="signupForm" *ngIf="ready">
+                    <div class="form-group mb-2">
+                        <label class="mb-0">First Name <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'First Name'"
+                            [control]="signupForm.controls['FirstName']">
+                            <input type="text" class="form-control" formControlName="FirstName">
+                        </app-form-error-wrapper>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="mb-0">Last Name <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'LastName'" [control]="signupForm.controls['LastName']">
+                            <input type="text" class="form-control" formControlName="LastName">
+                        </app-form-error-wrapper>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="mb-0">Email <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'Email'" [control]="signupForm.controls['Email']">
+                            <input type="email" class="form-control" formControlName="Email">
+                        </app-form-error-wrapper>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="mb-0">Password <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'Password'" [control]="signupForm.controls['Password']">
+                            <input type="password" class="form-control" formControlName="Password">
+                        </app-form-error-wrapper>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="mb-0">Confirm Password <span class="text-danger">*</span></label>
+                        <app-form-error-wrapper [controlName]="'ConfirmationPassword'"
+                            [control]="signupForm.controls['ConfirmationPassword']">
+                            <input type="password" class="form-control" formControlName="ConfirmationPassword">
+                        </app-form-error-wrapper>
+                    </div>
+                </form>
+                <button class="tg-btn signup w-100 my-2" [disabled]="!signupForm.valid|| httpProcess"
+                    (click)="signup()">{{httpProcess
+                    ? 'Signuping...' : 'Signup'}}</button>
+
+                <p class="text-underline text-right"><u role="button" tabindex="0" [routerLink]="['/auth']">Already have
+                        an account? SignIn</u></p>
+
+
+                <p class="text-center or">Or</p>
+                <button class="tg-btn w-100 my-1 fb" (click)="loginWithFacebook()">
+                    <i class="fa-brands fa-facebook fa-lg" style="color: #ffffff;"></i>
+                    &nbsp;&nbsp; Signup With
+                    Facebook
+                </button>
+                <button class="tg-btn w-100 my-1 google" (click)="loginWithGoogle()">
+                    <i class="fa-brands fa-google fa-lg" style="color: #ffffff;"></i>
+                    &nbsp; &nbsp; Signup with
+                    Google
+                </button>
             </div>
         </div>
     </div>
