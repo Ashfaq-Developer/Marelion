@@ -14,6 +14,7 @@ import { Vendor } from '../../Vendor';
 import { ApplicationEventService } from '../../services/applcation-event.service';
 import { VendorService } from '../../services/vendor.service';
 import { AlertService } from '../../services/alert.service';
+import { Response } from '../../models/response';
 declare const jQuery: any;
 
 @Component({
@@ -27,6 +28,8 @@ export class LandingHeaderComponent extends Vendor{
   public cartProducts: Product[] = [];
   public currentUser: any = null;
   public wishlist: any = [];
+  public featureGroups: Group[] = [];
+
 
   constructor(
     protected override sharedService: SharedService,
@@ -49,6 +52,7 @@ export class LandingHeaderComponent extends Vendor{
     })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
+    this.getFeatureCategories();
     this.getCurrentUser();
     this.getGroups();
     this.getCart();
@@ -187,6 +191,19 @@ export class LandingHeaderComponent extends Vendor{
     jQuery('.tab-pane').removeClass('active');
     jQuery('.group-'+groupId).addClass('active');
     jQuery('.group-pine-'+groupId).addClass('active');
+  }
+
+  public async getFeatureCategories() {
+    try {
+      this.loadingStart();
+      const response: Response = await this.vendorService.getFeatureGroups();
+      this.featureGroups = response.data;
+      this.loadingFinished();
+    } catch (error) {
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+    }
   }
 
 }

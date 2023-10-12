@@ -244,15 +244,11 @@
                                             </div>
                                         </div>
                                     </li>
-                                    <li *ngFor="let group of groups | slice:0:8" class="menu-item-has-children">
+                                    <li *ngFor="let group of featureGroups | slice:0:8" class="menu-item-has-children">
                                         <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
                                         <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
-                                            <li class="nav-hover"
-                                                *ngFor="let category of group?._Categories | slice:0:10"><a
-                                                    href="javascript:;" class="nav-hover"
-                                                    (click)="categoryGotoPage(category)">{{category.name | truncate:
-                                                    40}}</a></li>
+                                            <li class="nav-hover" *ngFor="let category of group?._Categories | slice:0:10"><a href="javascript:;" class="nav-hover" (click)="categoryGotoPage(category)">{{category.name | truncate: 40}}</a></li>
                                         </ul>
                                     </li>
                                 </ul>
