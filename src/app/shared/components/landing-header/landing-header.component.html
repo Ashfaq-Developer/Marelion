@@ -41,11 +41,9 @@
         <div class="container-fluid">
             <div class="row row-gap-3 align-items-center">
                 <div class="col-lg-2 col-12">
-                    <strong class="tg-logo">
-                        <a href="javascript:;" [routerLink]="['/']">
-                            <img src="assets/images/logo.png" width="200" alt="logo">
-                        </a>
-                    </strong>
+                    <div class="text-lg-start text-center">
+                        <img src="assets/images/logo.png" alt="logo" [routerLink]="['/']" role="button">
+                    </div>
                 </div>
                 <div class="col-lg-10 col-12">
                     <div class="row align-items-center">
@@ -107,7 +105,8 @@
                                                     </h6>
                                                 </div>
                                                 <div>
-                                                    <a href="javascript:;" (click)="deleteProductToWishlist(wishlist.id)">
+                                                    <a href="javascript:;"
+                                                        (click)="deleteProductToWishlist(wishlist.id)">
                                                         <i class="fa-solid fa-times" style="font-size: 16px;"></i>
                                                     </a>
                                                 </div>
@@ -248,7 +247,11 @@
                                         <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
                                         <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
-                                            <li class="nav-hover" *ngFor="let category of group?._Categories | slice:0:10"><a href="javascript:;" class="nav-hover" (click)="categoryGotoPage(category)">{{category.name | truncate: 40}}</a></li>
+                                            <li class="nav-hover"
+                                                *ngFor="let category of group?._Categories | slice:0:10"><a
+                                                    href="javascript:;" class="nav-hover"
+                                                    (click)="categoryGotoPage(category)">{{category.name | truncate:
+                                                    40}}</a></li>
                                         </ul>
                                     </li>
                                 </ul>

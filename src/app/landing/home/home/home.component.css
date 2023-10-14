@@ -22,3 +22,7 @@
     max-height: 70vh;
     background-position: left center;
 }
+
+.tg-sectionhead {
+    padding: 0 110px 30px 0 !important;
+}
