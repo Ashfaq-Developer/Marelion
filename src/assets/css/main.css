@@ -1188,10 +1188,10 @@ li.menu-item-has-children > a:before {
 .sub-menu li a:hover { background: #fafafa; }
 .sub-menu .sub-menu { left: 100%; }
 .tg-navigation > ul > li:last-child .sub-menu {
-	left: auto;
+	/* left: auto; */
 	right: 0;
 }
-.tg-navigation > ul > li:last-child .sub-menu .sub-menu { right: 100%; }
+.tg-navigation > ul > li:last-child .sub-menu .sub-menu { right: auto; }
 li.menu-item-has-children:hover > .sub-menu,
 li.menu-item-has-children:hover > .mega-menu{
 	top: 100%;

@@ -16,6 +16,7 @@ import { VendorService } from '../../services/vendor.service';
 import { AlertService } from '../../services/alert.service';
 import { Response } from '../../models/response';
 declare const jQuery: any;
+declare const $: any;
 
 @Component({
   selector: 'app-landing-header',
@@ -29,6 +30,7 @@ export class LandingHeaderComponent extends Vendor{
   public currentUser: any = null;
   public wishlist: any = [];
   public featureGroups: Group[] = [];
+  public isHovered = false;
 
 
   constructor(
@@ -62,6 +64,14 @@ export class LandingHeaderComponent extends Vendor{
     }, 500);
   }
 
+  onHover() {
+    this.isHovered = true;
+  }
+
+  onLeave() {
+    this.isHovered = false;
+  }
+
   private async getGroups() {
     try {
       this.loadingStart();
@@ -81,6 +91,7 @@ export class LandingHeaderComponent extends Vendor{
   private eventHandler(event: GenericEvent) {
     switch (event.name) {
       case 'product-added-to-cart':
+        this.loadOrder();
         this.getCart();
         this.getCurrentUserWishlist();
         break;
@@ -204,6 +215,18 @@ export class LandingHeaderComponent extends Vendor{
       console.log(error);
       console.log('====================================');
     }
+  }
+
+  public initSubMenu() {
+
+    $('#menu .dropdown').hover(
+      function() {
+        $(this).children('.submenu').slideDown('fast');
+      },
+      function() {
+        $(this).children('.submenu').slideUp('fast');
+      }
+    );
   }
 
 }

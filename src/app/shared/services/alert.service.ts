@@ -20,15 +20,16 @@ export class AlertService {
           });
     }
 
-    public errorMessage(title: string = '', message: string) {
+    public errorMessage(title: string = '', message: string, linkText: string = null, redirectLink: string = null) {
         let icon: SweetAlertIcon = 'error';
         let timer: number = 4000;
         return Swal.fire({
             title,
             text: message,
             icon,
-            timer,
+            // timer,
             showConfirmButton: false,
+            footer: `<a href="${redirectLink}">${linkText}</a>`
           });
     }
 }

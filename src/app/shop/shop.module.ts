@@ -30,6 +30,7 @@ import { ReactiveFormsModule } from '@angular/forms';
       },
       {
         path: 'cart',
+        canActivate: [AuthenticationGuard],
         component: CartComponent
       }
     ])

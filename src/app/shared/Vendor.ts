@@ -221,7 +221,7 @@ export class Vendor extends AbstractBaseComponent{
           this.eventService.fireGenericEvent({name: 'product-added-to-cart'});
           this.alertService.sucessMessage("", "Product added to wishlist");
         } else {
-          this.alertService.errorMessage("", "Login Required");
+          this.alertService.errorMessage("", "Login Required", "Go to Login", "/auth");
         }
         this.httpProcessEnd();
       } catch (error) {
