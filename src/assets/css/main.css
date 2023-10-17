@@ -1151,7 +1151,7 @@ li.menu-item-has-children { position: relative; }
 li.menu-item-has-children > a:before {
 	top: 0;
 	left: 90%;
-	content: '\f107';
+	/* content: '\f107'; */
 	position: absolute;
 	font-size: inherit;
 	line-height: inherit;
@@ -1180,7 +1180,9 @@ li.menu-item-has-children > a:before {
 	line-height: inherit;
 }
 .sub-menu li + li { border-top: 1px solid #dbdbdb; }
-.sub-menu li.menu-item-has-children > a:before { content: '\f105'; }
+.sub-menu li.menu-item-has-children > a:before {
+	/* content: '\f105';  */
+}
 .sub-menu li a {
 	color: #666;
 	padding: 0 20px;
