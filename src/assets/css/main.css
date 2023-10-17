@@ -1150,7 +1150,7 @@ li.menu-item-has-children { position: relative; }
 }
 li.menu-item-has-children > a:before {
 	top: 0;
-	right: 20px;
+	left: 90%;
 	content: '\f107';
 	position: absolute;
 	font-size: inherit;
