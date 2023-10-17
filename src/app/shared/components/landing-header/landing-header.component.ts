@@ -31,6 +31,7 @@ export class LandingHeaderComponent extends Vendor{
   public wishlist: any = [];
   public featureGroups: Group[] = [];
   public isHovered = false;
+  public isFeeatuerLoading = false;
 
 
   constructor(
@@ -54,7 +55,7 @@ export class LandingHeaderComponent extends Vendor{
     })
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
-    this.getFeatureCategories();
+    this.getFeatureGroups();
     this.getCurrentUser();
     this.getGroups();
     this.getCart();
@@ -204,12 +205,12 @@ export class LandingHeaderComponent extends Vendor{
     jQuery('.group-pine-'+groupId).addClass('active');
   }
 
-  public async getFeatureCategories() {
+  public async getFeatureGroups() {
     try {
-      this.loadingStart();
+      this.isFeeatuerLoading = true;
       const response: Response = await this.vendorService.getFeatureGroups();
       this.featureGroups = response.data;
-      this.loadingFinished();
+      this.isFeeatuerLoading = false;
     } catch (error) {
       console.log('====================================');
       console.log(error);
