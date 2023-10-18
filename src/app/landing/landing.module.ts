@@ -6,11 +6,14 @@ import { SharedModule } from '../shared/shared.module';
 import { ContactComponent } from './contact/contact.component';
 import { AboutComponent } from './authentication/about/about.component';
 import { CookiesComponent } from './cookies/cookies.component';
+import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { SecurityComponent } from './security/security.component';
 
 
 
 @NgModule({
-  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent, CookiesComponent],
+  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent, CookiesComponent, TermsOfUseComponent, PrivacyPolicyComponent, SecurityComponent],
   imports: [
     CommonModule,
     SharedModule,
@@ -28,12 +31,24 @@ import { CookiesComponent } from './cookies/cookies.component';
         component: ContactComponent
       },
       {
-        path: 'about',
+        path: 'about-us',
         component: AboutComponent
       },
       {
         path: 'cookies',
         component: CookiesComponent
+      },
+      {
+        path: 'terms-of-use',
+        component: TermsOfUseComponent
+      },
+      {
+        path: 'privacy-and-personal-data-protection',
+        component: PrivacyPolicyComponent
+      },
+      {
+        path: 'transaction-security',
+        component: SecurityComponent
       }
     ])
   ],
