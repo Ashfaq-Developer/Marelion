@@ -62,7 +62,7 @@ export class LandingHeaderComponent extends Vendor{
     this.getCurrentUserWishlist();
     setTimeout(() => {
       this.initJs();
-    }, 500);
+    }, 3000);
   }
 
   onHover() {
@@ -123,18 +123,17 @@ export class LandingHeaderComponent extends Vendor{
 
 
     jQuery('.menu-item-has-children, .menu-item-has-mega-menu').prepend('<span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>');
-    jQuery('.menu-item-has-children .tg-dropdowarrow, .menu-item-has-mega-menu .tg-dropdowarrow').on('click', function() {
-			jQuery('.menu-item-has-children .tg-dropdowarrow').next().next().slideToggle(300);
-			jQuery('.menu-item-has-children .tg-dropdowarrow').parent('.menu-item-has-children, .menu-item-has-mega-menu').toggleClass('tg-open');
+    jQuery('.menu-item-has-children .tg-dropdowarrow').on('click', function() {
+			jQuery(this).next().next().slideToggle(300);
+			jQuery(this).parent('.menu-item-has-children').toggleClass('tg-open');
 		});
 
 
     document.addEventListener('click',function(e: any){
-      // Hamburger menu
-      if(e.target.classList.contains('hamburger-toggle')){
-        e.target.children[0].classList.toggle('active');
-      }
-    })
+        if(e.target.classList.contains('hamburger-toggle')){
+          e.target.children[0].classList.toggle('active');
+        }
+      })
   }
 
   public searchProduct() {
@@ -218,16 +217,5 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
-  public initSubMenu() {
-
-    $('#menu .dropdown').hover(
-      function() {
-        $(this).children('.submenu').slideDown('fast');
-      },
-      function() {
-        $(this).children('.submenu').slideUp('fast');
-      }
-    );
-  }
 
 }
