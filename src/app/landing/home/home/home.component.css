@@ -16,10 +16,9 @@
 }
 
 .banner {
-    background: url('/assets/images/slider/img-03.jpg');
     background-repeat: no-repeat;
     background-size: cover;
-    max-height: 70vh;
+    max-height: 60vh;
     background-position: left center;
 }
 
