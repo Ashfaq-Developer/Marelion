@@ -22,7 +22,7 @@
                 </form>
                 <button class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
                     (click)="login()">{{httpProcess
-                    ? 'Logining...' :'Login'}}</button>
+                    ? 'Loading...' :'Login'}}</button>
 
                 <p class="text-underline text-right"><u role="button" tabindex="0"
                         [routerLink]="['/auth/signup']">Create Account</u></p>

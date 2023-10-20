@@ -17,7 +17,7 @@ import { SharedModule } from './shared/shared.module';
     CommonModule,
     HttpClientModule,
     SharedModule,
-    RouterModule.forRoot(routes)
+    RouterModule.forRoot(routes, {scrollPositionRestoration: 'enabled'})
   ],
   providers: [],
   bootstrap: [AppComponent]

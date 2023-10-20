@@ -1,6 +1,6 @@
 export const environment = {
     env: 'LOCAL',
     production: false,
-    serverUrl: 'https://localhost:4601/api-vscode/',
+    serverUrl: 'http://localhost:4602/api-vscode/',
     companyId: 1
 };

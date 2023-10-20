@@ -942,25 +942,25 @@
                                                     [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
                                                     *ngFor="let group of groups; let i = index">
                                                     <ul *ngIf="group?._Categories != []">
-                                                        <li *ngFor="let category of group?._Categories | slice:0:5;">
-                                                            <div class="tg-linkstitle">
+                                                        <li *ngFor="let category of group._Categories | slice:0:5;">
+                                                            <a href="javascript:;" class="tg-linkstitle" (click)="categoryGotoPage(category)">
                                                                 <h2>{{category.name}}</h2>
-                                                            </div>
-                                                            <ul *ngIf="category._Products.length > 0">
+                                                            </a>
+                                                            <ul *ngIf="category._ChildCategories.length > 0">
                                                                 <li><a href="javascript:;"
-                                                                        (click)="goToProduct(product.id)"
-                                                                        *ngFor="let product of category._Products | slice:0:5">{{product.name
+                                                                        (click)="categoryGotoPage(child1)"
+                                                                        *ngFor="let child1 of category._ChildCategories | slice:0:5">{{child1.name
                                                                         | truncate: 15}}</a></li>
                                                             </ul>
-                                                            <a class="tg-btnviewall" href="javascript:;"
+                                                            <!-- <a class="tg-btnviewall" href="javascript:;"
                                                                 (click)="categoryGotoPage(category)"
-                                                                *ngIf="category._Products.length > 0">View All</a>
-                                                            <p *ngIf="category?._Products == []"
-                                                                class="text-muted text-center">Not Product</p>
+                                                                *ngIf="category._Products.length > 0">View All</a> -->
+                                                            <p *ngIf="category?._ChildCategories.length == 0"
+                                                                class="text-muted">No Category</p>
                                                         </li>
                                                     </ul>
                                                     <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">
-                                                        <h3 class="text-muted text-center">Not any category</h3>
+                                                        <h3 class="text-muted text-center">No Category</h3>
                                                     </div>
                                                 </div>
                                             </div>

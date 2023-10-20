@@ -320,6 +320,7 @@ export class HomeComponent extends Vendor{
 
   public async getFeatureCategories() {
     try {
+      this.featureCats = [];
       this.loadingStart();
       const response: Response = await this.vendorService.getFeatureCategories();
       this.featureCats = response.data;
