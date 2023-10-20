@@ -27,7 +27,7 @@ export class ProductsComponent extends Vendor {
   public products: Product[] = [];
   public pageTitle: string = '<span>All</span>Items';
   public params: any = {};
-  public message: string = 'Products not found';
+  public message: string = 'No Products';
   public categories: Category[] = [];
 
   constructor (
