@@ -943,20 +943,19 @@
                                                     *ngFor="let group of groups; let i = index">
                                                     <ul *ngIf="group?._Categories != []">
                                                         <li *ngFor="let category of group._Categories | slice:0:5;">
-                                                            <a href="javascript:;" class="tg-linkstitle" (click)="categoryGotoPage(category)">
+                                                            <a href="javascript:;" class="tg-linkstitle mb-2" (click)="categoryGotoPage(category)">
                                                                 <h2>{{category.name}}</h2>
                                                             </a>
                                                             <ul *ngIf="category._ChildCategories.length > 0">
                                                                 <li><a href="javascript:;"
                                                                         (click)="categoryGotoPage(child1)"
-                                                                        *ngFor="let child1 of category._ChildCategories | slice:0:5">{{child1.name
-                                                                        | truncate: 15}}</a></li>
+                                                                        *ngFor="let child1 of category._ChildCategories" class="child-category">{{child1.name}}</a></li>
                                                             </ul>
                                                             <!-- <a class="tg-btnviewall" href="javascript:;"
                                                                 (click)="categoryGotoPage(category)"
                                                                 *ngIf="category._Products.length > 0">View All</a> -->
-                                                            <p *ngIf="category?._ChildCategories.length == 0"
-                                                                class="text-muted">No Category</p>
+                                                            <!-- <p *ngIf="category?._ChildCategories.length == 0"
+                                                                class="text-muted">No Category</p> -->
                                                         </li>
                                                     </ul>
                                                     <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">

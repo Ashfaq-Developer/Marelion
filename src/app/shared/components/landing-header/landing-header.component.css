@@ -128,3 +128,7 @@ ul li {
     background-color: #0c131e;
     color: #fff;
 }
+
+.child-category {
+    font-size: 16px !important;
+}

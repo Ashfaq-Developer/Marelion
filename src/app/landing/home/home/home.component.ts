@@ -53,7 +53,7 @@ export class HomeComponent extends Vendor{
       nav: true,
       loop: true,
       dots: true,
-      autoplay:false,
+      autoplay:true,
       navText: [
             '<i class="fa-solid fa-arrow-left"></i>',
             '<i class="fa-solid fa-arrow-right"></i>'
