@@ -92,12 +92,8 @@
                         <div class="item" *ngFor="let product of products">
                             <div class="tg-postbook">
                                 <figure class="tg-featureimg">
-                                    <div class="tg-bookimg">
-                                        <div class="tg-frontcover"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
-                                        <div class="tg-frontcover"><img src="https://placehold.co/375x470" *ngIf="product.productImages.length == 0" alt="image description"></div>
-                                        <div class="tg-backcover"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
-                                        <div class="tg-backcover"><img src="https://placehold.co/375x470" *ngIf="product.productImages.length == 0" alt="image description"></div>
-                                    </div>
+                                    <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
+                                    <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
                                     <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
                                         <i class="icon-heart"></i>
                                         <span>add to wishlist</span>

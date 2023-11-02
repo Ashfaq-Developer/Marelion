@@ -31,7 +31,8 @@ export abstract class AbstractBaseComponent implements OnDestroy {
 
     public blobToImage(file: Blob) {
         let objectURL = 'data:image/jpeg;base64,' + file;
-        return this.sanitizer?.bypassSecurityTrustUrl(objectURL);
+        return objectURL;
+        // return this.sanitizer?.bypassSecurityTrustUrl(objectURL);
     }
 
     protected loadingStart() {

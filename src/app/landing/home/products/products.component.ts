@@ -21,7 +21,7 @@ declare const $: any;
 export class ProductsComponent extends Vendor {
 
   public filter: PaginationFilter = {
-    pageSize: 8,
+    pageSize: 20,
     pageNumber: 1
   }
   public products: Product[] = [];

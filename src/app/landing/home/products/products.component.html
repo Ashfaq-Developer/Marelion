@@ -32,9 +32,9 @@
                                                 <label>show:</label>
                                                 <span class="tg-select">
                                                     <select (change)="applyFilter($event)">
-                                                        <option value="8">8</option>
-                                                        <option value="16">16</option>
                                                         <option value="20">20</option>
+                                                        <option value="50">50</option>
+                                                        <option value="100">100</option>
                                                         <option value="">All</option>
                                                     </select>
                                                 </span>
@@ -51,16 +51,8 @@
                                 <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products" style="min-height: 580px;">
                                     <div class="tg-postbook">
                                         <figure class="tg-featureimg">
-                                            <div class="tg-bookimg" *ngIf="product.productImages">
-                                                <div class="tg-frontcover" *ngIf="product.productImages.length > 0" ><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" alt="image description"></div>
-                                                <div class="tg-frontcover" *ngIf="product.productImages.length == 0"><img src="https://placehold.co/375x465" alt="image description"></div>
-                                                <div class="tg-backcover" *ngIf="product.productImages.length > 0"><img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" alt="image description"></div>
-                                                <div class="tg-backcover" *ngIf="product.productImages.length == 0"><img src="https://placehold.co/375x465" alt="image description"></div>
-                                            </div>
-                                            <div class="tg-bookimg" *ngIf="!product.productImages">
-                                                <div class="tg-frontcover" ><img src="https://placehold.co/375x465" alt="image description"></div>
-                                                <div class="tg-backcover"><img src="https://placehold.co/375x465" alt="image description"></div>
-                                            </div>
+                                            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
+                                            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
                                             <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
                                                 <i class="icon-heart"></i>
                                                 <span>add to wishlist</span>
@@ -99,7 +91,7 @@
                             <div class="tg-widgetcontent">
                                 <ul>
                                     <ng-container *ngFor="let category of categories">
-                                        <li *ngIf="category.productsCount > 0"><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
+                                        <li><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
                                     </ng-container>
                                 </ul>
                             </div>
