@@ -100,7 +100,9 @@ export class ProductsComponent extends Vendor {
     }
   }
 
-  public async addToCart(product: Product, event: any) {
+  public async addToCart(e: any) {
+    const product = e.product;
+    const event = e.event;
     let button = $('#product-'+product.id + '> em');
     button.html("Adding...");
     if(!this.isItemInCart(product.id)) {

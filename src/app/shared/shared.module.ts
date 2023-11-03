@@ -6,6 +6,7 @@ import { RouterModule } from '@angular/router';
 import { FormErrorWrapperComponent } from './components/form-error-wrapper/form-error-wrapper.component';
 import { TruncatePipe } from './pipes/truncate.pipe';
 import { LoaderComponent } from './components/loader/loader.component';
+import { ProductComponent } from './components/product/product.component';
 
 
 
@@ -16,6 +17,7 @@ import { LoaderComponent } from './components/loader/loader.component';
     FormErrorWrapperComponent,
     TruncatePipe,
     LoaderComponent,
+    ProductComponent
   ],
   imports: [
     CommonModule,
@@ -26,7 +28,8 @@ import { LoaderComponent } from './components/loader/loader.component';
     LandingFooterComponent,
     FormErrorWrapperComponent,
     TruncatePipe,
-    LoaderComponent
+    LoaderComponent,
+    ProductComponent
   ]
 })
 export class SharedModule { }

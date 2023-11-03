@@ -40,14 +40,13 @@
                     <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" (click)="categoryGotoPage(cat)" [ngClass]="{'active': cat.id == selectedCatId }" style="background: linear-gradient(#00000066, #00000066), url('{{blobToImage(cat.image)}}');">
                         <div>
                             <h3 class="mb-0 fw-bold text-white">{{cat.name}}</h3>
-                            <span class="text-white">{{cat.productsCount | number}}</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <!-- <section class="tg-sectionspace tg-haslayout"> -->
+
     <section class="tg-haslayout py-5 my-5">
         <div class="container">
             <div class="row">
@@ -66,41 +65,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
                         <div class="item" *ngFor="let product of products; let i = index">
-                            <div class="tg-postbook">
-                                <figure class="tg-featureimg">
-                                    <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-                                    <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
-                                    <!-- <div class="tg-bookimg">
-                                        <div class="tg-frontcover"></div>
-                                        <div class="tg-frontcover"></div>
-                                        <div class="tg-backcover"><img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description"></div>
-                                        <div class="tg-backcover"><img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description"></div>
-                                    </div> -->
-                                    <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
-                                        <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
-                                    </a>
-                                </figure>
-                                <div class="tg-postbookcontent">
-                                    <ul class="tg-bookscategories">
-                                        <li><a href="javascript:;">{{product.categoryName | truncate: 10}}</a></li>
-                                        <li><a href="javascript:;">{{product.groupName | truncate: 10}}</a></li>
-                                    </ul>
-                                    <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
-                                    <div class="tg-booktitle">
-                                        <h3><a href="javascript:;" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 30}}</a></h3>
-                                    </div>
-                                    <!-- <span class="tg-stars"><span></span></span> -->
-                                    <span class="tg-bookprice">
-                                        <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
-                                        <!-- <del>$27.20</del> -->
-                                    </span>
-                                    <a class="tg-btn tg-btnstyletwo px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
-                                        <i class="fa fa-shopping-basket"></i>
-                                        <em>Add To Basket</em>
-                                    </a>
-                                </div>
-                            </div>
+                            <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
                         </div>
                     </div>
                 </div>

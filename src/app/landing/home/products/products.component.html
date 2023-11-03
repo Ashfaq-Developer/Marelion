@@ -49,34 +49,7 @@
                                     <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
                                 </div>
                                 <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products" style="min-height: 580px;">
-                                    <div class="tg-postbook">
-                                        <figure class="tg-featureimg">
-                                            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-                                            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
-                                            <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
-                                                <i class="icon-heart"></i>
-                                                <span>add to wishlist</span>
-                                            </a>
-                                        </figure>
-                                        <div class="tg-postbookcontent">
-                                            <ul class="tg-bookscategories">
-                                                <li><a href="javascript:void(0);">{{product.categoryName | truncate: 20}}</a></li>
-                                            </ul>
-                                            <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
-                                            <div class="tg-booktitle">
-                                                <h3><a href="javascript:void(0);" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 30}}</a></h3>
-                                            </div>
-                                            <!-- <span class="tg-bookwriter">By: <a href="javascript:void(0);">Angela Gunning</a></span> -->
-                                            <span class="tg-bookprice">
-                                                <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
-                                                <!-- <del>$27.20</del> -->
-                                            </span>
-                                            <a class="tg-btn tg-btnstyletwo" id="product-{{product.id}}" (click)="addToCart(product, $event)" href="javascript:void(0);">
-                                                <i class="fa fa-shopping-basket"></i>
-                                                <em>Add To Basket</em>
-                                            </a>
-                                        </div>
-                                    </div>
+                                    <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
                                 </div>
                             </div>
                         </div>
