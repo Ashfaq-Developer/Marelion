@@ -71,12 +71,12 @@
                             <div class="dropdown tg-themedropdown tg-wishlistdropdown">
                                 <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown bg-light"
                                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge" *ngIf="wishlist.length > 0">{{wishlist.length}}</span>
+                                    <span class="tg-themebadge" *ngIf="wishlist && wishlist.length > 0">{{wishlist.length}}</span>
                                     <i class="fa fa-heart text-secondary me-1"></i>
                                     <span>Wishlist</span>
                                 </a>
                                 <div class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-wishlisst">
-                                    <div *ngIf="wishlist.length == 0" class="tg-description">
+                                    <div *ngIf="wishlist && wishlist.length == 0" class="tg-description">
                                         <p>No products were added to the wishlist!</p>
                                     </div>
                                     <div class="tg-minicartbody" *ngFor="let wishlist of wishlist">
@@ -196,7 +196,8 @@
                                                     <a href="#group-{{group.id}}"
                                                         [attr.aria-controls]="'group-'+group.id" role="tab"
                                                         data-toggle="tab"
-                                                        (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
+
+                                                        (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>`
                                                 </li>
                                             </ul>
                                             <div class="tab-content tg-themetabcontent">
@@ -229,7 +230,7 @@
                                     </li>
                                     <li *ngFor="let group of featureGroups | slice:0:12" [ngClass]="{'menu-item-has-children': group._Categories.length > 0}">
                                         <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
-                                        <a href="javascript:void(0);">{{group.name | truncate: 15}}</a>
+                                        <a href="javascript:void(0);" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
                                             <li class="nav-hover" [ngClass]="{'menu-item-has-children': category._ChildCategories.length > 0}" *ngFor="let category of group?._Categories | slice:0:10">
                                                 <a href="javascript:;" class="nav-hover d-flex justify-content-between" (click)="categoryGotoPage(category)">

@@ -1,12 +1,31 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Product } from '../../models/product.model';
+import { Vendor } from '../../Vendor';
+import { SharedService } from '../../shared.service';
+import { AlertService } from '../../services/alert.service';
+import { VendorService } from '../../services/vendor.service';
+import { Router } from '@angular/router';
+import { ApplicationEventService } from '../../services/applcation-event.service';
+import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 
 @Component({
   selector: 'app-product',
   templateUrl: './product.component.html',
   styleUrls: ['./product.component.css']
 })
-export class ProductComponent {
+export class ProductComponent extends Vendor {
+
+  constructor (
+    protected override sharedService: SharedService,
+    protected override alertService: AlertService,
+    protected override vendorService: VendorService,
+    protected override router: Router,
+    protected applicationEventService: ApplicationEventService,
+    protected authenticationSercvice: AuthenticationService
+  ) {
+    super(vendorService, router, applicationEventService, sharedService, alertService, authenticationSercvice);
+  }
+
   @Input() public product: Product;
   @Output() onAddToCart = new EventEmitter();
 

@@ -1,8 +1,8 @@
 <div class="tg-postbook">
     <a href="javascript:;" [routerLink]="['/single-product/'+product.id]">
         <figure class="tg-featureimg">
-            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
+            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0]?.image" *ngIf="product?.productImages?.length > 0" alt="image description">
+            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product?.productImages?.length == 0" alt="image description">
         </figure>
     </a>
     <div class="tg-postbookcontent">
@@ -15,13 +15,17 @@
             <h3><a href="javascript:;" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 30}}</a></h3>
         </div>
         <!-- <span class="tg-stars"><span></span></span> -->
-        <span class="tg-bookprice">
+        <span class="tg-bookprice mb-3">
             <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
             <!-- <del>$27.20</del> -->
         </span>
-        <a class="tg-btn tg-btnstyletwo px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
+        <a class="tg-btn tg-btnstyletwo px-4 d-flex justify-content-center" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
             <i class="fa fa-shopping-basket"></i>
             <em>Add To Cart</em>
+        </a>
+        <a class="tg-btn tg-btnstyletwo px-4 d-flex justify-content-center mt-1 {{inWishlist(product.id)? 'bg-danger': 'bg-info'}}"  id="product-wishlist-{{product.id}}" href="javascript:;" (click)="addProductToWishlist(product.id)">
+            <i class="fa fa-heart"></i>
+            <em>Add To Wishlit</em>
         </a>
     </div>
 </div>

@@ -29,6 +29,8 @@ export class ProductsComponent extends Vendor {
   public params: any = {};
   public message: string = 'No Products';
   public categories: Category[] = [];
+  public isGroup = false;
+  public childCategories: Category[] = []
 
   constructor (
     protected override sharedService: SharedService,
@@ -56,9 +58,16 @@ export class ProductsComponent extends Vendor {
         this.pageTitle = '<span>Auther</span>'+params.name;
         this.params = params;
 
+      } else if(params.type == 'group') {
+        this.pageTitle = '<span>Group</span>'+params.name;
+        this.params = params;
+
       } else {
         this.pageTitle = '<span>All</span>Items';
         this.params = {};
+      }
+      if(this.params.type != 'group') {
+        this.childCategories = [];
       }
       this.getProducts();
       this.getCategories();
@@ -86,6 +95,10 @@ export class ProductsComponent extends Vendor {
         this.products = response.data;
       } else if(this.params && this.params.type == 'supplier') {
         filter.supplierId = this.params.value;
+        const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+        this.products = response.data;
+      }else if(this.params && this.params.type == 'group') {
+        filter.groupId = this.params.value;
         const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
         this.products = response.data;
       } else {
@@ -130,11 +143,12 @@ export class ProductsComponent extends Vendor {
       this.secondLoadingStart();
       const filter: PaginationFilter = {
         pageNumber: 1,
-        pageSize: 30
+        pageSize: 200
       }
       const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
       this.categories = response.data;
       this.secondLoadingFinished();
+      this.getChildCategories();
     } catch (error) {
       this.secondLoadingFinished();
       console.log('====================================');
@@ -147,5 +161,19 @@ export class ProductsComponent extends Vendor {
     this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
   }
 
+
+  private async getChildCategories() {
+    this.isGroup = false;
+    if(this.params.type == 'group') {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 100,
+        groupId: this.params.value
+      };
+      const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
+      this.childCategories = response.data;
+    }
+    this.isGroup = true;
+  }
 
 }

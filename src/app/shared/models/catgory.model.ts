@@ -22,6 +22,7 @@ export interface CategoryPaginate{
     deletedAt: any
     updatedAt: string
     productsCount: number
+    groupId: number
     products: Product[];
     _Products: any[];
     _ChildCategories: Category[] | null;

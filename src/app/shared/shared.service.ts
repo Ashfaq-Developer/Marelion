@@ -9,11 +9,15 @@ import { PaginationFilter } from './models/pagination.model';
 import { CategoryPaginate } from './models/catgory.model';
 import { EmailVerficationPayload, Response } from './models/response';
 import { WishlistPayload } from './models/wishlist.model';
+import { ApplicationEventService } from './services/applcation-event.service';
+import { GenericEvent } from './models/generic-event.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SharedService extends BaseAPIClass {
+
+  public wishlist = null;
 
   protected readonly URL_GET_GROUPS: string = 'open/groups/list';
   protected readonly URL_GET_PRODUCTS: string = 'open/products/list';
@@ -31,7 +35,7 @@ export class SharedService extends BaseAPIClass {
     protected override httpClient: HttpClient,
     protected authenticationService: AuthenticationService
   ) {
-    super(httpClient, authenticationService)
+    super(httpClient, authenticationService);
    }
 
    public async getGroupsAsync() {
@@ -72,5 +76,11 @@ export class SharedService extends BaseAPIClass {
 
    public async asyncDeleteWishlist(id: number) {
     return await firstValueFrom(this.getAsync((this.URL_DELETE_PRODUCT_IN_WISHLIST.replace('{id}', String(id))), {}, {}, true));
+   }
+
+   public async getWishlist(isForce = false) {
+    if(isForce) {this.wishlist = null};
+    this.wishlist = (this.wishlist == null) ? await this.asyncGetCurrentUserWislist() : this.wishlist;
+    return this.wishlist;
    }
 }
