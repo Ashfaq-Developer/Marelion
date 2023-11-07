@@ -203,6 +203,7 @@
                                                 <div role="tabpanel" class="tab-pane  group-pine-{{group.id}}"
                                                     [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
                                                     *ngFor="let group of groups; let i = index">
+                                                    {{group?._Categories | json}}
                                                     <ul *ngIf="group?._Categories != []">
                                                         <li *ngFor="let category of group._Categories | slice:0:5;">
                                                             <a href="javascript:;" class="tg-linkstitle mb-2" (click)="categoryGotoPage(category)">
