@@ -28,7 +28,6 @@ export class LandingHeaderComponent extends Vendor{
   public groups: Group[] = [];
   public cartProducts: Product[] = [];
   public currentUser: any = null;
-  public wishlist: any = [];
   public featureGroups: Group[] = [];
   public isHovered = false;
   public isFeeatuerLoading = false;
@@ -94,7 +93,7 @@ export class LandingHeaderComponent extends Vendor{
       case 'product-added-to-cart':
         this.loadOrder();
         this.getCart();
-        this.getCurrentUserWishlist();
+        this.getCurrentUserWishlist(true);
         break;
 
       default:
@@ -184,18 +183,7 @@ export class LandingHeaderComponent extends Vendor{
     jQuery('#tg-navigation').attr('aria-expanded', 'false');
   }
 
-  private async getCurrentUserWishlist() {
-    try {
-      if(this.authenticationService.isAuthenticated()) {
-        const response: any = await this.sharedService.asyncGetCurrentUserWislist();
-        this.wishlist = response;
-      } else {
-        this.wishlist = [];
-      }
-    } catch (error) {
 
-    }
-  }
 
   onMegNavItemHover(groupId: number) {
     jQuery('.nav-item-mega').removeClass('active');
@@ -217,5 +205,10 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
-
+  public gotToGroup(group: Group) {
+    console.log('====================================');
+    console.log("I am calling");
+    console.log('====================================');
+    this.router.navigate(['/products'], {queryParams:{type: 'group', value: group.id, name: group.name}});
+  }
 }

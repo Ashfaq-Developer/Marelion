@@ -11,6 +11,7 @@ import { ApplicationEventService } from 'src/app/shared/services/applcation-even
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Category } from 'src/app/shared/models/catgory.model';
 import { Response } from 'src/app/shared/models/response';
+import { Group } from 'src/app/shared/models/group.model';
 declare const jQuery: any;
 declare const $: any;
 
@@ -344,6 +345,5 @@ export class HomeComponent extends Vendor{
     this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}});
     // this.hideMobileMenu();
   }
-
 
 }

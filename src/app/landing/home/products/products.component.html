@@ -19,6 +19,11 @@
             <div id="tg-twocolumns" class="tg-twocolumns">
                 <div class="col-xs-12 col-sm-8 col-md-8 col-lg-9 pull-right">
                     <div id="tg-content" class="tg-content">
+                        <div *ngIf="isGroup">
+                            <p>
+                                <span *ngFor="let category of childCategories"><span href="javascript:;" class="badge bd-dark me-2 px-4 py-3 mouse-hover" (click)="categoryGotoPage(category)">{{category.name}}</span></span>
+                            </p>
+                        </div>
                         <div class="tg-products">
                             <div class="tg-sectionhead">
                                 <h2 [innerHTML]="pageTitle"></h2>
