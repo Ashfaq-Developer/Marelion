@@ -1,0 +1,66 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Categories</h1>
+                    <ol class="tg-breadcrumb">
+                        <li><a href="javascript:void(0);">home</a></li>
+                        <li class="tg-active">Categories</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tg-sectionspace tg-haslayout">
+    <div class="container">
+        <div class="row">
+            <div id="tg-twocolumns" class="tg-twocolumns">
+                <div class="col-12">
+                    <div id="tg-content" class="tg-content">
+                        <div class="tg-products">
+                            <div class="tg-sectionhead">
+                                <h2 [innerHTML]="pageTitle"></h2>
+                            </div>
+                            <div class="tg-productgrid">
+                                <div class="tg-refinesearch">
+                                    <span></span>
+                                    <form class="tg-formtheme tg-formsortshoitems">
+                                        <fieldset>
+                                            <div class="form-group">
+                                                <label>show:</label>
+                                                <span class="tg-select">
+                                                    <select (change)="applyFilter($event)">
+                                                        <option value="20">20</option>
+                                                        <option value="50">50</option>
+                                                        <option value="100">100</option>
+                                                        <option value="">All</option>
+                                                    </select>
+                                                </span>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
+                                    <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
+                                </div>
+                                <div class="col-md-3 col-sm-6 my-1" *ngFor="let cat of categories | slice:0:4">
+                                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" (click)="categoryGotoPage(cat)" style="background: linear-gradient(#00000066, #00000066), url('{{blobToImage(cat.image)}}');">
+                                        <div>
+                                            <h3 class="mb-0 fw-bold text-white">{{cat.name}}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
+                                    <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
+                                </div> -->
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

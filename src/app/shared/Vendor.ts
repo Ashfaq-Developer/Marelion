@@ -1,8 +1,6 @@
 import { Router } from "@angular/router";
-import { environment } from "src/environments/environment";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { Order, OrderProduct, OrderResponse } from "./models/vendor.model";
-import { Injectable } from "@angular/core";
+import { Order, OrderProduct, OrderResponse, Product } from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -14,7 +12,7 @@ declare const $:any;
 export class Vendor extends AbstractBaseComponent {
   public currentOrder: Order = null;
   public wishlist: any = null;
-
+  public cartProductsList: OrderProduct[] = [];
   constructor(
     protected vendorService: VendorService,
     protected router: Router,
@@ -139,7 +137,8 @@ export class Vendor extends AbstractBaseComponent {
       this.wishlist = null;
     }
     if (this.authenticationService.isAuthenticated() && this.wishlist == null) {
-      this.wishlist = await this.sharedService.getWishlist(isForce);
+      const response = await this.sharedService.getWishlist(isForce);
+      this.wishlist = response;
     }
   }
 
@@ -174,18 +173,27 @@ export class Vendor extends AbstractBaseComponent {
     }
   }
 
-  public async addProductToOrder(productId: number, event: any) {
+  public async addProductToOrder(productId: number, event: any, isCustomQuantity = false) {
     event.target.disabled = true;
+    let existingOrderProduct = null;
     if (this.currentOrder == null) {
       await this.addProductToOrderAsync(productId);
     } else {
-      const existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+      let existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
       if (existingOrderProduct == null) {
         await this.addProductToOrderAsync(productId);
-      } else {
-        this.adjustProductQuantity(existingOrderProduct, 1);
+        existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
       }
     }
+    existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+    let quantity = 1;
+    if(isCustomQuantity) {
+      quantity = Number($('#product-quantity-'+existingOrderProduct.productId).val());
+      if(quantity < 1) {
+        quantity = 1;
+      }
+    }
+    this.adjustProductQuantity(existingOrderProduct, quantity);
     event.target.disabled = false;
     this.eventService.fireGenericEvent({ name: "run-animation" });
   }
@@ -219,24 +227,22 @@ export class Vendor extends AbstractBaseComponent {
 
   }
 
-  public async addProductToWishlist(productId: number) {
+  public async addProductToWishlist(productId: number, event: any) {
     try {
-      this.httpProcessStart();
+      event.target.disabled = true;
       if (this.authenticationService.isAuthenticated()) {
-        let button = $('#product-wishlsit-'+productId + '> em');
-        button.html("Adding...");
-        const payload: WishlistPayload = { productId: productId };
-        const response: any = await this.sharedService.asyncCreateWishlist(payload);
-        this.loadWhishlist(true);
-        this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
-        this.alertService.sucessMessage("", "Product added to wishlist");
-        button.html("Add To Wishlit");
+        if(!this.inWishlist(productId)) {
+          const payload: WishlistPayload = { productId: productId };
+          const response: any = await this.sharedService.asyncCreateWishlist(payload);
+          this.loadWhishlist(true);
+          this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
+          this.alertService.sucessMessage("", "Product added to wishlist");
+        }
       } else {
         this.alertService.errorMessage("", "Login Required", "Go to Login", "/auth");
-        let button = $('#product-wishlsit-'+productId + '> em');
-        button.html("Add To Wishlit");
+
       }
-      this.httpProcessEnd();
+      event.target.disabled = true;
     } catch (error) {
       this.httpProcessEnd();
     }
@@ -248,6 +254,7 @@ export class Vendor extends AbstractBaseComponent {
       if (this.authenticationService.isAuthenticated()) {
         const response: any = await this.sharedService.asyncDeleteWishlist(id);
         this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
+        this.loadWhishlist(true);
         this.alertService.sucessMessage("", "Product deleted from wishlist");
       } else {
         this.alertService.errorMessage("", "Login Required");
@@ -258,32 +265,34 @@ export class Vendor extends AbstractBaseComponent {
     }
   }
 
-  // public getPorductImage(key: string, value: string) {
-  //   return `${environment.vendorBaseUrl}www/public/storage/files/${value}.${key}`;
-  // }
-
-
-
   public inWishlist(productId: number) {
     if(this.authenticationService.isAuthenticated()) {
-      if(this.wishlist != null) {
-        this.getCurrentUserWishlist();
+      if(this.wishlist == null) {
+        this.loadWhishlist();
       }
       if(this.wishlist != null) {
-        this.wishlist.forEach(wishlist => {
-          if (Number(wishlist.productid) == productId) {
-            return true;
+        let product = this.wishlist.filter(wishlist => {
+          if (Number(wishlist.productId) == productId) {
+            return wishlist;
           }
         });
+        if(product.length > 0) {
+          return true;
+        }
       }
     }
     return false;
   }
 
-  public getCurrentUserWishlist(isForce = false) {
-    if (this.wishlist == null) {
-      this.loadWhishlist(isForce ? true : false);
+  public updateProductQuantityWithoutOrder(productId, isIncrement = false) {
+    let value = Number($('#product-quantity-'+productId).val());
+    if(isIncrement) {
+      $('#product-quantity-'+productId).val(value+1)
+    } else {
+      if(value > 1) {
+        $('#product-quantity-'+productId).val(value-1)
+      }
     }
-    return this.wishlist;
   }
+
 }

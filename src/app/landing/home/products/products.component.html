@@ -68,9 +68,10 @@
                             </div>
                             <div class="tg-widgetcontent">
                                 <ul>
-                                    <ng-container *ngFor="let category of categories">
+                                    <ng-container *ngFor="let category of categories | slice:0:currentSlice">
                                         <li><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
                                     </ng-container>
+                                    <li *ngIf="currentSlice < categories.length"><a href="javascript:;" (click)="showAll()">Show All</a></li>
                                 </ul>
                             </div>
                         </div>

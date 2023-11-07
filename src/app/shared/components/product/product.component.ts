@@ -7,7 +7,7 @@ import { VendorService } from '../../services/vendor.service';
 import { Router } from '@angular/router';
 import { ApplicationEventService } from '../../services/applcation-event.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
-
+declare const $: any;
 @Component({
   selector: 'app-product',
   templateUrl: './product.component.html',
@@ -29,7 +29,14 @@ export class ProductComponent extends Vendor {
   @Input() public product: Product;
   @Output() onAddToCart = new EventEmitter();
 
+  ngOnInit() {
+    this.loadOrder();
+  }
+
   public addToCart(product: Product, event: any) {
+
     this.onAddToCart.emit({ product, event });
   }
+
+
 }

@@ -58,7 +58,7 @@ export class LandingHeaderComponent extends Vendor{
     this.getCurrentUser();
     this.getGroups();
     this.getCart();
-    this.getCurrentUserWishlist();
+    this.loadWhishlist();
     setTimeout(() => {
       this.initJs();
     }, 3000);
@@ -93,7 +93,7 @@ export class LandingHeaderComponent extends Vendor{
       case 'product-added-to-cart':
         this.loadOrder();
         this.getCart();
-        this.getCurrentUserWishlist(true);
+        this.loadWhishlist(true);
         break;
 
       default:
@@ -206,9 +206,6 @@ export class LandingHeaderComponent extends Vendor{
   }
 
   public gotToGroup(group: Group) {
-    console.log('====================================');
-    console.log("I am calling");
-    console.log('====================================');
-    this.router.navigate(['/products'], {queryParams:{type: 'group', value: group.id, name: group.name}});
+    this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
   }
 }

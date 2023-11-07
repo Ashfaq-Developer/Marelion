@@ -30,21 +30,30 @@
                             <div class="row" *ngIf="!loading && product">
                                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
                                     <div class="tg-postbook">
-                                        <figure class="tg-featureimg">
-                                            <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
-                                            <img src="https://placehold.co/375x530" *ngIf="product.productImages.length == 0" alt="image description">
-                                        </figure>
+                                        <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" class="w-100" alt="image description">
+                                        <img src="https://placehold.co/375x530" *ngIf="product.productImages.length == 0" alt="image description" class="w-100">
                                         <div class="tg-postbookcontent">
                                             <span class="tg-bookprice">
                                                 <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
                                             </span>
-                                            <ul class="tg-delevrystock">
-                                                <li><i class="icon-store"></i><span>Status: <em>In Stock</em></span></li>
+                                            <ul class="tg-delevrystock w-100">
+                                                <li><i class="fa-solid fa-shop"></i><span>Status: <em>In Stock</em></span></li>
                                             </ul>
-                                            <a class="tg-btn tg-active tg-btn-lg" href="javascript:;" id="product-{{product.id}}" (click)="addToCart(product, $event)">Add To Basket</a>
-                                            <a class="tg-btn tg-active tg-btn-lg bg-secondary" href="javascript:;" id="product-{{product.id}}" (click)="addProductToWishlist(product.id)">Add To Wishlist</a>
+                                            <div class="w-100 d-flex justify-content-start align-items-center">
+                                                <div class="d-flex quantity-wrapper justify-content-center">
+                                                    <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false)"><i class="fa-solid fa-minus"></i></button>
+                                                    <input class="text-center" id="product-quantity-{{product.id}}" type="number" value="{{getProductQuantity(product.id) == 0 ? 1 : getProductQuantity(product.id)}}">
+                                                    <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true)"><i class="fa-solid fa-plus"></i></button>
+                                                </div>
+                                                <div>
+                                                    <a class="tg-btn tg-btnstyletwo m-0 small-cart-button  px-4 ms-2" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
+                                                        <i class="fa fa-shopping-basket p-0"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
                                             <a class="tg-btn tg-active tg-btn-lg bg-danger" href="javascript:;" (click)="goBack()">Go Back</a>
                                         </div>
+                                        <button class="wishlist-button" (click)="addProductToWishlist(product.id, $event)"><i class="fa fa-heart {{inWishlist(product.id) ? 'text-danger' : ''}}"></i></button>
                                     </div>
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
@@ -94,9 +103,8 @@
                                 <figure class="tg-featureimg">
                                     <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages.length > 0" alt="image description">
                                     <img class="product-image" src="https://placehold.co/375x465" *ngIf="product.productImages.length == 0" alt="image description">
-                                    <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id)">
+                                    <a class="tg-btnaddtowishlist" href="javascript:;" (click)="addProductToWishlist(product.id, $event)">
                                         <i class="icon-heart"></i>
-                                        <span>add to wishlist</span>
                                     </a>
                                 </figure>
                                 <div class="tg-postbookcontent">

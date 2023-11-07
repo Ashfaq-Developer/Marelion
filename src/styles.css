@@ -35,3 +35,10 @@ input {
 .text-capitalize {
   text-transform: capitalize !important;
 }
+
+.feature-categories {
+  height: 200px;
+  background-size: cover !important;
+	background-position: center !important;
+  cursor: pointer;
+}

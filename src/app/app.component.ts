@@ -13,17 +13,13 @@ export class AppComponent extends AbstractBaseComponent{
 
   constructor (
     private applicationDataService: ApplicationDataService,
-    private authneticationService: AuthenticationService,
-    private shartedService: SharedService
+    private authneticationService: AuthenticationService
     ) {
     super();
   }
   title = 'marelion';
 
   ngOnInit() {
-    if(this.authneticationService.isAuthenticated()) {
-      this.shartedService.getWishlist();
-    }
   }
 
   private async getApplicationData() {

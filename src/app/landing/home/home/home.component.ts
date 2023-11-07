@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
 import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
@@ -308,17 +308,18 @@ export class HomeComponent extends Vendor{
   public async addToCart(e: any) {
     const product = e.product;
     const event = e.event;
-    let button = $('#product-'+product.id + '> em');
-    button.html("Adding...");
+    // let button = $('#product-'+product.id + '> em');
+    // button.html("Adding...");
     if(!this.isItemInCart(product.id)) {
-      await this.addProductToOrder(product.id, event);
+      await this.addProductToOrder(product.id, event, true);
     } else {
       await this.updateProductQuantity(product.id, true, event);
     }
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
-    button.html("Added To Basket");
-    button.css({ 'font-size': '11px' });
+    this.loadOrder();
+    // button.html("Added To Basket");
+    // button.css({ 'font-size': '11px' });
   }
 
   public async getFeatureCategories() {
