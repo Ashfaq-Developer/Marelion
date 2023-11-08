@@ -30,6 +30,9 @@ export abstract class AbstractBaseComponent implements OnDestroy {
     }
 
     public blobToImage(file: Blob) {
+        if(file == null) {
+            return 'https://cwdaust.com.au/wpress/wp-content/uploads/2015/04/placeholder-store.png';
+        }
         let objectURL = 'data:image/jpeg;base64,' + file;
         return objectURL;
         // return this.sanitizer?.bypassSecurityTrustUrl(objectURL);

@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { ProductsComponent } from './products/products.component';
 import { SingleProductComponent } from './single-product/single-product.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { CategoriesComponent } from './categories/categories.component';
 
 
 
@@ -12,7 +13,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
   declarations: [
     HomeComponent,
     ProductsComponent,
-    SingleProductComponent
+    SingleProductComponent,
+    CategoriesComponent
   ],
   imports: [
     CommonModule,
@@ -34,6 +36,10 @@ import { SharedModule } from 'src/app/shared/shared.module';
       {
         path: 'single-product/:id',
         component: SingleProductComponent
+      },
+      {
+        path: 'categories',
+        component: CategoriesComponent
       }
     ])
   ]

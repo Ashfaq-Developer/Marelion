@@ -105,17 +105,14 @@ export class SingleProductComponent extends Vendor {
   }
 
   public async addToCart(product: Product, event: any) {
-    let button = $('#product-'+product.id + '> em');
-    button.html("Adding...");
     if(!this.isItemInCart(product.id)) {
-      await this.addProductToOrder(product.id, event);
+      await this.addProductToOrder(product.id, event, true);
     } else {
       await this.updateProductQuantity(product.id, true, event);
     }
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
-    button.html("Added To Basket");
-    button.css({ 'font-size': '11px' });
+    this.loadOrder();
   }
 
   public categoryGotoPage(categoryId: number, categoryName: string) {
@@ -125,7 +122,6 @@ export class SingleProductComponent extends Vendor {
   public supplierGotoPage(supplierId_: number, name_: string) {
     this.router.navigate(['/products'], {queryParams: {type: 'supplier', value: supplierId_, name: name_}})
   }
-
   public goBack() {
     history.back();
   }

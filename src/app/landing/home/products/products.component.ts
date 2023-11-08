@@ -30,7 +30,8 @@ export class ProductsComponent extends Vendor {
   public message: string = 'No Products';
   public categories: Category[] = [];
   public isGroup = false;
-  public childCategories: Category[] = []
+  public childCategories: Category[] = [];
+  public currentSlice = 30;
 
   constructor (
     protected override sharedService: SharedService,
@@ -116,17 +117,13 @@ export class ProductsComponent extends Vendor {
   public async addToCart(e: any) {
     const product = e.product;
     const event = e.event;
-    let button = $('#product-'+product.id + '> em');
-    button.html("Adding...");
     if(!this.isItemInCart(product.id)) {
-      await this.addProductToOrder(product.id, event);
+      await this.addProductToOrder(product.id, event, true);
     } else {
       await this.updateProductQuantity(product.id, true, event);
     }
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
-    button.html("Added To Basket");
-    button.css({ 'font-size': '11px' });
   }
 
   public applyFilter(event: any) {
@@ -143,7 +140,7 @@ export class ProductsComponent extends Vendor {
       this.secondLoadingStart();
       const filter: PaginationFilter = {
         pageNumber: 1,
-        pageSize: 200
+        pageSize: 100
       }
       const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
       this.categories = response.data;
@@ -174,6 +171,10 @@ export class ProductsComponent extends Vendor {
       this.childCategories = response.data;
     }
     this.isGroup = true;
+  }
+
+  public showAll() {
+    this.currentSlice = this.categories.length;
   }
 
 }
