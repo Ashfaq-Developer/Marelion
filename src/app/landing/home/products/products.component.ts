@@ -21,7 +21,7 @@ declare const $: any;
 export class ProductsComponent extends Vendor {
 
   public filter: PaginationFilter = {
-    pageSize: 20,
+    pageSize: 1000,
     pageNumber: 1
   }
   public products: Product[] = [];
@@ -140,7 +140,8 @@ export class ProductsComponent extends Vendor {
       this.secondLoadingStart();
       const filter: PaginationFilter = {
         pageNumber: 1,
-        pageSize: 100
+        pageSize: 100,
+        groupId: this.params?.groupId  || 0
       }
       const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
       this.categories = response.data;
@@ -154,9 +155,7 @@ export class ProductsComponent extends Vendor {
     }
   }
 
-  public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
-  }
+
 
 
   private async getChildCategories() {

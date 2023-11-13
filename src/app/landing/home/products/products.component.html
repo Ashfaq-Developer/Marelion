@@ -31,21 +31,6 @@
                             <div class="tg-productgrid">
                                 <div class="tg-refinesearch">
                                     <span></span>
-                                    <form class="tg-formtheme tg-formsortshoitems">
-                                        <fieldset>
-                                            <div class="form-group">
-                                                <label>show:</label>
-                                                <span class="tg-select">
-                                                    <select (change)="applyFilter($event)">
-                                                        <option value="20">20</option>
-                                                        <option value="50">50</option>
-                                                        <option value="100">100</option>
-                                                        <option value="">All</option>
-                                                    </select>
-                                                </span>
-                                            </div>
-                                        </fieldset>
-                                    </form>
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
                                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>

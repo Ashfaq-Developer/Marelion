@@ -21,7 +21,7 @@ export class CategoriesComponent extends Vendor {
   public params: any = {};
   public categories: Category[] = [];
   public filter: PaginationFilter = {
-    pageSize: 20,
+    pageSize: 1000,
     pageNumber: 1
   }
 
@@ -74,9 +74,5 @@ export class CategoriesComponent extends Vendor {
       this.filter.pageSize = 10000;
     }
     this.getCategories();
-  }
-
-  public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}})
   }
 }

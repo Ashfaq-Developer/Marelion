@@ -115,10 +115,6 @@ export class SingleProductComponent extends Vendor {
     this.loadOrder();
   }
 
-  public categoryGotoPage(categoryId: number, categoryName: string) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: categoryId, name: categoryName}})
-  }
-
   public supplierGotoPage(supplierId_: number, name_: string) {
     this.router.navigate(['/products'], {queryParams: {type: 'supplier', value: supplierId_, name: name_}})
   }

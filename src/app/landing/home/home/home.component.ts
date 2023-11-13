@@ -342,9 +342,4 @@ export class HomeComponent extends Vendor{
     this.getProducts(this.selectedCatId);
   }
 
-  public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}});
-    // this.hideMobileMenu();
-  }
-
 }

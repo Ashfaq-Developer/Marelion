@@ -162,11 +162,6 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
-  public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name}});
-    this.hideMobileMenu();
-  }
-
   private async getCurrentUser() {
     if(this.authenticationService.isAuthenticated()) {
       this.currentUser = await this.applicationDataSerivce.getUser();

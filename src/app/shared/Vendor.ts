@@ -7,6 +7,7 @@ import { SharedService } from "./shared.service";
 import { WishlistPayload } from "./models/wishlist.model";
 import { AlertService } from "./services/alert.service";
 import { AuthenticationService } from "../landing/authentication/authentication.service";
+import { Category } from "./models/catgory.model";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
@@ -293,6 +294,10 @@ export class Vendor extends AbstractBaseComponent {
         $('#product-quantity-'+productId).val(value-1)
       }
     }
+  }
+
+  public categoryGotoPage(category: Category) {
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name, groupId: category.groupId}})
   }
 
 }
