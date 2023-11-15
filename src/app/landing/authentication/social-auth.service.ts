@@ -41,8 +41,8 @@ export class SocialAuthService extends BaseAPIClass {
                         googleId: response.Sx.T6,
                         googleToken: response.Oc.access_token,
                         firstName: response.Sx.q8,
-                        lastName: response.Mx.y6,
-                        email: response.Mx.Ny,
+                        lastName: response.Sx.y6,
+                        email: response.Sx.Ny,
                     };
                     const userResponse: any = await this.loginSignupWithGoogle(payload);
                     this.authneticationService.setCredentials(userResponse);
