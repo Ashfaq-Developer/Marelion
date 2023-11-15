@@ -205,7 +205,7 @@
                                                     [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
                                                     *ngFor="let group of groups; let i = index">
                                                     <ul *ngIf="group?._Categories != []">
-                                                        <li *ngFor="let category of group._Categories | slice:0:5;">
+                                                        <li *ngFor="let category of group._Categories">
                                                             <a href="javascript:;" class="tg-linkstitle mb-2" (click)="categoryGotoPage(category)">
                                                                 <h2>{{category.name}}</h2>
                                                             </a>
