@@ -24,7 +24,7 @@ export class SocialAuthService extends BaseAPIClass {
     loadGoogleAuthLibrary() {
           gapi.load('auth2', () => {
            gapi.auth2.init({
-            client_id: '975565770186-psadf4hrn6pj57ackfpm06dohk274q8f.apps.googleusercontent.com',
+            client_id: '205553670283-phra3mj3u8mfc9osaknla1567op0006c.apps.googleusercontent.com',
           });
         })
     }
@@ -34,13 +34,15 @@ export class SocialAuthService extends BaseAPIClass {
             this.loadGoogleAuthLibrary();
             setTimeout(async () => {
                 this.auth2 = gapi.auth2.getAuthInstance();
+                console.log(this.auth2);
                 this.auth2.signIn().then(async response =>{
+                    console.log(response);
                     const payload: LoginSignupWithGooglePayload = {
-                        googleId: response.Mx.I6,
+                        googleId: response.Sx.T6,
                         googleToken: response.Oc.access_token,
-                        firstName: response.Mx.e8,
-                        lastName: response.Mx.n6,
-                        email: response.Mx.Fy,
+                        firstName: response.Sx.q8,
+                        lastName: response.Mx.y6,
+                        email: response.Mx.Ny,
                     };
                     const userResponse: any = await this.loginSignupWithGoogle(payload);
                     this.authneticationService.setCredentials(userResponse);
