@@ -37,6 +37,7 @@ export class SocialAuthService extends BaseAPIClass {
                 console.log(this.auth2);
                 this.auth2.signIn().then(async response =>{
                     console.log(response);
+                    console.log(gapi.auth2.BasicProfile);
                     const payload: LoginSignupWithGooglePayload = {
                         googleId: response.Sx.T6,
                         googleToken: response.Oc.access_token,
