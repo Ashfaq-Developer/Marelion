@@ -232,7 +232,7 @@
                                         <span class="tg-dropdowarrow"><i class="fa  fa-angle-right"></i></span>
                                         <a href="javascript:void(0);" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
-                                            <li class="nav-hover" [ngClass]="{'menu-item-has-children': category._ChildCategories.length > 0}" *ngFor="let category of group?._Categories | slice:0:10">
+                                            <li class="nav-hover" [ngClass]="{'menu-item-has-children': category._ChildCategories.length > 0}" *ngFor="let category of group?._Categories">
                                                 <a href="javascript:;" class="nav-hover d-flex justify-content-between" (click)="categoryGotoPage(category)">
                                                     <span>
                                                         {{category.name}}

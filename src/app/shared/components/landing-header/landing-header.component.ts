@@ -35,7 +35,6 @@ export class LandingHeaderComponent extends Vendor{
 
   constructor(
     protected override sharedService: SharedService,
-    private localStorageServce: LocalStorageService,
     private ApplicationEvent: ApplicationEvent,
     protected override router: Router,
     private activatedRoute: ActivatedRoute,
