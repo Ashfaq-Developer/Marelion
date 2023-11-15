@@ -34,7 +34,6 @@ export class SocialAuthService extends BaseAPIClass {
             this.loadGoogleAuthLibrary();
             setTimeout(async () => {
                 this.auth2 = gapi.auth2.getAuthInstance();
-                console.log(this.auth2);
                 this.auth2.signIn().then(async response =>{
                     console.log(response);
                     console.log(gapi.auth2.BasicProfile);
