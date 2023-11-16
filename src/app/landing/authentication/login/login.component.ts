@@ -9,6 +9,7 @@ import { SocialAuthService } from '../social-auth.service';
 import { LoginSignupWithFacebookPayload } from '../authentication.model';
 import { firstValueFrom } from 'rxjs';
 declare const FB: any;
+declare const google: any;
 
 @Component({
   selector: 'app-login',
@@ -65,6 +66,9 @@ export class LoginComponent extends AbstractBaseComponent{
       }
     })
     this.initForm();
+    setTimeout(()=> {
+      this.socialAuthService.initGoogleAuthButton();
+    }, 500)
   }
 
   public async login() {
@@ -106,14 +110,6 @@ export class LoginComponent extends AbstractBaseComponent{
     });
     this.ready = true;
   }
-
-  public async loginWithGoogle() {
-    this.socialAuthService.signInWithGoogle().then((googleUSer)=>{
-    }).catch(error=>{
-      console.log('error is ',error);
-    });
-  }
-
 
   public async loginWithFacebook() {
     try {

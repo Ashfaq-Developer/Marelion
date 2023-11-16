@@ -240,7 +240,7 @@ export class Vendor extends AbstractBaseComponent {
           this.alertService.sucessMessage("", "Product added to wishlist");
         }
       } else {
-        this.alertService.errorMessage("", "Login Required", "Go to Login", "/auth");
+        this.alertService.warningMessage("", "Login Required", "Go to Login", "/auth");
 
       }
       event.target.disabled = true;

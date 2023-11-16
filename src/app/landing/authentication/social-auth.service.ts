@@ -5,51 +5,36 @@ import { AuthenticationService } from "./authentication.service";
 import { LoginSignupWithFacebookPayload, LoginSignupWithGooglePayload } from "./authentication.model";
 import { firstValueFrom } from "rxjs";
 import { ApplicationDataService } from "src/app/core/service/application-data.service";
+import { ApplicationEventService } from "src/app/shared/services/applcation-event.service";
 declare const gapi: any;
+declare const google: any;
 
 @Injectable({providedIn: 'root'})
 export class SocialAuthService extends BaseAPIClass {
-    private auth2: any;
     private readonly URL_LOGIN_SIGNUP_WITHFACEBOOK: string = 'auth/login-with-facebook';
     private readonly URL_LOGIN_SIGNUP_WITHGOOGLE: string = 'auth/login-with-google';
+    private readonly GOOGLE_AUTH_CLIENT_ID: string = '975565770186-g624ilbipovq4lsnfa52v5u4h9tu54tt.apps.googleusercontent.com';
+    // private readonly GOOGLE_AUTH_CLIENT_ID: string = '205553670283-phra3mj3u8mfc9osaknla1567op0006c.apps.googleusercontent.com';
 
     constructor(
         protected override httpClient: HttpClient,
         protected authneticationService: AuthenticationService,
-        private applicationDataService: ApplicationDataService
+        private applicationEvent: ApplicationEventService
     ) {
         super(httpClient, authneticationService);
     }
 
-    loadGoogleAuthLibrary() {
-          gapi.load('auth2', () => {
-           gapi.auth2.init({
-            client_id: '205553670283-phra3mj3u8mfc9osaknla1567op0006c.apps.googleusercontent.com',
-          });
-        })
-    }
-
-    async signInWithGoogle() {
+    async signInWithGoogle(creditionals: any) {
         try {
-            this.loadGoogleAuthLibrary();
-            setTimeout(async () => {
-                this.auth2 = gapi.auth2.getAuthInstance();
-                this.auth2.signIn().then(async response =>{
-                    console.log(response);
-                    console.log(gapi.auth2.BasicProfile);
-                    const payload: LoginSignupWithGooglePayload = {
-                        googleId: response.Sx.T6,
-                        googleToken: response.Oc.access_token,
-                        firstName: response.Sx.q8,
-                        lastName: response.Sx.y6,
-                        email: response.Sx.Ny,
-                    };
-                    const userResponse: any = await this.loginSignupWithGoogle(payload);
-                    this.authneticationService.setCredentials(userResponse);
-                    await this.applicationDataService.fetchAppDataAsync();
-                    location.href = '/';
-                });
-            }, 1000);
+            this.applicationEvent.fireGenericEvent({name: 'mega-loading-start'});
+            const payload: LoginSignupWithGooglePayload = {
+                clientId: creditionals.clientId,
+                credential: creditionals.credential
+            };
+            const response: any = await this.loginSignupWithGoogle(payload);
+            this.authneticationService.setCredentials(response);
+            this.applicationEvent.fireGenericEvent({name: 'mega-loading-end'});
+            location.href = '/';
         } catch (error) {
             console.error('Google sign-in error', error);
             return null;
@@ -64,4 +49,30 @@ export class SocialAuthService extends BaseAPIClass {
         return await firstValueFrom(this.postAsync(this.URL_LOGIN_SIGNUP_WITHGOOGLE, payload, {}, true));
     }
 
+    private initGoogleAuthLibaray() {
+        google.accounts.id.initialize({
+            client_id: this.GOOGLE_AUTH_CLIENT_ID,
+            callback: (response)=> {
+                this.signInWithGoogle(response);
+            }
+        });
+    }
+
+    public initGoogleAuthPrompt() {
+        if(!this.authneticationService.isAuthenticated()) {
+            setTimeout(()=>{
+                this.initGoogleAuthLibaray();
+                google.accounts.id.prompt();
+            }, 500);
+        }
+    }
+
+    public initGoogleAuthButton() {
+        if(!this.authneticationService.isAuthenticated()) {
+            setTimeout(()=> {
+                const parent = document.getElementById('google-button');
+                google.accounts.id.renderButton(parent, {theme: "filled_blue", size: "large", width: "100%"});
+            }, 500);
+        }
+    }
 }

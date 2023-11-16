@@ -42,3 +42,10 @@ input {
 	background-position: center !important;
   cursor: pointer;
 }
+
+a, p a, p a:hover, a:hover, a:focus, a:active, .tg-stars span:after, .tg-textbox h3 span, .tg-bookprice ins, .tg-newsletter h4, .tg-404errorcontent span, .tg-widget ul li:hover a, .tg-widget ul li a:hover, .tg-widget ul li:hover a span, .tg-widget ul li:hover a em, .tg-relatedbooks .tg-postbook .tg-bookprice ins {
+  font-size: 15px;
+}
+.owl-stage-outer {
+  overflow: visible !important;
+}
