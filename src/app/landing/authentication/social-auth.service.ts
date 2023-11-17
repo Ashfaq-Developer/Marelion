@@ -6,6 +6,7 @@ import { LoginSignupWithFacebookPayload, LoginSignupWithGooglePayload } from "./
 import { firstValueFrom } from "rxjs";
 import { ApplicationDataService } from "src/app/core/service/application-data.service";
 import { ApplicationEventService } from "src/app/shared/services/applcation-event.service";
+import { AlertService } from "src/app/shared/services/alert.service";
 declare const gapi: any;
 declare const google: any;
 
@@ -19,7 +20,8 @@ export class SocialAuthService extends BaseAPIClass {
     constructor(
         protected override httpClient: HttpClient,
         protected authneticationService: AuthenticationService,
-        private applicationEvent: ApplicationEventService
+        private applicationEvent: ApplicationEventService,
+        private alertService: AlertService
     ) {
         super(httpClient, authneticationService);
     }
@@ -33,11 +35,15 @@ export class SocialAuthService extends BaseAPIClass {
             };
             const response: any = await this.loginSignupWithGoogle(payload);
             this.authneticationService.setCredentials(response);
-            this.applicationEvent.fireGenericEvent({name: 'mega-loading-end'});
-            location.href = '/';
+            setTimeout(()=> {
+                this.applicationEvent.fireGenericEvent({name: 'mega-loading-end'});
+                location.href = '/';
+            }, 1000)
         } catch (error) {
             console.error('Google sign-in error', error);
-            return null;
+            this.alertService.errorMessage("Error", error);
+            this.applicationEvent.fireGenericEvent({name: 'mega-loading-end'});
+
         }
     }
 
