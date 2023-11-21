@@ -32,6 +32,7 @@ export class SignUpComponent extends AbstractBaseComponent {
 
   ngOnInit () {
     this.initForm();
+    this.socialAuthService.initGoogleAuthButton();
   }
 
   private initForm() {
@@ -74,13 +75,6 @@ export class SignUpComponent extends AbstractBaseComponent {
       this.httpProcessEnd();
       this.isSignupFailed = true;
     }
-  }
-
-  public async loginWithGoogle() {
-    this.socialAuthService.signInWithGoogle().then((googleUSer)=>{
-    }).catch(error=>{
-      console.log('error is ',error);
-    });
   }
 
 

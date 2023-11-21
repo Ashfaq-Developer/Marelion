@@ -13,32 +13,29 @@
         </div>
     </div>
 </div>
-<div class="tg-sectionspace tg-haslayout">
+<div class="tg-sectionspace tg-haslayout pt-5 mt-4">
     <div class="container">
         <div class="row">
             <div id="tg-twocolumns" class="tg-twocolumns">
                 <div class="col-xs-12 col-sm-8 col-md-8 col-lg-9 pull-right">
                     <div id="tg-content" class="tg-content">
                         <div *ngIf="isGroup">
-                            <p>
+                            <p class="m-0">
                                 <span *ngFor="let category of childCategories"><span href="javascript:;" class="badge bd-dark me-2 px-4 py-3 mouse-hover" (click)="categoryGotoPage(category)">{{category.name}}</span></span>
                             </p>
                         </div>
                         <div class="tg-products">
-                            <div class="tg-sectionhead">
+                            <div class="tg-sectionhead pb-0 mb-0">
                                 <h2 [innerHTML]="pageTitle"></h2>
                             </div>
                             <div class="tg-productgrid">
-                                <div class="tg-refinesearch">
-                                    <span></span>
-                                </div>
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
                                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
                                     <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
                                 </div>
-                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products" style="min-height: 580px;">
+                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products">
                                     <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
                                 </div>
                             </div>

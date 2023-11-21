@@ -55,9 +55,6 @@ export interface LoginSignupWithFacebookPayload {
 
 
 export interface LoginSignupWithGooglePayload {
-  googleId: string;
-  googleToken: string;
-  email: string;
-  lastName: string;
-  firstName: string;
+  clientId: string;
+  credential: string;
 }

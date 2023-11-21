@@ -96,10 +96,10 @@ export class SingleProductComponent extends Vendor {
 				],
 		responsive: {
 			0: { items:1 },
-			568: { items:2 },
-			768: { items:2 },
-			992: { items:3 },
-			1200: { items:4 },
+      480: { items:2 },
+      600: { items:3 },
+      1000: { items:5 },
+      1200: { items:6 },
 		}
 	});
   }
@@ -113,6 +113,18 @@ export class SingleProductComponent extends Vendor {
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
     this.loadOrder();
+  }
+
+  public async addToWithEvent(e: any) {
+    const product = e.product;
+    const event = e.event;
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event, true);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
+    }
+    this.alertService.sucessMessage('', 'Product added to cart.');
+    this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
   }
 
   public supplierGotoPage(supplierId_: number, name_: string) {

@@ -25,7 +25,7 @@ export class ProductsComponent extends Vendor {
     pageNumber: 1
   }
   public products: Product[] = [];
-  public pageTitle: string = '<span>All</span>Items';
+  public pageTitle: string = '<span class="pb-0">All</span>Items';
   public params: any = {};
   public message: string = 'No Products';
   public categories: Category[] = [];
@@ -50,21 +50,21 @@ export class ProductsComponent extends Vendor {
   ngOnInit () {
     this.activedRoute.queryParams.subscribe((params: any) => {
       if(params && params.type == 'search') {
-        this.pageTitle = '<span>Search</span>'+params.value;
+        this.pageTitle = '<span class="pb-0">Search</span>'+params.value;
         this.params = params;
       } else if(params.type == 'category') {
-        this.pageTitle = '<span>Category</span>'+params.name;
+        this.pageTitle = '<span class="pb-0">Category</span>'+params.name;
         this.params = params;
       } else if(params.type == 'supplier') {
-        this.pageTitle = '<span>Auther</span>'+params.name;
+        this.pageTitle = '<span class="pb-0">Auther</span>'+params.name;
         this.params = params;
 
       } else if(params.type == 'group') {
-        this.pageTitle = '<span>Group</span>'+params.name;
+        this.pageTitle = '<span class="pb-0">Group</span>'+params.name;
         this.params = params;
 
       } else {
-        this.pageTitle = '<span>All</span>Items';
+        this.pageTitle = '<span class="pb-0">All</span>Items';
         this.params = {};
       }
       if(this.params.type != 'group') {
