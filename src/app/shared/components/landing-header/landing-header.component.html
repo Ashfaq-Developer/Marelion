@@ -205,7 +205,7 @@
                                                     [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
                                                     *ngFor="let group of groups; let i = index">
                                                     <ul *ngIf="group?._Categories != []">
-                                                        <li *ngFor="let category of group._Categories">
+                                                        <li *ngFor="let category of group._Categories| slice:0:8">
                                                             <a href="javascript:;" class="tg-linkstitle mb-2" (click)="categoryGotoPage(category)">
                                                                 <h2>{{category.name}}</h2>
                                                             </a>
@@ -233,9 +233,9 @@
                                         <a href="javascript:void(0);" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
                                             <li class="nav-hover" [ngClass]="{'menu-item-has-children': category._ChildCategories.length > 0}" *ngFor="let category of group?._Categories">
-                                                <a href="javascript:;" class="nav-hover d-flex justify-content-between" (click)="categoryGotoPage(category)">
+                                                <a href="javascript:;" title="{{category.name}}" class="nav-hover d-flex justify-content-between" (click)="categoryGotoPage(category)">
                                                     <span>
-                                                        {{category.name}}
+                                                        {{category.name | truncate:20}}
                                                     </span>
                                                     <span>
                                                         <i class="fa-solid fa-greater-than" *ngIf="category._ChildCategories.length > 0"></i>
@@ -243,14 +243,14 @@
                                                 </a>
                                                 <ul class="sub-menu p-0" *ngIf="category._ChildCategories.length > 0">
                                                     <li class="nav-hover" [ngClass]="{'menu-item-has-children': child1._ChildCategories.length > 0}" *ngFor="let child1 of category._ChildCategories">
-                                                        <a href="javascript:;" (click)="categoryGotoPage(child1)">{{child1.name}}</a>
+                                                        <a href="javascript:;" (click)="categoryGotoPage(child1)" title="{{child1.name}}">{{child1.name | truncate:20}}</a>
                                                         <ul class="sub-menu p-0" *ngIf="child1._ChildCategories.length > 0">
                                                             <li class="nav-hover" [ngClass]="{'menu-item-has-children': child2._ChildCategories.length > 0}" *ngFor="let child2 of child1._ChildCategories">
-                                                                <a href="javascript:;" (click)="categoryGotoPage(child2)">{{child2.name}}</a>
+                                                                <a href="javascript:;" (click)="categoryGotoPage(child2)" title="{{child2.name}}">{{child2.name | truncate:20}}</a>
                                                                 <ul class="sub-menu p-0" *ngIf="child2._ChildCategories.length > 0">
-                                                                    <li class="nav-hover" [ngClass]="{'menu-item-has-children': child3._ChildCategories.length > 0}" *ngFor="let child3 of child2._ChildCategories"><a href="javascript:;">{{child3.name}}</a>
+                                                                    <li class="nav-hover" [ngClass]="{'menu-item-has-children': child3._ChildCategories.length > 0}" *ngFor="let child3 of child2._ChildCategories"><a href="javascript:;" title="{{child3.name}}">{{child3.name | truncate:20}}</a>
                                                                         <ul class="sub-menu p-0" *ngIf="child3._ChildCategories">
-                                                                            <li class="nav-hover" [ngClass]="{'menu-item-has-children': child4._ChildCategories}" *ngFor="let child4 of child3._ChildCategories"><a href="javascript:;">{{child4.name}}</a></li>
+                                                                            <li class="nav-hover" [ngClass]="{'menu-item-has-children': child4._ChildCategories}" *ngFor="let child4 of child3._ChildCategories"><a href="javascript:;" title="{{child4.name}}">{{child4.name | truncate:20}}</a></li>
                                                                         </ul>
                                                                     </li>
                                                                 </ul>
