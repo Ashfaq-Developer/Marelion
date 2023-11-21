@@ -949,13 +949,13 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 .tg-minicartbody {
 	width: 100%;
 	float: left;
-	padding: 0 33px 0 0;
+	/* padding: 0 33px 0 0; */
 	border-bottom: 1px solid #dbdbdb;
 }
 .tg-minicarproduct {
 	width: 100%;
 	float: left;
-	padding: 0 0 20px;
+	padding: 10px 0px;
 }
 .tg-minicarproduct figure {
 	float: left;
@@ -967,7 +967,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	position: relative;
 }
 .tg-minicarproductdata {
-	padding: 12px 0;
+	padding: 10px 0;
 	overflow: hidden;
 }
 .tg-minicarproductdata h5 {
@@ -982,12 +982,17 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
+	max-width: 160px;
 }
 .tg-minicarproductdata h6 {
 	margin: 0;
 	font-size: 16px;
 	font-weight: 600;
 	line-height: 20px;
+}
+
+.tg-minicarproductdata .custom-icon{
+	font-size: 16px;
 }
 .tg-minicartfoot {
 	width: 100%;

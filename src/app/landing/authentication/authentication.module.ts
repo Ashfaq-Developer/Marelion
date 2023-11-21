@@ -8,6 +8,7 @@ import { ProfileComponent } from './profile/profile.component';
 import { AuthenticationGuard } from 'src/app/core/service/authentication.guard';
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { EmailAutoVerificationComponent } from './email-auto-verification/email-auto-verification.component';
+import { HomeComponent } from '../home/home/home.component';
 
 
 
@@ -39,7 +40,11 @@ import { EmailAutoVerificationComponent } from './email-auto-verification/email-
       {
         path: 'email/confirm/:token',
         component: EmailAutoVerificationComponent
-      }
+      },
+      {
+        path: 'home',
+        component: HomeComponent
+      },
     ])
   ]
 })

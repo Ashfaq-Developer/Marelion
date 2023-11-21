@@ -3,6 +3,7 @@
         <figure class="tg-featureimg">
             <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0]?.image" *ngIf="product?.productImages?.length > 0" alt="image description">
             <img class="product-image" src="https://placehold.co/375x465" *ngIf="product?.productImages?.length == 0" alt="image description">
+            <img class="product-image" src="https://placehold.co/375x465" *ngIf="!product.productImages" alt="image description">
         </figure>
     </a>
     <div class="tg-postbookcontent">

@@ -12,7 +12,7 @@ declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
   public currentOrder: Order = null;
-  public wishlist: any = null;
+  public wishlist: any[] = null;
   public cartProductsList: OrderProduct[] = [];
   constructor(
     protected vendorService: VendorService,
@@ -152,6 +152,7 @@ export class Vendor extends AbstractBaseComponent {
   public getTotalWithVat() {
     return Number(this.getTotal() + this.getVatAmount()) || 0;
   }
+  
 
   public getVatAmount() {
     return Number((this.getTotal() * 19) / 100);
@@ -167,7 +168,7 @@ export class Vendor extends AbstractBaseComponent {
     if (response?.data?.currentOrder) {
       this.currentOrder = response.data.currentOrder;
       this.vendorService.saveCurrentOrder(response.data.currentOrder);
-      this.eventService.fireGenericEvent({ name: 'remove-product' });
+      this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
       if (document.location.pathname.includes("checkout") && this.currentOrder.products.length == 0) {
         this.goHome();
       }

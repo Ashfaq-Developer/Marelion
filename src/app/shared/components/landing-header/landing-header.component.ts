@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { SharedService } from '../../shared.service';
 import { Group, GroupPaginate } from '../../models/group.model';
@@ -24,13 +24,13 @@ declare const $: any;
   styleUrls: ['./landing-header.component.css']
 })
 export class LandingHeaderComponent extends Vendor{
-
   public groups: Group[] = [];
   public cartProducts: Product[] = [];
   public currentUser: any = null;
   public featureGroups: Group[] = [];
   public isHovered = false;
   public isFeeatuerLoading = false;
+  @Output() onAddToCart = new EventEmitter();
 
 
   constructor(
@@ -202,5 +202,9 @@ export class LandingHeaderComponent extends Vendor{
 
   public gotToGroup(group: Group) {
     this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
+  }
+
+  public addToCart(product: Product, event: any) {
+    this.onAddToCart.emit({ product, event });
   }
 }

@@ -8,6 +8,7 @@ import { AuthenticationGuard } from '../core/service/authentication.guard';
 import { CreateUpdateAddressComponent } from './create-update-address/create-update-address.component';
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import { ReactiveFormsModule } from '@angular/forms';
+import { WishlistComponent } from './wishlist/wishlist.component';
 
 
 
@@ -15,7 +16,8 @@ import { ReactiveFormsModule } from '@angular/forms';
   declarations: [
     CheckoutComponent,
     CartComponent,
-    CreateUpdateAddressComponent
+    CreateUpdateAddressComponent,
+    WishlistComponent
   ],
   imports: [
     CommonModule,
@@ -32,6 +34,10 @@ import { ReactiveFormsModule } from '@angular/forms';
         path: 'cart',
         canActivate: [AuthenticationGuard],
         component: CartComponent
+      },
+      {
+        path: 'wishlist',
+        component: WishlistComponent
       }
     ])
   ],

@@ -1,0 +1,14 @@
+.tg-minicarproduct{
+    display: flex;
+    flex-direction: column;
+}
+
+.tg-minicarproduct, .figure, img{
+    width: 40%;
+}
+
+.tg-minicarproductdata ,h3{
+    font-size: 16px;
+    font-weight: 500;
+    max-width: 230px;
+}

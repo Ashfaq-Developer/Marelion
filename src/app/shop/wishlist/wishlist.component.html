@@ -1,0 +1,48 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Wishlist</h1>
+                    <ol class="tg-breadcrumb">
+                        <li><a href="javascript:void(0);">Home</a></li>
+                        <li class="tg-active">Wishlist</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="tg-sectionspace tg-haslayout">
+    <div class="container">
+        <div class="row">
+            <div id="tg-twocolumns" class="tg-twocolumns">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 pull-right">
+                    <div id="tg-content" class="tg-content">
+                        <div class="tg-products">
+                            <div class="tg-sectionhead">
+                                <h2>Wishlist</h2>
+                            </div>
+                            <div class="tg-productgrid">
+                                <div class="tg-refinesearch">
+                                    <span></span>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
+                                    <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && cartProducts.length == 0">
+                                    <h2 class="my-5 py-5 text-center text-muted">No Products</h2>
+                                </div>
+                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let wishlist of wishlist">
+                                    <app-product (onAddToCart)="addToCart($event)" [product]="wishlist.product"></app-product>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

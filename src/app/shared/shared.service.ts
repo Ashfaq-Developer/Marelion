@@ -80,7 +80,8 @@ export class SharedService extends BaseAPIClass {
 
    public async getWishlist(isForce = false) {
     if(isForce) {this.wishlist = null};
-    this.wishlist = (this.wishlist == null) ? await this.asyncGetCurrentUserWislist() : this.wishlist;
+       this.wishlist = (this.wishlist == null) ? await this.asyncGetCurrentUserWislist() : this.wishlist;
+      //  this.wishlist = (this.wishlist == null) ? [] : this.wishlist;
     return this.wishlist;
    }
 }

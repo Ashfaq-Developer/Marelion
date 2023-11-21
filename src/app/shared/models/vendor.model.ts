@@ -273,6 +273,8 @@ export interface Category {
 }
 
 export interface Product {
+  thumbnailUri: any
+  productImages: any
   id: number
   name: string
   code: string
