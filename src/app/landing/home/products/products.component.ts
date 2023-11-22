@@ -27,7 +27,7 @@ export class ProductsComponent extends Vendor {
   public products: Product[] = [];
   public pageTitle: string = '<span class="pb-0">All</span>Items';
   public params: any = {};
-  public message: string = 'No Products';
+  public message: string = 'No Item';
   public categories: Category[] = [];
   public isGroup = false;
   public childCategories: Category[] = [];
@@ -80,13 +80,16 @@ export class ProductsComponent extends Vendor {
     try {
       this.loadingStart();
       this.products = [];
-      this.message = 'Products not found';
+      this.message = 'No Item';
       let filter = this.filter;
       if(this.params && this.params.type == 'search') {
         this.products = [];
         if(String(this.params.value).length >= 3) {
           const response: ProductPaginate = await this.sharedService.asyncProductSearchAsync({value: this.params.value});
           this.products = response.data;
+          if(this.products.length == 0) {
+            this.message = 'Item not found';
+          }
         } else {
           this.message = 'Search terms must contain at least 3 characters';
         }

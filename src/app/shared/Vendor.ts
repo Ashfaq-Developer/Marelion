@@ -8,6 +8,7 @@ import { WishlistPayload } from "./models/wishlist.model";
 import { AlertService } from "./services/alert.service";
 import { AuthenticationService } from "../landing/authentication/authentication.service";
 import { Category } from "./models/catgory.model";
+import { Group } from "./models/group.model";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
@@ -152,7 +153,7 @@ export class Vendor extends AbstractBaseComponent {
   public getTotalWithVat() {
     return Number(this.getTotal() + this.getVatAmount()) || 0;
   }
-  
+
 
   public getVatAmount() {
     return Number((this.getTotal() * 19) / 100);
@@ -299,6 +300,10 @@ export class Vendor extends AbstractBaseComponent {
 
   public categoryGotoPage(category: Category) {
     this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name, groupId: category.groupId}})
+  }
+
+  public gotToGroup(group: Group) {
+    this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
   }
 
 }

@@ -1,0 +1,15 @@
+<div class="w-100 d-flex justify-content-between align-items-center border-bottom py-2 px-5">
+    <div>
+        <a href="javascript:;" class="ms-2 back-button" (click)="closeOrBack(selectedOption)"><span class="{{selectedOption ? 'fa-solid fa-chevron-left text-dark' : 'fa-solid fa-xmark'}}"></span></a>
+    </div>
+    <div>
+        <h4 class="mt-2">{{selectedOption ? selectedOption.name : ''}}</h4>
+    </div>
+    <div style="width: 30px;"></div>
+</div>
+<div class="w-100">
+    <ul class="tg-themetabnav menu-list p-0">
+        <!-- <li class="border-top ps-3 py-2"><a href="javascript:;">Home</a></li> -->
+        <li class="border-top px-3 py-2 w-100" *ngFor="let option of selectedOptionList"><a href="javascript:;" (click)="goToChild(option)" class="d-flex justify-content-between align-items-center"><span>{{option.name}}</span> <span class="fa-solid fa-chevron-right" *ngIf="option._Categories?.length > 0 || option._ChildCategories?.length > 0"></span></a></li>
+    </ul>
+</div>

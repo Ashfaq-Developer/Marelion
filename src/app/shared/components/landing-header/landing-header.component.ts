@@ -31,6 +31,7 @@ export class LandingHeaderComponent extends Vendor{
   public isHovered = false;
   public isFeeatuerLoading = false;
   @Output() onAddToCart = new EventEmitter();
+  public isLoogedIn = true;
 
 
   constructor(
@@ -50,7 +51,8 @@ export class LandingHeaderComponent extends Vendor{
   ngOnInit() {
     this.activatedRoute.queryParams.subscribe((params: Params) => {
       this.setInputValue(params);
-    })
+    });
+    this.isLoogedIn = this.authenticationService.isAuthenticated();
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
     this.getFeatureGroups();
@@ -199,11 +201,23 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
-  public gotToGroup(group: Group) {
-    this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
-  }
+
 
   public addToCart(product: Product, event: any) {
     this.onAddToCart.emit({ product, event });
+  }
+
+  public showMobileMenu() {
+    this.eventService.fireGenericEvent({name: 'open-menu', payload: {groups: this.groups}});
+    $('.layer').toggleClass('show');
+    $('.mobile-menu').toggleClass('show');
+  }
+
+  public onMobileMenuChange(event: GenericEvent) {
+    switch(event.name) {
+      case 'close-menu':
+        this.showMobileMenu();
+        break;
+    }
   }
 }

@@ -7,6 +7,7 @@ import { FormErrorWrapperComponent } from './components/form-error-wrapper/form-
 import { TruncatePipe } from './pipes/truncate.pipe';
 import { LoaderComponent } from './components/loader/loader.component';
 import { ProductComponent } from './components/product/product.component';
+import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.component';
 
 
 
@@ -17,7 +18,8 @@ import { ProductComponent } from './components/product/product.component';
     FormErrorWrapperComponent,
     TruncatePipe,
     LoaderComponent,
-    ProductComponent
+    ProductComponent,
+    MobileMenuComponent
   ],
   imports: [
     CommonModule,
@@ -29,7 +31,8 @@ import { ProductComponent } from './components/product/product.component';
     FormErrorWrapperComponent,
     TruncatePipe,
     LoaderComponent,
-    ProductComponent
+    ProductComponent,
+    MobileMenuComponent
   ]
 })
 export class SharedModule { }

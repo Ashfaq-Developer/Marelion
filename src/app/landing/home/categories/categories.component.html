@@ -31,7 +31,7 @@
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
                                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                                 </div>
-                                <div class="col-md-3 col-sm-6 my-1" *ngFor="let cat of categories | slice:0:4">
+                                <div class="col-md-3 col-sm-6 my-1 mb-3" *ngFor="let cat of categories">
                                     <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" (click)="categoryGotoPage(cat)" style="background: linear-gradient(#00000066, #00000066), url('{{blobToImage(cat.image)}}');">
                                         <div>
                                             <h3 class="mb-0 fw-bold text-white">{{cat.name}}</h3>
