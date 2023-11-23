@@ -15,7 +15,7 @@
                         <label class="mb-0">First Name <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'First Name'"
                             [control]="signupForm.controls['FirstName']">
-                            <input type="text" class="form-control" formControlName="FirstName">
+                            <input type="text" class="form-control" formControlName="FirstName" autocomplete="off" inputAutoFocus>
                         </app-form-error-wrapper>
                     </div>
                     <div class="form-group mb-2">

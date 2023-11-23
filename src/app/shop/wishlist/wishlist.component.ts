@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { Vendor } from 'src/app/shared/Vendor';
@@ -17,6 +17,7 @@ declare const jQuery: any;
 })
 export class WishlistComponent extends Vendor{
   public cartProducts: Product[] = [];
+  @Input() public product: Product;
 
   
   ngOnInit() {
@@ -103,5 +104,10 @@ export class WishlistComponent extends Vendor{
     }
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEventService.fireGenericEvent({name: 'product-added-to-cart'});
+  }
+
+  public deleteItemFromWishlist(event) {
+    console.log(event);
+    this.deleteProductToWishlist(event);
   }
 }

@@ -5,7 +5,7 @@
                 <div class="tg-innerbannercontent">
                     <h1>Wishlist</h1>
                     <ol class="tg-breadcrumb">
-                        <li><a href="javascript:void(0);">Home</a></li>
+                        <li class="tg-active">Home</li>
                         <li class="tg-active">Wishlist</li>
                     </ol>
                 </div>
@@ -25,20 +25,18 @@
                             <div class="tg-sectionhead">
                                 <h2>Wishlist</h2>
                             </div>
-                            <div class="tg-productgrid">
-                                <div class="tg-refinesearch">
-                                    <span></span>
-                                </div>
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
                                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                                 </div>
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && cartProducts.length == 0">
-                                    <h2 class="my-5 py-5 text-center text-muted">No Products</h2>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && wishlist.length == 0">
+                                    <h2 class="my-5 py-5 text-center text-muted">No Wishlist</h2>
                                 </div>
-                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let wishlist of wishlist">
-                                    <app-product (onAddToCart)="addToCart($event)" [product]="wishlist.product"></app-product>
+
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-2" *ngFor="let item of wishlist">
+                                        <app-product [product]="item.product" (onAddToCart)="addToCart($event)"  [isWishlist]="true" [wishlistId]="item.id" (onDeleteItemFromWishlist)="deleteItemFromWishlist($event)"></app-product>
+                                    </div>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </div>
