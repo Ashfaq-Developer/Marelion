@@ -33,5 +33,6 @@
             </a>
         </div>
     </div>
-    <button class="wishlist-button" (click)="addProductToWishlist(product.id, $event)"><i class="fa fa-heart {{inWishlist(product.id) ? 'text-danger' : ''}}"></i></button>
+    <button class="wishlist-button" *ngIf="!isWishlist" (click)="addProductToWishlist(product.id, $event)"><i class="fa fa-heart {{inWishlist(product.id) ? 'text-danger' : ''}}"></i></button>
+    <button class="wishlist-button" *ngIf="isWishlist" (click)="deleteWIhlistItem(wishlistId)"><i class="fa-solid fa-times"></i></button>
 </div>

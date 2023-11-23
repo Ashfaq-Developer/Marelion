@@ -66,7 +66,8 @@ export interface ProductPaginate {
     productImages: ProductImage[],
     productName: string
     subTotal: number
-    unitPrice: number
+    unitPrice: number,
+    productId
   }
 
   export interface Supplier {

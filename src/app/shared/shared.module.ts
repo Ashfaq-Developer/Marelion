@@ -8,6 +8,7 @@ import { TruncatePipe } from './pipes/truncate.pipe';
 import { LoaderComponent } from './components/loader/loader.component';
 import { ProductComponent } from './components/product/product.component';
 import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.component';
+import { AutoFocusDirective } from './components/directives/auto-focus.directive';
 
 
 
@@ -19,7 +20,8 @@ import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.compon
     TruncatePipe,
     LoaderComponent,
     ProductComponent,
-    MobileMenuComponent
+    MobileMenuComponent,
+    AutoFocusDirective
   ],
   imports: [
     CommonModule,
@@ -32,7 +34,8 @@ import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.compon
     TruncatePipe,
     LoaderComponent,
     ProductComponent,
-    MobileMenuComponent
+    MobileMenuComponent,
+    AutoFocusDirective
   ]
 })
 export class SharedModule { }
