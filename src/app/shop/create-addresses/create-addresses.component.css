@@ -1,0 +1,58 @@
+.header{
+    background: #0C131E;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.modal-header .title{
+    font-size: 1.125rem;
+    color: #fff !important;
+}
+
+.header .title{
+    color: #fff;
+}
+
+.modal-header .secCheck{
+    border: 1px solid;
+    padding: 9px;
+    border-radius: 4px;
+}
+
+.cross-icon {
+  background: #e4e4e4;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cross-icon i {
+    font-size: 25px !important;
+    line-height: 0 !important;
+  }
+
+.secCheck{
+    border: 1px solid #d2d8dd;
+    padding: 10px;
+    border-radius: 3px;
+}
+
+.abc{
+    font-weight: 500;
+}
+
+form p{
+    float: none !important;
+}
+
+.btn-1{
+    padding: 8px 20px;
+    background: #0C131E;
+    border-radius: 4px;
+    color: #fff;
+}

@@ -33,12 +33,14 @@
                                         <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages?.length > 0" class="w-100" alt="image description">
                                         <img src="https://placehold.co/375x530" *ngIf="product.productImages?.length == 0 || !product.productImages" alt="image description" class="w-100">
                                         <div class="tg-postbookcontent">
-                                            <span class="tg-bookprice">
-                                                <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
-                                            </span>
-                                            <ul class="tg-delevrystock w-100">
-                                                <li><i class="fa-solid fa-shop"></i><span>Status: <em>In Stock</em></span></li>
-                                            </ul>
+                                            <div class="d-flex">
+                                                <span class="tg-bookprice">
+                                                    <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
+                                                </span>
+                                                <ul class="tg-delevrystock w-100">
+                                                    <li><i class="fa-solid fa-shop"></i><span>Status: <em>In Stock</em></span></li>
+                                                </ul>
+                                            </div>
                                             <div class="w-100 d-flex justify-content-start align-items-center">
                                                 <div class="d-flex quantity-wrapper justify-content-center">
                                                     <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false)"><i class="fa-solid fa-minus"></i></button>
@@ -58,8 +60,8 @@
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                                     <div class="tg-productcontent">
-                                        <ul class="tg-bookscategories">
-                                            <li><a href="javascript:;">{{product.categoryName}}</a></li>
+                                        <ul class="tg-bookscategories" >
+                                            <li ><a href="javascript:;" (click)="categoryGotoPage(product.category)" >{{product.categoryName}}</a></li>
                                         </ul>
                                         <div class="tg-booktitle">
                                             <h3>{{product.name}}</h3>
@@ -68,11 +70,13 @@
                                         <div class="tg-description">
                                             <p [innerHTML]="product.description"></p>
                                         </div>
-                                        <div class="tg-sectionhead">
-                                            <h2>Product Details</h2>
-                                        </div>
-                                        <div class="tg-description">
-                                            <p [innerHTML]="product.longDescription"></p>
+                                        <div *ngIf="product.longDescription">  
+                                            <div class="tg-sectionhead">
+                                                <h2>Product Details</h2>
+                                            </div>
+                                            <div class="tg-description">
+                                                <p [innerHTML]="product.longDescription"></p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -95,7 +99,7 @@
                         <h2 class="text-center text-muted">Loading...</h2>
                     </div>
                     <div class="w-100" *ngIf="!secondLoading && products.length == 0">
-                        <h2 class="text-center text-muted">Not related product found</h2>
+                        <h2 class="text-center text-muted">No Items</h2>
                     </div>
                     <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel" *ngIf="!secondLoading && products.length > 0">
                         <div class="item" *ngFor="let product of products">

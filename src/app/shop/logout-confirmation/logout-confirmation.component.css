@@ -1,0 +1,29 @@
+.modal_header{
+    background: #0c131e;
+    padding: 5px 20px;
+}
+.modal_header h3{
+    color: #fff;
+    margin: 0;
+}
+
+.discription{
+    margin: 20px;
+}
+
+.discription p{
+    font-size: 16px;
+}
+
+.btn{
+    margin: 0px 20px;
+    padding: 0;
+}
+
+.custom-btn{
+    color: #fff;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-size: 16px;
+    font-weight: 600;
+}

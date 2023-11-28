@@ -1,0 +1,15 @@
+.wrapper-body p{
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.wrapper .message{
+    margin: 15px 0px;
+    text-align: center;
+    font-size: 25px;
+}
+
+.xyz{
+    border-bottom: 1px solid;
+    margin: 20px 0px;
+}

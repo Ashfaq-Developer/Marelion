@@ -1,0 +1,17 @@
+
+<div id="sign-in-dialog" class="zoom-anim-dialog">
+    <div class="modal_header">
+        <h3>Log Out Confirmation</h3>
+    </div>
+    <div>
+        <div class="discription">
+            <p>Are you sure you want to log out of your account? Unconfirmed order will be lost after logout.</p>
+        </div>
+
+        <div class="btn d-flex justify-content-end">
+            <button  class="btn_1 gray small custom-btn me-2 text-muted" (click)="close()">Cancel</button>
+            <button  class="btn_1 custom-btn small bg-danger" (click)="logout()">Log Out</button>
+        </div>
+    </div>
+    <button title="Close (Esc)" type="button" class="mfp-close" (click)="close()"></button>
+</div>

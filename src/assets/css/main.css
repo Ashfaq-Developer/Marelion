@@ -783,7 +783,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	position: relative;
 	padding-right: 20px;
 }
-.tg-currencydropdown .tg-btnthemedropdown span:before {
+/* .tg-currencydropdown .tg-btnthemedropdown span:before {
 	top: 0;
 	right: 0;
 	content: '\f107';
@@ -791,7 +791,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 	font-size: inherit;
 	line-height: inherit;
 	font-family: 'FontAwesome';
-}
+} */
 .tg-currencydropdown .tg-themedropdownmenu {
 	border: 0;
 	padding: 0;
@@ -3698,8 +3698,8 @@ blockquote .tg-bookwriter{
 .tg-share .tg-socialicons li:first-child{padding-left:0;}
 .tg-productcontent .tg-description p a{text-decoration:none;}
 .tg-productcontent .tg-sectionhead{
-	margin:0 0 30px;
-	padding:0 0 27px;
+	margin:0 0 10px;
+	padding:0 0 15px;
 }
 .tg-productcontent .tg-sectionhead h2{
 	font-size:22px;

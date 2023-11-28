@@ -137,5 +137,22 @@ export abstract class AbstractBaseComponent implements OnDestroy {
               $('select[name="' + key + '"]').val(fieldValue).trigger('change');
             });
         }
+    }
+
+    public getOrderStatusBadge(status: string) {
+        switch (status) {
+          case "Pending":
+            return "bg-primary";
+          case "Completed":
+            return "bg-success";
+          case "Placed":
+            return "bg-info";
+          case "Waiting":
+            return "bg-warning";
+          case "Cancelled":
+            return "bg-danger";
+          default:
+            return "bg-primary";
+        }
       }
 }

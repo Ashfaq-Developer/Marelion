@@ -10,7 +10,6 @@ import { ProductComponent } from './components/product/product.component';
 import { AutoFocusDirective } from './components/directives/auto-focus.directive';
 
 
-
 @NgModule({
   declarations: [
     LandingHeaderComponent,

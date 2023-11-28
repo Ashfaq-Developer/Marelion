@@ -1,0 +1,14 @@
+.form-button{
+    border: 1px dotted;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    height: 50px;
+    width: 370px;
+}
+
+.form-button p{
+    font-size: 18px;
+    margin: 0;
+}

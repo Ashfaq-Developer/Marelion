@@ -7,7 +7,7 @@
         <!-- </figure> -->
     </a>
     <div class="tg-postbookcontent pt-0">
-        <ul class="tg-bookscategories mb-1">
+        <ul class="tg-bookscategories mt-2 mb-1">
             <li><a href="javascript:;">{{product.categoryName | truncate: 25}}</a></li>
             <!-- <li><a href="javascript:;">{{product.groupName | truncate: 10}}</a></li> -->
         </ul>
@@ -28,7 +28,7 @@
                     <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true)"><i class="fa-solid fa-plus"></i></button>
                 </div>
             </div>
-            <a class="tg-btn tg-btnstyletwo m-0 small-cart-button  px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
+            <a class="tg-btn tg-btnstyletwo m-0 small-cart-button p-0" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
                 <i class="fa fa-shopping-basket p-0"></i>
             </a>
         </div>

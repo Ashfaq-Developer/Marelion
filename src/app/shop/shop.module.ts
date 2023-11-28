@@ -9,6 +9,11 @@ import { CreateUpdateAddressComponent } from './create-update-address/create-upd
 import { NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import { ReactiveFormsModule } from '@angular/forms';
 import { WishlistComponent } from './wishlist/wishlist.component';
+import { LogoutConfirmationComponent } from './logout-confirmation/logout-confirmation.component';
+import { AddressesComponent } from './addresses/addresses.component';
+import { CreateAddressesComponent } from './create-addresses/create-addresses.component';
+import { ProfileComponent } from '../landing/authentication/profile/profile.component';
+import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
 
 
 
@@ -17,7 +22,9 @@ import { WishlistComponent } from './wishlist/wishlist.component';
     CheckoutComponent,
     CartComponent,
     CreateUpdateAddressComponent,
-    WishlistComponent
+    WishlistComponent,
+    LogoutConfirmationComponent,
+    CreateAddressesComponent
   ],
   imports: [
     CommonModule,
@@ -38,6 +45,18 @@ import { WishlistComponent } from './wishlist/wishlist.component';
       {
         path: 'wishlist',
         component: WishlistComponent
+      },
+      {
+        path: 'my-addresses',
+        component: AddressesComponent
+      },
+      {
+        path: 'profile',
+        component: ProfileComponent
+      },
+      {
+        path: "my-orders",
+        loadChildren: ()=>import('./orders/orders.module').then(m=>m.OrdersModule)
       }
     ])
   ],
