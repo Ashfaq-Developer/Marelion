@@ -12,6 +12,7 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { Category } from 'src/app/shared/models/catgory.model';
 import { Response } from 'src/app/shared/models/response';
 import { Group } from 'src/app/shared/models/group.model';
+import { GenericEvent } from 'src/app/shared/models/generic-event.model';
 declare const jQuery: any;
 declare const $: any;
 
@@ -40,6 +41,7 @@ export class HomeComponent extends Vendor{
   }
 
   ngOnInit() {
+    this.eventService.genericEvent.subscribe(this.eventHander.bind(this));
     this.getProducts();
     this.getFeatureCategories();
     setTimeout ( () => {
@@ -340,6 +342,17 @@ export class HomeComponent extends Vendor{
     $('#tg-bestsellingbooksslider').owlCarousel('destroy');
     this.selectedCatId = id;
     this.getProducts(this.selectedCatId);
+  }
+
+  private eventHander(event: GenericEvent) {
+    switch (event.name) {
+      case 'product-added-to-cart':
+        console.log('====================================');
+        console.log("I am calling.");
+        console.log('====================================');
+        this.getProducts();
+        break;
+    }
   }
 
 }
