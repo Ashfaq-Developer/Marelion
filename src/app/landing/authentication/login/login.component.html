@@ -3,7 +3,7 @@
         <div class="card" style="padding: 2rem;">
             <div class="card-body">
                 <h3 class="title text-center">Login</h3>
-                <form [formGroup]="loginForm" *ngIf="ready">
+                <form [formGroup]="loginForm" *ngIf="ready" (ngSubmit)="login()">
                     <div class="alert alert-{{type}}" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
                     <div class="alert alert-danger" role="alert" *ngIf="isLoginFaild">Login failed.</div>
                     <div class="alert alert-danger" role="alert" *ngIf="isDetailWrong">{{message}}</div>
@@ -19,10 +19,10 @@
                             <input type="password" class="form-control" id="Password" formControlName="Password">
                         </app-form-error-wrapper>
                     </div>
-                </form>
-                <button class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
+                <button type="submit" class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
                     (click)="login()">{{httpProcess
                     ? 'Please wait...' :'Login'}}</button>
+                </form>
 
                 <p class="text-underline text-right"><u role="button" tabindex="0"
                         [routerLink]="['/auth/signup']">Create Account</u></p>

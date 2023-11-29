@@ -7,7 +7,10 @@ import { FieldOption, FieldOptionType } from 'src/app/shared/models/field-option
 
 export class ApplicationDataService extends BaseAPIClass {
     protected FETCH_APP_DATA = 'app-data';
+    protected FETCH_CUSTOMER = 'customers-by-user-id/{userId}/show';
+
     private appData: any = null;
+    private customerProfile: any = null;
 
     public isAppDataAvailable() {
         return this.appData != null;
@@ -38,6 +41,22 @@ export class ApplicationDataService extends BaseAPIClass {
         } else {
             return null;
         }
+    }
+
+    public async fetchCustomerProfile(userId: number) {
+        const url = this.FETCH_CUSTOMER.replace('{userId}', userId.toString());
+        return await firstValueFrom(this.getAsync<Response>(url, {}, {}, false));
+    }
+
+
+    public async getCustomerProfile(userId: number) {
+        if (this.customerProfile == null) {
+            const profile: any = await this.fetchCustomerProfile(userId);
+            if (profile?.data?.length) {
+                this.customerProfile = profile?.data[0];
+            }
+        }
+        return this.customerProfile;
     }
 
     public async getCompanySuppliers() {

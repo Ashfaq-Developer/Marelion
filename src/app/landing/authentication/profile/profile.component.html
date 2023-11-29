@@ -15,50 +15,112 @@
 </div>
     <div class="container">
         <div class="row">
-            <div class="col-sm-12 col-md-2 col-lg-3"></div>
-            <div class="col-sm-12 col-md-8 col-lg-6">
+            <!-- <div class="col-sm-12 col-md-2 col-lg-3"></div> -->
+            <div class="col-sm-12 col-md-12 col-lg-12">
                 <div class="profile my-5 ">
                     <form class="my-5" [formGroup]="profileForm" *ngIf="ready">
-                        <h2 class="text-center fw-bold mt-5 ">Details</h2>
-                        <div class="alert alert-success" role="alert" *ngIf="isChangesUpdated">profile update successfully</div>
+                        <h2 class="fw-bold mt-5 ">Manage Profile</h2>
+                        <div class="alert alert-success" role="alert" *ngIf="isChangesUpdated">Profile update successfully</div>
                         <div class="row">
-                            <div class="col-sm-6">
+                            <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label  class="form-label">First Name <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-0" id="Full Name" placeholder="First Name" formControlName="FirstName">
                                   </div>
                             </div>
 
-                            <div class="col-sm-6">
+                            <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label  class="form-label">Last Name <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control rounded-0" id="Full Name" placeholder="Last Name" formControlName="LastName">
                                   </div>
                             </div>
 
-                            <div class="col-sm-6">
+                            <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label class="form-label">Email address <span class="text-danger">*</span></label>
                                     <input type="email" class="form-control rounded-0 disabled" value="{{profile.email}}" id="Email address" placeholder="Email address" [disabled]="true" readonly>
                                   </div>
                             </div>
 
-                            <div class="col-sm-6">
+                            <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label class="form-label">Mobile</label>
                                     <input type="number" class="form-control rounded-0" id="Mobile" placeholder="Mobile" formControlName="Mobile">
                                   </div>
                             </div>
 
+                            <div class="col-lg-4 col-md-12 col-sm-12">
+                                <div class="mb-2">
+                                    <label class="form-label">Birthday</label>
+                                    <input type="date" class="form-control rounded-0" id="Birthday" placeholder="Birthday" formControlName="Birthday">
+                                  </div>
+                            </div>
+
+                            <div class="col-lg-4 col-md-12 col-sm-12">
+                                <select class="form-select custom-selector form-select-lg mt-5"
+                                    aria-label=".form-select-sm example" formControlName="genderId">
+                                    <option selected >Select a gender</option>
+                                    <option [value]="genderEnum.Male">Male</option>
+                                    <option [value]="genderEnum.Female">Female</option>
+                                </select>
+                            </div>
+
                         </div>
 
                         <div class="gap-3 col-12 text-right mt-3">
                             <!-- <button class="tg-btn bg-primary" type="button">CHANGE PASSWORD</button> -->
-                            <button class="tg-btn bg-danger" type="button" (click)="logout()">Logout</button>
                             <button class="tg-btn" type="button" [disabled]="!profileForm.valid || httpProcess" (click)="saveChanges()">Update</button>
                         </div>
                     </form>
                 </div>
             </div>
+        </div>
+
+        <div class="reset-password pb-5">
+            <form [formGroup]="passwordForm" *ngIf="readyPasswordForm">
+                <h2 class="fw-bold mt-5 ">Change Password</h2>
+                <div class="row">
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="mb-2">
+                            <label  class="form-label">Current Password<span class="text-danger">*</span></label>
+                            <div class="custom-icon">
+                                <input [type]="getInputType(Field1)" class="form-control rounded-0" id="currentPassword" placeholder="Enter Current Password" formControlName="currentPassword">
+                                <a class="pass-icon" href="javascript:;" (click)="showPassword(Field1)">
+                                    <i  [ngClass]="getIcon(Field1)"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="mb-2">
+                            <label  class="form-label">New Password <span class="text-danger">*</span></label>
+                            <div class="custom-icon">
+                                <input [type]="getInputType(Field2)" class="form-control rounded-0" id="newPassword" placeholder="Enter New Password" formControlName="newPassword">
+                                <a class="pass-icon" href="javascript:;" (click)="showPassword(Field2)">
+                                    <i  [ngClass]="getIcon(Field2)"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="mb-2">
+                            <label  class="form-label">Confirm Password<span class="text-danger">*</span></label>
+                            <div class="custom-icon">
+                                <input [type]="getInputType(Field3)" class="form-control rounded-0" id="confirmPassword" placeholder="Enter Confirm Password" formControlName="confirmPassword">
+                                <a class="pass-icon" href="javascript:;" (click)="showPassword(Field3)">
+                                    <i  [ngClass]="getIcon(Field3)"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end mt-3">
+                    <button [disabled]="httpProcessPassword || !passwordForm.valid" class="tg-save medium"
+                        (click)="updatePassword()">
+                        <i class="fa fa-spinner fa-spin" *ngIf="httpProcessPassword"></i>
+                        Update
+                    </button>
+                </div>
+            </form>
         </div>
     </div>

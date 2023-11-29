@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { EventEmitter, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AuthenticationEvent, Credentials } from './authentication.model';
 import { LocalStorageService } from './local-storage.service';
@@ -10,7 +10,7 @@ import { environment } from '@env/environment';
 @Injectable({
   providedIn: 'root',
 })
-export class AuthenticationService {
+export class AuthenticationService{
   protected _credentials: Credentials | null;
   protected authType = 'User';
   protected credentialsKey = 'credentials';
@@ -22,6 +22,7 @@ export class AuthenticationService {
   private readonly URL_SIGNUP: string = 'auth/register';
   private baseUrl: string;
   public onAuthenticationChange = new EventEmitter<AuthenticationEvent>();
+  // private readonly URL_UPDATE_PASSWORD: string = 'auth/user/password-update';
 
   constructor(
     protected httpClient: HttpClient,
@@ -129,4 +130,8 @@ export class AuthenticationService {
         headers: headers,
       })
   }
+
+  // public async updatePasswordAsync(payload: any) {
+  //   return await firstValueFrom(this.postAsync(this.URL_UPDATE_PASSWORD, payload, {}));
+  // }
 }

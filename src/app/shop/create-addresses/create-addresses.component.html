@@ -1,0 +1,102 @@
+<div class="header">
+    <h3 class="title m-0">Add New Delivery Address</h3>
+    <span class="cross-icon" (click)="close()"><i class="fa-solid fa-times"></i></span>
+</div>
+<div class="modal-body">
+    <form [formGroup]="addressForm" *ngIf="ready">
+        <div class="row m-0">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="name" class="form-label">First Name</label>
+                    <app-form-error-wrapper [controlName]="'First Name'" [control]="addressForm.controls['FirstName']">
+                        <input type="text" class="form-control read-only" formControlName="FirstName" readonly [disabled]="true">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Last Name</label>
+                    <app-form-error-wrapper [controlName]="'Last Name'" [control]="addressForm.controls['LastName']">
+                        <input type="text" class="form-control read-only" formControlName="LastName" readonly [disabled]="true">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="phone_number" class="form-label">Mobile</label>
+                    <app-form-error-wrapper [controlName]="'Mobile'" [control]="addressForm.controls['Mobile']">
+                        <input type="text" class="form-control" placeholder="Mobile" formControlName="Mobile" readonly [disabled]="true">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['Address_2']">
+                        <input type="text" class="form-control" placeholder="House no. / building /street / area" formControlName="Address_2">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address 2</label>
+                    <app-form-error-wrapper [controlName]="'Address 2'" [control]="addressForm.controls['Address_3']">
+                        <input type="text" class="form-control" placeholder="House no. / building /street / area" formControlName="Address_3">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="city" class="form-label">City</label>
+                    <app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['City']">
+                        <input type="text" class="form-control" placeholder="Please choose your city" formControlName="City">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="area" class="form-label">Country</label>
+                    <app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['Country']">
+                        <select name="Country" class="form-control" id="FormControl" formControlName="Country">
+                            <option value="">--Select Country--</option>
+                            <option *ngFor="let country of countries" value="{{country.code}}" selected="{{country.code == address?.country || false}}">{{country.name}}</option>
+                        </select>
+                        <!-- <input type="text" class="form-control" placeholder="Country" formControlName="Country"> -->
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="mb-3">
+                    <label for="area" class="form-label">Postal Code</label>
+                    <app-form-error-wrapper [controlName]="'Postal Code'" [control]="addressForm.controls['PostCode']">
+                        <input type="text" class="form-control" placeholder="Postal Code" formControlName="PostCode">
+                    </app-form-error-wrapper>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <p class="text mb-2 abc">Default Address (Optional)</p>
+                <div class="secCheck">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox"  formControlName="IsDefaultAddress">
+                        <label class="form-check-label" for="flexCheckDefault">
+                            Default Shippping address
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" formControlName="IsBillingAddress" checked>
+                        <label class="form-check-label">
+                            Default billing address
+                        </label>
+                    </div>
+                    <div class="text">
+                        Your existing default address setting will be replaced if you make some changes
+                        here.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <button  class="btn_1 btn-1 medium" [disabled]="!this.addressForm.valid || httpProcess" (click)="CreateOrUpdateAddress()">{{httpProcess ? 'Please Wait..':'Save'}}</button>
+</div>

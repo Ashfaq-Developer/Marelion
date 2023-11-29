@@ -44,7 +44,7 @@ import { HomeComponent } from '../home/home/home.component';
       {
         path: 'home',
         component: HomeComponent
-      },
+      }
     ])
   ]
 })

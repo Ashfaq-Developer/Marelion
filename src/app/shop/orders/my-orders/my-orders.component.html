@@ -1,0 +1,36 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Order History</h1>
+                    <ol class="tg-breadcrumb">
+                        <li class="tg-active">home</li>
+                        <li class="tg-active">Profile</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<section>
+    <div class="container">
+        <div class="wrapper">
+            <div class="header p-2 px-2 rounded mb-2 bg-dark d-flex justify-content-between">
+                <h4 class="m-0 text-white">Order History</h4>
+            </div>
+            <p class="message" *ngIf="!recentOrders?.length && !httpProcess">No Order yet</p>
+            <div class="wrapper-body">
+                <div *ngFor="let order of recentOrders">
+                    <div class="d-flex justify-content-between xyz" >
+                        <p><span>#</span>{{order?.orderNo}}</p>
+                        <p>{{order?.invoiceDate}}</p>
+                        <p><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></p>
+                        <p><span>{{order?.total}}</span></p>
+                        <p class="manage">{{order?.mode}}</p>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </div>
+</section>

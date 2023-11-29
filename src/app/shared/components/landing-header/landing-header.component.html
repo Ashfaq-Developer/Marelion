@@ -59,15 +59,60 @@
                                 </fieldset>
                             </form>
                         </div>
+                        
                         <div class="tg-wishlistandcart col-md-3 col-12 d-flex justify-content-end">
-                            <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button"
-                                [routerLink]="['/auth']">
+                            <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button" *ngIf="!isLogedIn" [routerLink]="['/auth']">
                                 <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light">
                                     <i class="fa fa-user text-secondary me-1"></i>
                                     <span>{{ currentUser? '' +currentUser.firstName+' '+currentUser.lastName :
                                         'Login'}}</span>
                                 </a>
                             </div>
+                            <div class="dropdown tg-themedropdown abc tg-currencydropdown" (click)="goToAbc()" *ngIf="isLogedIn">
+								<a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-user text-secondary me-1"></i>
+                                    <span class="login-user">{{ currentUser? '' +currentUser.firstName+' '+currentUser.lastName :
+                                        'Login'}}</span>
+                                </a>
+								<ul class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-currenty">
+									<li [routerLink]="['/shop/profile']">
+										<a href="javascript:void(0);">
+											<i class="fa-solid fa-user"></i>
+											<span>My profile</span>
+										</a>
+									</li>
+									<li [routerLink]="['/shop/wishlist']">
+										<a href="javascript:void(0);">
+											<i class="fa-regular fa-heart"></i>
+											<span>My Wishlist</span>
+										</a>
+									</li>
+									<li [routerLink]="['/shop/my-addresses']">
+										<a href="javascript:void(0);">
+											<i class="fa-solid fa-address-book"></i>
+											<span>My Addresses</span>
+										</a>
+									</li>
+                                    <li [routerLink]="['/shop/my-orders']">
+										<a href="javascript:void(0);">
+											<i class="fa-solid fa-list"></i>
+											<span>Order History</span>
+										</a>
+									</li>
+                                    <!-- <li>
+										<a href="javascript:void(0);">
+											<i class="fa-regular fa-credit-card"></i>
+											<span>Payment Method</span>
+										</a>
+									</li> -->
+                                    <li>
+										<a href="javascript:void(0);">
+											<i class="fa-solid fa-lock"></i>
+											<span (click)="logout()">Log out</span>
+										</a>
+									</li>
+								</ul>
+							</div>
                             <div class="dropdown tg-themedropdown tg-wishlistdropdown">
                                 <a href="javascript:void(0);" id="tg-wishlisst" class="tg-btnthemedropdown bg-light"
                                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -86,7 +131,7 @@
                                         <div class="tg-minicarproduct pt-4">
                                             <figure *ngIf="item.product.productImages">
                                                 <img class="cart-product"
-                                                    [src]="'data:image/jpeg;base64,'+item.product.productImages[0].image"
+                                                    [src]="'data:image/jpeg;base64,'+item.product.image[0].image"
                                                     *ngIf="item.product.productImages.length > 0"
                                                     alt="image description">
                                                 <img src="https://placehold.co/70x70"

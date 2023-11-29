@@ -15,6 +15,8 @@ import { ApplicationEventService } from '../../services/applcation-event.service
 import { VendorService } from '../../services/vendor.service';
 import { AlertService } from '../../services/alert.service';
 import { Response } from '../../models/response';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import { LogoutConfirmationComponent } from 'src/app/shop/logout-confirmation/logout-confirmation.component';
 declare const jQuery: any;
 declare const $: any;
 
@@ -28,8 +30,11 @@ export class LandingHeaderComponent extends Vendor{
   public cartProducts: Product[] = [];
   public currentUser: any = null;
   public featureGroups: Group[] = [];
+  public modalRef: NgbModalRef;
   public isHovered = false;
   public isFeeatuerLoading = false;
+  public profile: any = null;
+  public isLogedIn = false;
   @Output() onAddToCart = new EventEmitter();
   public isLoogedIn = true;
 
@@ -43,7 +48,10 @@ export class LandingHeaderComponent extends Vendor{
     private applicationDataSerivce: ApplicationDataService,
     protected applicationEventService: ApplicationEventService,
     protected override vendorService: VendorService,
-    protected override alertService: AlertService
+    protected override alertService: AlertService,
+    private localstorageService: LocalStorageService,
+    protected modalService: NgbModal,
+    private applicationData: ApplicationDataService
   ) {
     super(vendorService, router, applicationEventService, sharedService, alertService, authenticationService);
   }
@@ -55,6 +63,7 @@ export class LandingHeaderComponent extends Vendor{
     this.isLoogedIn = this.authenticationService.isAuthenticated();
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
+    this.getProfile();
     this.getFeatureGroups();
     this.getCurrentUser();
     this.getGroups();
@@ -165,6 +174,14 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
+  public goToAbc() {
+    if(!this.authenticationService.isAuthenticated()) {
+      this.router.navigate(['/auth'], {queryParams: {message: 'Please log in', type: 'alert'}});
+    } else {
+      // this.router.navigate(['/shop/login']);
+    }
+  }
+
   private async getCurrentUser() {
     if(this.authenticationService.isAuthenticated()) {
       this.currentUser = await this.applicationDataSerivce.getUser();
@@ -220,6 +237,36 @@ export class LandingHeaderComponent extends Vendor{
       case 'close-menu':
         this.showMobileMenu();
         break;
+    }
+  }
+  
+  public logout() {
+    this.modalRef = this.modalService.open(LogoutConfirmationComponent, {
+      backdrop: 'static',
+      keyboard: false,
+      size: 'md',
+      fullscreen: 'md',
+    });
+    this.modalRef.componentInstance.emitData.subscribe((event) => {
+      switch (event.name) {
+        case 'close':
+          this.modalRef.close();
+          break;
+        case 'logout':
+            this.localstorageService.clearItem('credentials');
+            this.modalRef.close();
+            location.href = "/";
+            break;
+      }
+    });
+  }
+
+  public async getProfile() {
+    this.profile = await this.applicationData.getUser();
+    if (this.profile != null) {
+      this.isLogedIn = true;
+    } else {
+      this.isLogedIn = false;
     }
   }
 }

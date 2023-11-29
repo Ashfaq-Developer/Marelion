@@ -16,6 +16,7 @@ export class SocialAuthService extends BaseAPIClass {
     private readonly URL_LOGIN_SIGNUP_WITHGOOGLE: string = 'auth/login-with-google';
     private readonly GOOGLE_AUTH_CLIENT_ID: string = '975565770186-g624ilbipovq4lsnfa52v5u4h9tu54tt.apps.googleusercontent.com';
     // private readonly GOOGLE_AUTH_CLIENT_ID: string = '205553670283-phra3mj3u8mfc9osaknla1567op0006c.apps.googleusercontent.com';
+    private readonly URL_UPDATE_PASSWORD: string = 'auth/user/password-update';
 
     constructor(
         protected override httpClient: HttpClient,
@@ -81,4 +82,10 @@ export class SocialAuthService extends BaseAPIClass {
             }, 500);
         }
     }
+
+    public async updatePasswordAsync(payload: any) {
+        return await firstValueFrom(this.postAsync(this.URL_UPDATE_PASSWORD, payload, {}));
+    }
+
+    
 }

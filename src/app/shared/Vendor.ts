@@ -15,6 +15,7 @@ export class Vendor extends AbstractBaseComponent {
   public currentOrder: Order = null;
   public wishlist: any[] = null;
   public cartProductsList: OrderProduct[] = [];
+  public addresses: any[] = [];
   constructor(
     protected vendorService: VendorService,
     protected router: Router,

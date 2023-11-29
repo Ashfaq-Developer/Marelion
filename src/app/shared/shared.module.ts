@@ -11,7 +11,6 @@ import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.compon
 import { AutoFocusDirective } from './components/directives/auto-focus.directive';
 
 
-
 @NgModule({
   declarations: [
     LandingHeaderComponent,

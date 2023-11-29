@@ -10,7 +10,7 @@
                     <p>A verification email has been sent to your email address. Please check your inbox and follow
                         the instructions to complete the verification process</p>
                 </div>
-                <form [formGroup]="signupForm" *ngIf="ready">
+                <form [formGroup]="signupForm" *ngIf="ready" (ngSubmit)="signup()">
                     <div class="form-group mb-2">
                         <label class="mb-0">First Name <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'First Name'"
@@ -43,13 +43,13 @@
                             <input type="password" class="form-control" formControlName="ConfirmationPassword">
                         </app-form-error-wrapper>
                     </div>
+                    <button type="submit" class="tg-btn signup w-100 my-2" [disabled]="!signupForm.valid|| httpProcess"
+                        >{{httpProcess
+                        ? 'Please wait...' : 'Signup'}}</button>
                 </form>
-                <button class="tg-btn signup w-100 my-2" [disabled]="!signupForm.valid|| httpProcess"
-                    (click)="signup()">{{httpProcess
-                    ? 'Loading...' : 'Signup'}}</button>
 
                 <p class="text-underline text-right"><u role="button" tabindex="0" [routerLink]="['/auth']">Already have
-                        an account? SignIn</u></p>
+                        an account? Login</u></p>
 
 
                 <p class="text-center or">Or</p>
