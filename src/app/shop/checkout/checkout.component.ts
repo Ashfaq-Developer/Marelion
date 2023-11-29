@@ -17,7 +17,7 @@ import { AuthenticationService } from 'src/app/landing/authentication/authentica
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent extends Vendor {
-  public viewMode = 'card';
+  public viewMode = 'jcc';
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
@@ -66,7 +66,7 @@ export class CheckoutComponent extends Vendor {
   public async getCustomerWithAddress() {
     try {
       this.loadingStart();
-      if(this.currentOrder == null){
+      if (this.currentOrder == null) {
         this.loadOrder();
       }
       const response = await this.vendorService.getCustomerWithAddressAsync(this.currentOrder.customer.id);
@@ -83,5 +83,17 @@ export class CheckoutComponent extends Vendor {
 
   selectedAddress(address) {
     this.defaultAddress = address;
+  }
+
+  public async payForOrder(paymentType: string) {
+    try {
+      const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
+      console.log('response', response);
+      if(response?.link != null){
+        window.open(response.link);
+      }
+    } catch (error) {
+
+    }
   }
 }

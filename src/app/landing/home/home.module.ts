@@ -6,6 +6,7 @@ import { ProductsComponent } from './products/products.component';
 import { SingleProductComponent } from './single-product/single-product.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { CategoriesComponent } from './categories/categories.component';
+import { PaymentComponent } from './payment/payment-component.component';
 
 
 
@@ -14,7 +15,8 @@ import { CategoriesComponent } from './categories/categories.component';
     HomeComponent,
     ProductsComponent,
     SingleProductComponent,
-    CategoriesComponent
+    CategoriesComponent,
+    PaymentComponent
   ],
   imports: [
     CommonModule,
@@ -40,6 +42,10 @@ import { CategoriesComponent } from './categories/categories.component';
       {
         path: 'categories',
         component: CategoriesComponent
+      },
+      {
+        path: 'payment/check/:uuid/:type',
+        component: PaymentComponent
       }
     ])
   ]

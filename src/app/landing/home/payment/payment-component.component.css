@@ -1,0 +1,90 @@
+.quantity-wrapper input[type=number] {
+    -moz-appearance: textfield;
+}
+.quantity-wrapper input {
+    width: 145px;
+    padding: 5px 10px;
+    height: 34px;
+}
+.quantity-wrapper button{
+    padding: 5px 8px;
+    background: #0c131e;
+    color: #fff;
+}
+
+.disabled {
+    background-color: #f2f2f2;
+}
+.small-cart-button {
+    width: 50px !important;
+}
+
+.wishlist-button {
+    position: absolute;
+    top: 10px;
+	right: 20px;
+    background: transparent;
+}
+
+.wishlist-button i {
+    font-size: 40px;
+}
+.wrapper {
+    display: flex;
+    height: 60vh;
+
+    .card {
+        background: url('/assets/wartag-images/main-page/modal-back.png');
+        background-size: cover;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        justify-content: space-between;
+        border: none;
+        padding: 2rem;
+        color: #fff;
+        max-width: 30rem;
+    }
+
+    .process {
+        padding: 0 2rem;
+    }
+
+    img {
+        width: 72px;
+    }
+
+    h1 {
+        font-family: var(--mont-bold);
+        font-size: 24px;
+        text-transform: uppercase;
+        margin-top: 1rem;
+    }
+
+    p {
+        font-family: var(--mont-regular);
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: 0em;
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    button {
+        background: linear-gradient(92.4deg, #FE5000 0%, #FF473C 100%);
+        font-family: var(--mont-bold);
+        font-size: 18px;
+        color: #fff;
+        line-height: 18px;
+        letter-spacing: 0px;
+        text-align: center;
+        border-radius: 0;
+        text-transform: uppercase;
+        border: none;
+        padding: 20px 36px 20px 36px;
+    }
+}
+
+@media (max-width: 576px) {
+    .process {
+        padding: 0 !important;
+    }
+}
