@@ -70,7 +70,6 @@
 
                         <div class="gap-3 col-12 text-right mt-3">
                             <!-- <button class="tg-btn bg-primary" type="button">CHANGE PASSWORD</button> -->
-                            <button class="tg-btn bg-danger" type="button" (click)="logout()">Logout</button>
                             <button class="tg-btn" type="button" [disabled]="!profileForm.valid || httpProcess" (click)="saveChanges()">Update</button>
                         </div>
                     </form>
@@ -92,7 +91,7 @@
                             </div>
                         </div>
                     </div>
-        
+
                     <div class="col-lg-4 col-sm-12">
                         <div class="mb-2">
                             <label  class="form-label">New Password <span class="text-danger">*</span></label>
@@ -103,7 +102,7 @@
                             </div>
                         </div>
                     </div>
-        
+
                     <div class="col-lg-4 col-sm-12">
                         <div class="mb-2">
                             <label  class="form-label">Confirm Password<span class="text-danger">*</span></label>
