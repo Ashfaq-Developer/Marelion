@@ -24,7 +24,8 @@ import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
     CreateUpdateAddressComponent,
     WishlistComponent,
     LogoutConfirmationComponent,
-    CreateAddressesComponent
+    CreateAddressesComponent,
+    AddressesComponent
   ],
   imports: [
     CommonModule,

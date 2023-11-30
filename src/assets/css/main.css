@@ -196,7 +196,7 @@ table {
 	width: 100%;
 	margin-bottom: 15px;
 }
-table > thead > tr > th,
+/* table > thead > tr > th,
 table > tbody > tr > th,
 table > tfoot > tr > th,
 table > thead > tr > td,
@@ -208,7 +208,7 @@ table > tfoot > tr > td {
 	padding-left: 3px;
 	text-align: center;
 	vertical-align: top;
-}
+} */
 table thead tr th {
 	border-top: 1px solid #dbdbdb;
 	text-align: center;
