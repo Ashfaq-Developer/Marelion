@@ -172,14 +172,6 @@ export class LandingHeaderComponent extends Vendor{
     }
   }
 
-  public goToAbc() {
-    if(!this.authenticationService.isAuthenticated()) {
-      this.router.navigate(['/auth'], {queryParams: {message: 'Please log in', type: 'alert'}});
-    } else {
-      // this.router.navigate(['/shop/login']);
-    }
-  }
-
   private async getCurrentUser() {
     if(this.authenticationService.isAuthenticated()) {
       this.currentUser = await this.applicationDataSerivce.getUser();

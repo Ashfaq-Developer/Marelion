@@ -39,21 +39,24 @@ export class CreateAddressesComponent extends AbstractBaseComponent{
 
 
   public initForm() {
+    console.log("hgh hy",this.address)
     this.addressForm = this.formBuilder.group({
       Name: [this.customer?.firstName+" Cusotmer", [Validators.required]],
       CustomerId: [this.customer?.id, [Validators.required]],
       FirstName: [this.customer?.firstName , [Validators.required]],
       LastName: [this.customer?.lastName, [Validators.required]],
-      Address_3: [this.address?this.address.address_3:'', []],
-      Address_2: [this.address?this.address.address_2:'', [Validators.required]],
+      Address_3: [!!this.address?this.address.address_3:'', []],
+      Address_2: [!!this.address?this.address.address_2:'', [Validators.required]],
       Mobile: [this.customer?.mobile, []],
-      Note: [this.address?this.address.note:''],
-      City: [this.address?this.address.city:'', Validators.required],
+      Note: [!!this.address?this.address.note:''],
+      City: [!!this.address?this.address.city:'', Validators.required],
       PostCode: [this.address?this.address.postCode:'', Validators.required],
-      IsDefaultAddress: [this.address?this.address.isDefaultAddress:true],
-      IsBillingAddress: [this.address?this.address.isBillingAddress:true],
-      Country: [this.address?this.address.country:'', [Validators.required]],
+      IsDefaultAddress: [!!this.address?this.address.isDefaultAddress:true],
+      IsBillingAddress: [!!this.address?this.address.isBillingAddress:true],
+      Country: [!!this.address?this.address.country:'', [Validators.required]],
     });
+    console.log('ready');
+    
     this.ready = true;
     if(this.address != null) {
       this.addressForm.addControl('Id',new FormControl(this.address?.id));

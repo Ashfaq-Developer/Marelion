@@ -16,3 +16,39 @@
 .plus-btn{
     margin-right: 5px;
 }
+
+.card{
+    padding: 14px;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 645px;
+}
+
+.edit{
+    color: red;
+}
+
+.tg-sectionspace{
+    padding: 0px !important;
+}
+
+.head{
+    background: #0C131E;
+    border-radius: 0.375rem;
+}
+.head a{
+    color: #fff;
+}
+
+.head h3{
+    color: #fff;
+    margin: 0;
+    padding: 4px 0px;
+}
+
+.title{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
