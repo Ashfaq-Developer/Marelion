@@ -13,16 +13,40 @@
         </div>
     </div>
 </div>
-
-<div class="container">
-    <div class="wrapper py-5">
-        <div class="header">
-            <h3>Addresses</h3>
-        </div>
-        <div class="wrapper-body">
-            <div class="form-button" (click)="CreateUpdateAddress()">
-                <p><i class="fa-solid plus-btn fa-plus"></i>Add new address</p>
+<main id="tg-main" class="tg-main tg-haslayout py-5">
+    <div class="tg-sectionspace tg-haslayout">
+        <div class="container">
+            <div class="wrapper-header">
+                <div class="head">
+                    <div class="title px-4">
+                        <h3>Addresses</h3>
+                        <a href="javascript:;" (click)="CreateUpdateAddress()"><span><i class="icon_plus"></i></span>Add new address</a>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div class="row row-gap-3">
+                        <div class="col-lg-6 col-md-6 col-sm-12 " *ngFor="let address of customerAddress">
+                            <div class="card">
+                                <div class="card1">
+                                    <div class="cardsec1 d-flex justify-content-between">
+                                        <div>{{customer?.firstName}} {{customer?.lastName}}</div>
+                                        <a href="javascript:;" class="edit"  (click)="CreateUpdateAddress(address)"><i class="icon_pencil"></i> EDIT</a>
+                                    </div>
+                                    <p class="mb-0">{{customer?.mobile}}</p>
+                                    <div class="mb-0">{{address.address_2}}, <br> {{address.city}}, <br> {{address.postCode}}</div>
+                                    <span class="badge bg-primary mx-1" *ngIf="address.isDefaultAddress">Default Shippping address</span>
+                                    <span class="badge bg-danger mx-1" *ngIf="address.isBillingAddress">Default billing address</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wrapper-body mt-3">
+                        <div class="form-button" (click)="CreateUpdateAddress()">
+                            <p><i class="fa-solid plus-btn fa-plus"></i>Add new address</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</main>

@@ -14,23 +14,35 @@
     </div>
 </div>
 <section>
-    <div class="container">
-        <div class="wrapper">
-            <div class="header p-2 px-2 rounded mb-2 bg-dark d-flex justify-content-between">
-                <h4 class="m-0 text-white">Order History</h4>
-            </div>
-            <p class="message" *ngIf="!recentOrders?.length && !httpProcess">No Order yet</p>
-            <div class="wrapper-body">
-                <div *ngFor="let order of recentOrders">
-                    <div class="d-flex justify-content-between xyz" >
-                        <p><span>#</span>{{order?.orderNo}}</p>
-                        <p>{{order?.invoiceDate}}</p>
-                        <p><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></p>
-                        <p><span>{{order?.total}}</span></p>
-                        <p class="manage">{{order?.mode}}</p>
+    <main id="tg-main" class="tg-main tg-haslayout py-5">
+        <div class="tg-sectionspace tg-haslayout">
+            <div class="container">
+                <div class="wrapper">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-dark">
+                                <tr class="header">
+                                    <th>Order #</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th class="manage">Payment Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let order of recentOrders" class="order-list">
+                                    <th><span>#</span>{{order?.orderNo}}</th>
+                                    <th>{{order?.invoiceDate | date: 'short'}}</th>
+                                    <th><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></th>
+                                    <th><span>{{order?.total | currency: "EUR" : "symbol"}}</span></th>
+                                    <th class="manage">{{order?.mode}}</th>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
+                    <p class="message" *ngIf="!recentOrders?.length && !httpProcess">No Order yet</p>
                 </div>
-            </div> 
+            </div>
         </div>
-    </div>
+    </main> 
 </section>
