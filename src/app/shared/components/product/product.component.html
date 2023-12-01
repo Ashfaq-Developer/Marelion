@@ -2,8 +2,9 @@
     <a href="javascript:;" [routerLink]="['/single-product/'+product.id]">
         <!-- <figure class="tg-featureimg"> -->
             <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0]?.image" *ngIf="product?.productImages?.length > 0" alt="image description">
-            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product?.productImages?.length == 0" alt="image description">
-            <img class="product-image" src="https://placehold.co/375x465" *ngIf="!product.productImages" alt="image description">
+            <img class="product-image" src="https://placehold.co/375x465" *ngIf="product?.productImages?.length == 0 " alt="image description">
+            <img class="product-image" src="https://placehold.co/375x465" *ngIf="!product.productImage && !product.productImages" alt="image description">
+            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImage" *ngIf="product.productImage" alt="image description">
         <!-- </figure> -->
     </a>
     <div class="tg-postbookcontent pt-0">
@@ -12,12 +13,12 @@
             <!-- <li><a href="javascript:;">{{product.groupName | truncate: 10}}</a></li> -->
         </ul>
         <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
-        <div class="tg-booktitle">
-            <h3><a href="javascript:;" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 37}}</a></h3>
+        <div class="tg-booktitle pb-2">
+            <h3><a href="javascript:;" [routerLink]="['/single-product/'+product.id]">{{product.name | truncate: 30}}</a></h3>
         </div>
         <!-- <span class="tg-stars"><span></span></span> -->
         <span class="tg-bookprice pb-2">
-            <ins>{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
+            <ins class="fw-bold">{{product.retailPrice | currency: "EUR" : "symbol"}}</ins>
             <!-- <del>$27.20</del> -->
         </span>
         <div class="d-flex justify-content-between w-100 align-items-center">

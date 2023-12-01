@@ -15,7 +15,7 @@
     </div>
 </div>
 
-<div class="tg-sectionspace tg-haslayout">
+<div class="py-5 tg-haslayout">
     <div class="container">
         <div class="row">
             <div id="tg-twocolumns" class="tg-twocolumns">
@@ -30,8 +30,43 @@
                             <div class="row" *ngIf="!loading && product">
                                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
                                     <div class="tg-postbook">
-                                        <img [src]="'data:image/jpeg;base64,'+product.productImages[0].image" *ngIf="product.productImages?.length > 0" class="w-100" alt="image description">
-                                        <img src="https://placehold.co/375x530" *ngIf="product.productImages?.length == 0 || !product.productImages" alt="image description" class="w-100">
+                                        <section id="main-carousel" class="splide" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel.">
+                                            <div class="splide__track">
+                                                    <ul class="splide__list light-gallery gallery">
+                                                        <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
+                                                            <a href="https://placehold.co/375x530">
+                                                                <img src="https://placehold.co/375x530" alt="" class="main-image">
+                                                            </a>
+                                                        </li>
+                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0">
+                                                            <a href="{{blobToImage(product.productImages[0].image)}}">
+                                                                <img src="{{blobToImage(product.productImages[0].image)}}" alt="" class="main-image">
+                                                            </a>
+                                                        </li>
+                                                        <li class="splide__slide" *ngFor="let link of product.links">
+                                                            <a href="{{getFileUri(link.value, link.key)}}">
+                                                                <img src="{{getFileUri(link.value, link.key)}}" alt="" class="main-image">
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                            </div>
+                                        </section>
+                                        <section id="thumbnail-carousel" class="splide mt-3" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
+                                            >
+                                            <div class="splide__track">
+                                                    <ul class="splide__list">
+                                                        <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
+                                                            <img src="https://placehold.co/375x530" alt="">
+                                                        </li>
+                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0 ">
+                                                            <img src="{{blobToImage(product.productImages[0].image)}}" alt="">
+                                                        </li>
+                                                        <li class="splide__slide" *ngFor="let link of product.links">
+                                                            <img src="{{getFileUri(link.value, link.key)}}" alt="">
+                                                        </li>
+                                                    </ul>
+                                            </div>
+                                        </section>
                                         <div class="tg-postbookcontent">
                                             <div class="d-flex">
                                                 <span class="tg-bookprice">
@@ -60,17 +95,17 @@
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
                                     <div class="tg-productcontent">
-                                        <ul class="tg-bookscategories" >
+                                        <ul class="tg-bookscategories mb-2" >
                                             <li ><a href="javascript:;" (click)="categoryGotoPage(product.category)" >{{product.categoryName}}</a></li>
                                         </ul>
                                         <div class="tg-booktitle">
-                                            <h3>{{product.name}}</h3>
+                                            <h4>{{product.name}}</h4>
                                         </div>
                                         <span class="tg-bookwriter mt-3">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
                                         <div class="tg-description">
                                             <p [innerHTML]="product.description"></p>
                                         </div>
-                                        <div *ngIf="product.longDescription">  
+                                        <div *ngIf="product.longDescription">
                                             <div class="tg-sectionhead">
                                                 <h2>Product Details</h2>
                                             </div>
@@ -87,10 +122,10 @@
             </div>
         </div>
         <div class="w-100">
-            <div class="tg-relatedproducts">
+            <div class="tg-relatedproducts pt-5">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="tg-sectionhead">
-                        <h2><span>Related Products</span>You May Also Like</h2>
+                    <div class="tg-sectionhead mb-1">
+                        <h2><span class="pb-0">Related Products</span>You May Also Like</h2>
                         <a class="tg-btn" href="javascript:;" (click)="categoryGotoPage(product.category)">View All</a>
                     </div>
                 </div>

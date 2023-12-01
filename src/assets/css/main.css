@@ -1720,7 +1720,7 @@ li.menu-item-has-mega-menu { position: static; }
 .product-image {
 	width: 100% !important;
 	max-height: 530px !important;
-	min-height: 240px !important;
+	min-height: 150px !important;
 	object-fit: contain;
 }
 .tg-bookimg{

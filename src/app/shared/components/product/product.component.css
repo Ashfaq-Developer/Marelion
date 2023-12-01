@@ -21,21 +21,27 @@
 
 .wishlist-button {
     position: absolute;
-    top: 22px;
-    right: 25px;
-    background: transparent;
+    top: 5%;
+	right: 5%;
+    background: #F2F2F2;
+    border-radius: 50%;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .wishlist-button i {
-    font-size: 25px;
+    font-size: 20px;
 }
 .product-image {
-    height: 210px !important;
+    height: 200px !important;
 }
 
 .tg-postbook {
     min-height: 0 !important;
-    height: 430px !important;
+    height: 370px !important;
 }
 
 .tg-btnstyletwo i, .tg-btnstyletwo em{
@@ -47,4 +53,3 @@ input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
