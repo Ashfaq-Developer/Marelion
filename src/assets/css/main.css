@@ -2522,12 +2522,16 @@ li.menu-item-has-mega-menu { position: static; }
 	width: 100%;
 	float: left;
 	color: #666;
-	padding: 60px 0;
+	padding: 15px 0;
 	list-style: none;
 	font-size: 16px;
 	line-height: 19px;
 	text-align: center;
 	border-bottom: 1px solid #dbdbdb;
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
 }
 
 .tg-clientservices li{
@@ -2567,12 +2571,12 @@ li.menu-item-has-mega-menu { position: static; }
 .tg-threecolumns{
 	width: 100%;
 	float: left;
-	padding: 60px 0;
+	padding: 5px 0;
 }
 .tg-footercol{
 	width: 100%;
 	float: left;
-	min-height: 350px;
+	min-height: 120px;
 }
 .tg-footercol .tg-logo{padding: 0 0 30px;}
 .tg-contactinfo{
