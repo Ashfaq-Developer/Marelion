@@ -2528,6 +2528,10 @@ li.menu-item-has-mega-menu { position: static; }
 	line-height: 19px;
 	text-align: center;
 	border-bottom: 1px solid #dbdbdb;
+	display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
 }
 
 .tg-clientservices li{
@@ -2572,7 +2576,7 @@ li.menu-item-has-mega-menu { position: static; }
 .tg-footercol{
 	width: 100%;
 	float: left;
-	min-height: 350px;
+	min-height: 120px;
 }
 .tg-footercol .tg-logo{padding: 0 0 30px;}
 .tg-contactinfo{
