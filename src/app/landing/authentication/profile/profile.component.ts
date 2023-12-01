@@ -73,8 +73,8 @@ export class ProfileComponent extends Vendor {
       Email: [this.profile.email, [Validators.required]],
       Mobile: [this.profile.mobile, []],
       Birthday: [this.profile.Birthday, []],
-      genderId: [this.profile.genderId, []],
-      
+      genderId: [this.profile.genderId?this.profile.genderId:'', []],
+
     });
     this.ready = true;
   }

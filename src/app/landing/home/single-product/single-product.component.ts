@@ -89,7 +89,7 @@ export class SingleProductComponent extends Vendor {
 
   initRelatiedProductSlider() {
     jQuery('#tg-relatedproductslider').owlCarousel({
-		nav: true,
+		nav: false,
 		loop: false,
 		margin: 30,
 		dots: true,

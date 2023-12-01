@@ -73,7 +73,7 @@ export class HomeComponent extends Vendor{
     // Best Book Slider
     this.bookSlide = jQuery('#tg-bestsellingbooksslider');
 	  this.bookSlide.owlCarousel({
-      nav: true,
+      nav: false,
       loop: false,
       margin: 30,
       dots: true,
@@ -209,7 +209,7 @@ export class HomeComponent extends Vendor{
     --------------------------------------*/
     var _tg_postslider = jQuery('#tg-postslider');
     _tg_postslider.owlCarousel({
-      nav: true,
+      nav: false,
       loop: true,
       dots: true,
       navText: [
