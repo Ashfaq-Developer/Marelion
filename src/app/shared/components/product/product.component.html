@@ -8,7 +8,7 @@
     </a>
     <div class="tg-postbookcontent pt-0">
         <ul class="tg-bookscategories mt-2 mb-1">
-            <li><a href="javascript:;">{{product.categoryName | truncate: 25}}</a></li>
+            <li><a href="javascript:;" (click)="categoryGotoPage(product.category)">{{product.categoryName | truncate: 25}}</a></li>
             <!-- <li><a href="javascript:;">{{product.groupName | truncate: 10}}</a></li> -->
         </ul>
         <!-- <div class="tg-themetagbox"><span class="tg-themetag">sale</span></div> -->
