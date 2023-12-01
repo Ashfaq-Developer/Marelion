@@ -1182,7 +1182,7 @@ li.menu-item-has-children > a:before {
 .sub-menu li {
 	width: 100%;
 	float: left;
-	line-height: inherit;
+	line-height: 30px;
 }
 .sub-menu li + li { border-top: 1px solid #dbdbdb; }
 .sub-menu li.menu-item-has-children > a:before {
@@ -1856,7 +1856,7 @@ li.menu-item-has-mega-menu { position: static; }
 	line-height: inherit;
 }
 .tg-bookscategories li a {
-	color: #666;
+	color: #55acee;
 	display: block;
 }
 .tg-themetagbox{
