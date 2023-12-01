@@ -90,7 +90,7 @@ export class CheckoutComponent extends Vendor {
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
       console.log('response', response);
       if(response?.link != null){
-        window.open(response.link);
+        window.location.href = response.link;
       }
     } catch (error) {
 
