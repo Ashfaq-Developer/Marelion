@@ -9,6 +9,7 @@ import { AlertService } from "./services/alert.service";
 import { AuthenticationService } from "../landing/authentication/authentication.service";
 import { Category } from "./models/catgory.model";
 import { Group } from "./models/group.model";
+import { DomSanitizer } from "@angular/platform-browser";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
@@ -22,8 +23,9 @@ export class Vendor extends AbstractBaseComponent {
     protected eventService: ApplicationEventService,
     protected sharedService: SharedService,
     protected alertService: AlertService,
-    protected authenticationService: AuthenticationService) {
-    super();
+    protected authenticationService: AuthenticationService,
+    protected sentizer?: DomSanitizer) {
+    super(sentizer);
   }
 
   public updateProductQuantity(productId: number, increase: boolean, event: any) {

@@ -11,8 +11,11 @@ import { AlertService } from 'src/app/shared/services/alert.service';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { AuthenticationService } from '../../authentication/authentication.service';
+import { DomSanitizer } from '@angular/platform-browser';
 declare const jQuery: any;
 declare const $: any;
+declare const Splide: any;
+declare const baguetteBox: any;
 
 @Component({
   selector: 'app-single-product',
@@ -34,9 +37,10 @@ export class SingleProductComponent extends Vendor {
     protected override vendorService: VendorService,
     protected override router: Router,
     protected applicationEventService: ApplicationEventService,
-    protected authenticationSercvice: AuthenticationService
+    protected authenticationSercvice: AuthenticationService,
+    protected override sentizer: DomSanitizer
   ) {
-    super(vendorService, router, applicationEventService, sharedService, alertService, authenticationSercvice);
+    super(vendorService, router, applicationEventService, sharedService, alertService, authenticationSercvice, sentizer);
   }
 
   ngOnInit() {
@@ -51,6 +55,9 @@ export class SingleProductComponent extends Vendor {
       const response: ProductPaginate = await this.sharedService.asyncGetSingleProductById(id);
       this.product = response.data[0];
       this.loadingFinished();
+      setTimeout(() => {
+        this.loadImages();
+      }, 100);
       this.getyRelatedProduct(this.product.categoryId);
     } catch (error) {
       this.loadingFinished();
@@ -82,7 +89,7 @@ export class SingleProductComponent extends Vendor {
 
   initRelatiedProductSlider() {
     jQuery('#tg-relatedproductslider').owlCarousel({
-		nav: true,
+		nav: false,
 		loop: false,
 		margin: 30,
 		dots: true,
@@ -133,4 +140,33 @@ export class SingleProductComponent extends Vendor {
   public goBack() {
     history.back();
   }
+
+  private loadImages() {
+    let main = new Splide( '#main-carousel', {
+      type      : 'fade',
+      rewind    : true,
+      pagination: false,
+      arrows    : false,
+    } );
+    let thumbnails = new Splide( '#thumbnail-carousel', {
+      fixedWidth  : 60,
+      fixedHeight : 60,
+      gap         : 10,
+      rewind      : true,
+      pagination  : false,
+      isNavigation: true,
+      arrows    : false,
+      breakpoints : {
+        600: {
+          fixedWidth : 44,
+          fixedHeight: 44,
+        },
+      },
+    } );
+    main.sync( thumbnails );
+    main.mount();
+    thumbnails.mount()
+  }
+
+
 }

@@ -148,6 +148,7 @@
 		display: block;
 		border-radius: 5px;
 		border:2px solid #fff;
+		margin-left: 25px;
 	}
 	.navbar-toggle .icon-bar{background: #fff;}
 	.navbar-collapse.collapse {display: none!important;}

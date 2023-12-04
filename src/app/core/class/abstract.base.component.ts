@@ -2,6 +2,7 @@ import { OnDestroy } from "@angular/core";
 import { Component } from '@angular/core';
 import { ValidationErrors } from "@angular/forms";
 import { DomSanitizer } from "@angular/platform-browser";
+import { environment } from "@env/environment";
 import { Subscription } from 'rxjs';
 import { Pagination } from "src/app/shared/models/pagination.model";
 import { RecordState } from "src/app/shared/models/record-state";
@@ -36,6 +37,10 @@ export abstract class AbstractBaseComponent implements OnDestroy {
         let objectURL = 'data:image/jpeg;base64,' + file;
         return objectURL;
         // return this.sanitizer?.bypassSecurityTrustUrl(objectURL);
+    }
+
+    public getFileUri(fileName: string, fileExtention: string) {
+        return environment.server+"www/public/storage/files/"+fileName+"."+fileExtention;
     }
 
     protected loadingStart() {

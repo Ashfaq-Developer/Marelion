@@ -59,17 +59,11 @@
 
                             <div class="col-lg-4 col-md-12 col-sm-12">
                                 <label class="form-label">Gendar</label>
-                                <!-- <select class="form-select custom-selector form-select-lg"  formControlName="genderId">
-                                    <option value="">Select a gender</option>
-                                    <option value="{{genderEnum.Male}}" selected>Male</option>
-                                    <option value="{{genderEnum.Female}}">Female</option>
-                                </select> -->
-                                <select class="form-select" aria-label="Default select example">
-                                    <option selected>Select a gender</option>
-                                    <option value="1">Male</option>
-                                    <option value="2">Female</option>
-                                    <!-- <option value="3">Three</option> -->
-                                  </select>
+                                <select class="form-select custom-selector form-select-lg" formControlName="genderId">
+                                    <option value="" selected="{{!this.profile.genderId ? 'true' : 'false'}}">Select a gender</option>
+                                    <option value="{{genderEnum.Male}}" selected="{{this.profile.genderId == 197 ? 'true' : 'false'}}">Male</option>
+                                    <option value="{{genderEnum.Female}}" selected="{{this.profile.genderId == 198 ? 'true' : 'false'}}">Female</option>
+                                </select>
                             </div>
 
                         </div>

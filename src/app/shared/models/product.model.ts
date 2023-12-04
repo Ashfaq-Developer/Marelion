@@ -67,7 +67,9 @@ export interface ProductPaginate {
     productName: string
     subTotal: number
     unitPrice: number,
-    productId
+    productId: number,
+    productImage: Blob,
+    links: Link[];
   }
 
   export interface Supplier {
@@ -89,13 +91,18 @@ export interface ProductPaginate {
     hasChildren: any
   }
 
+  export interface Link {
+    key: string
+    value: string
+  }
+
 
   export interface ProductImage {
     id: number
     name: string
     title: string
     productId: number
-    image: string
+    image: Blob
     extension: string
     createdAt: string
     updatedAt: string
