@@ -4,3 +4,14 @@
 .mouse-hover {
     cursor: pointer;
 }
+a:hover{
+    color: #e6af00 !important;
+}
+.category-link.active > a {
+    color: #e6af00 !important;
+}
+
+.tg-widget ul li:hover a,
+.tg-widget ul li a:hover,
+.tg-widget ul li:hover a span,
+.tg-widget ul li:hover a em{ color: #e6af00 !important; }

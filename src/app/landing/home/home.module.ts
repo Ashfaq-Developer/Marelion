@@ -7,6 +7,8 @@ import { SingleProductComponent } from './single-product/single-product.componen
 import { SharedModule } from 'src/app/shared/shared.module';
 import { CategoriesComponent } from './categories/categories.component';
 import { PaymentComponent } from './payment/payment-component.component';
+import { ProductSearchComponent } from './product-search/product-search.component';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 
 
@@ -16,11 +18,13 @@ import { PaymentComponent } from './payment/payment-component.component';
     ProductsComponent,
     SingleProductComponent,
     CategoriesComponent,
-    PaymentComponent
+    PaymentComponent,
+    ProductSearchComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
+    NgxPaginationModule,
     RouterModule.forChild([
       {
         path: '',
@@ -38,6 +42,10 @@ import { PaymentComponent } from './payment/payment-component.component';
       {
         path: 'single-product/:id',
         component: SingleProductComponent
+      },
+      {
+        path: 'search',
+        component: ProductSearchComponent
       },
       {
         path: 'categories',

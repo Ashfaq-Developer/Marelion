@@ -96,7 +96,7 @@ export class LandingHeaderComponent extends Vendor{
     this.loadingStart();
     this.cartProducts = await this.getOrderProducts();
     console.log(this.cartProducts);
-    
+
     this.loadingFinished();
   }
 
@@ -150,9 +150,9 @@ export class LandingHeaderComponent extends Vendor{
   public searchProduct() {
     let value =  jQuery('#product-search-input').val();
     if(value != '') {
-      this.router.navigate(['/products'], {queryParams: {type: 'search', value: value}});
+      this.router.navigate(['/search'], {queryParams: {value: value}});
     } else {
-      this.router.navigate(['/products'], {queryParams: {}});
+      this.alertService.warningMessage(null, "Please enter product name.");
     }
   }
 
@@ -231,7 +231,7 @@ export class LandingHeaderComponent extends Vendor{
         break;
     }
   }
-  
+
   public logout() {
     this.modalRef = this.modalService.open(LogoutConfirmationComponent, {
       backdrop: 'static',

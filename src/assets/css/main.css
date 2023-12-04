@@ -173,7 +173,6 @@ form p span i {
 }
 option { padding: 5px 15px; }
 li {
-	line-height: 28px;
 	list-style: disc inside none;
 }
 ul ul { margin-left: 20px; }
@@ -1131,7 +1130,7 @@ body.tg-comingsoonpage .tg-wrapper{overflow:visible;}
 .tg-navigation > ul > li{
 	float: left;
 	font-size: inherit;
-	line-height: inherit;
+	line-height: 45px;
 }
 .tg-navigation ul li {list-style-type: none;}
 .tg-navigation ul li a {
@@ -1170,7 +1169,7 @@ li.menu-item-has-children > a:before {
 	left: 0;
 	margin: 0;
 	opacity: 0;
-	width: 230px;
+	width: 300px;
 	text-align: left;
 	background: #fff;
 	visibility: hidden;
@@ -1182,7 +1181,6 @@ li.menu-item-has-children > a:before {
 .sub-menu li {
 	width: 100%;
 	float: left;
-	line-height: 30px;
 }
 .sub-menu li + li { border-top: 1px solid #dbdbdb; }
 .sub-menu li.menu-item-has-children > a:before {

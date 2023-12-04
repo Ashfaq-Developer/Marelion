@@ -26,4 +26,5 @@ export interface CategoryPaginate{
     products: Product[];
     _Products: any[];
     _ChildCategories: Category[] | null;
+    noOfProducts: number;
   }
