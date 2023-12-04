@@ -19,11 +19,6 @@
             <div id="tg-twocolumns" class="tg-twocolumns">
                 <div class="col-xs-12 col-sm-8 col-md-8 col-lg-9 pull-right">
                     <div id="tg-content" class="tg-content">
-                        <div *ngIf="isGroup">
-                            <p class="m-0">
-                                <span *ngFor="let category of childCategories"><span href="javascript:;" class="badge bd-dark me-2 px-4 py-3 mouse-hover" (click)="categoryGotoPage(category)">{{category.name}}</span></span>
-                            </p>
-                        </div>
                         <div class="tg-products">
                             <div class="tg-sectionhead pb-0 mb-0">
                                 <h2 [innerHTML]="pageTitle"></h2>
@@ -35,8 +30,20 @@
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
                                     <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
                                 </div>
-                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products">
+                                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products | paginate: {
+                                    itemsPerPage: pageSize,
+                                    currentPage: pageNumber,
+                                    totalItems: totalRecords
+                                }; let i = index">
                                     <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
+                                </div>
+                                <div class="col-12 d-flex justify-content-center">
+                                    <pagination-controls
+                                    previousLabel="Prev"
+                                    nextLabel="Next"
+                                    (pageChange)="onChange($event)"
+                                  >
+                                  </pagination-controls>
                                 </div>
                             </div>
                         </div>
@@ -51,9 +58,9 @@
                             <div class="tg-widgetcontent">
                                 <ul>
                                     <ng-container *ngFor="let category of categories | slice:0:currentSlice">
-                                        <li><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.productsCount}}</em></a></li>
+                                        <li class="category-link {{(category.id == this.params.value) ? 'active' : ''}}"><a href="javascript:void(0);" (click)="categoryGotoPage(category)"><span>{{category.name}}</span><em>{{category.noOfProducts}}</em></a></li>
                                     </ng-container>
-                                    <li *ngIf="currentSlice < categories.length"><a href="javascript:;" (click)="showAll()">Show All</a></li>
+                                    <li class="category-link" *ngIf="currentSlice < categories.length"><a href="javascript:;" (click)="showAll()">Show All</a></li>
                                 </ul>
                             </div>
                         </div>

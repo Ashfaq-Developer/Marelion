@@ -23,6 +23,7 @@ export class SharedService extends BaseAPIClass {
   protected readonly URL_GET_PRODUCTS: string = 'open/products/list';
   protected readonly URL_GET_PRODUCTS_SEARCH: string = 'open/products/search';
   protected readonly URL_GET_CATEGORIES: string  = 'open/categories/list';
+  protected readonly URL_GET_CATEGORIES_HIERACHY: string  = 'open/categories/hierarchy/{id}';
   protected readonly URL_GET_SINGLE_PRODUCT: string  = 'open/product/{id}/view';
   private readonly URL_EMAIL_VERIFICAION: string = 'auth/verify-email';
   private readonly URL_UPDATE_PROFILE: string = 'users/{id}/update';
@@ -83,5 +84,9 @@ export class SharedService extends BaseAPIClass {
        this.wishlist = (this.wishlist == null) ? await this.asyncGetCurrentUserWislist() : this.wishlist;
       //  this.wishlist = (this.wishlist == null) ? [] : this.wishlist;
     return this.wishlist;
+   }
+
+   public async asyncGetCategoryHierarchy(categoryId: number) {
+    return await firstValueFrom(this.getAsync<any>((this.URL_GET_CATEGORIES_HIERACHY.replace('{id}', String(categoryId))), {}, {}, true));
    }
 }

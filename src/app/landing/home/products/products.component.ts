@@ -21,7 +21,7 @@ declare const $: any;
 export class ProductsComponent extends Vendor {
 
   public filter: PaginationFilter = {
-    pageSize: 1000,
+    pageSize: 28,
     pageNumber: 1
   }
   public products: Product[] = [];
@@ -29,8 +29,6 @@ export class ProductsComponent extends Vendor {
   public params: any = {};
   public message: string = 'No Item';
   public categories: Category[] = [];
-  public isGroup = false;
-  public childCategories: Category[] = [];
   public currentSlice = 30;
 
   constructor (
@@ -67,11 +65,9 @@ export class ProductsComponent extends Vendor {
         this.pageTitle = '<span class="pb-0">All</span>Items';
         this.params = {};
       }
-      if(this.params.type != 'group') {
-        this.childCategories = [];
-      }
-      this.getProducts();
+      this.filter.pageNumber = 1;
       this.getCategories();
+      this.getProducts();
     })
 
   }
@@ -97,20 +93,19 @@ export class ProductsComponent extends Vendor {
         filter.categoryId = this.params.value;
         const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
         this.products = response.data;
-      } else if(this.params && this.params.type == 'supplier') {
-        filter.supplierId = this.params.value;
-        const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
-        this.products = response.data;
-      }else if(this.params && this.params.type == 'group') {
-        filter.groupId = this.params.value;
-        const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
-        this.products = response.data;
+        this.pageSize = response.pageSize;
+        this.pageNumber = response.pageNumber;
+        this.totalRecords = response.total;
       } else {
         const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
         this.products = response.data;
+        this.pageSize = response.pageSize;
+        this.pageNumber = response.pageNumber;
+        this.totalRecords = response.total;
       }
       this.loadingFinished();
     } catch (error) {
+      this.loadingFinished();
       console.log('====================================');
       console.log(error);
       console.log('====================================');
@@ -141,15 +136,9 @@ export class ProductsComponent extends Vendor {
   public async getCategories() {
     try {
       this.secondLoadingStart();
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 100,
-        groupId: this.params?.groupId  || 0
-      }
-      const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
+      const response: any = await this.sharedService.asyncGetCategoryHierarchy(this.params.value);
       this.categories = response.data;
       this.secondLoadingFinished();
-      this.getChildCategories();
     } catch (error) {
       this.secondLoadingFinished();
       console.log('====================================');
@@ -158,25 +147,13 @@ export class ProductsComponent extends Vendor {
     }
   }
 
-
-
-
-  private async getChildCategories() {
-    this.isGroup = false;
-    if(this.params.type == 'group') {
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 100,
-        groupId: this.params.value
-      };
-      const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
-      this.childCategories = response.data;
-    }
-    this.isGroup = true;
-  }
-
   public showAll() {
     this.currentSlice = this.categories.length;
+  }
+
+  onChange(event: any) {
+    this.filter.pageNumber = event;
+    this.getProducts();
   }
 
 }

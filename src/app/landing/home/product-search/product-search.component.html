@@ -1,0 +1,47 @@
+<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="tg-innerbannercontent">
+                    <h1>Search Product</h1>
+                    <ol class="tg-breadcrumb">
+                        <li class="tg-active">home</li>
+                        <li class="tg-active">Search</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="tg-sectionspace tg-haslayout pt-5 mt-4">
+    <div class="container">
+        <div class="row">
+            <div id="tg-twocolumns" class="tg-twocolumns">
+                <div class="col-12">
+                    <div id="tg-content" class="tg-content">
+                        <div class="tg-products">
+                            <div class="tg-sectionhead pb-0 mb-0">
+                                <h2 [innerHTML]="pageTitle"></h2>
+                            </div>
+                            <div class="tg-productgrid">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
+                                    <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
+                                    <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
+                                </div>
+                                <div class="col-xs-6 col-sm-6 col-md-3 col-lg-2" *ngFor="let product of products | paginate: {
+                                    itemsPerPage: pageSize,
+                                    currentPage: pageNumber,
+                                    totalItems: totalRecords
+                                }; let i = index">
+                                    <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

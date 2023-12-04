@@ -62,3 +62,25 @@ a, p a, p a:hover, a:hover, a:focus, a:active, .tg-stars span:after, .tg-textbox
   flex-direction: row;
   flex-wrap: wrap;
 }
+
+.ngx-pagination .current {
+	padding: 0.3875rem 0.925rem !important;
+	background: #0c131e !important;
+	border-radius: 4px !important;
+}
+
+.ngx-pagination a, .ngx-pagination button {
+	padding: 0.3875rem 0.925rem !important;
+	border-radius: 4px !important;
+  margin: 0 3px;
+}
+.tg-postbook li {
+  overflow: hidden;
+}
+.tg-postbook li img {
+  transition: 0.25s;
+}
+.tg-postbook:hover img {
+  transition: 0.25s;
+  transform: scale(1.05);
+}
