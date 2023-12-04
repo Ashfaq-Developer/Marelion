@@ -88,7 +88,6 @@ export class CheckoutComponent extends Vendor {
   public async payForOrder(paymentType: string) {
     try {
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
-      console.log('response', response);
       if(response?.link != null){
         window.location.href = response.link;
       }
