@@ -6,7 +6,7 @@ import { AuthenticationService } from 'src/app/landing/authentication/authentica
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
 import { Vendor } from 'src/app/shared/Vendor';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
-import { Product } from 'src/app/shared/models/product.model';
+import { Product } from 'src/app/shared/models/vendor.model';
 import { AlertService } from 'src/app/shared/services/alert.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { VendorService } from 'src/app/shared/services/vendor.service';

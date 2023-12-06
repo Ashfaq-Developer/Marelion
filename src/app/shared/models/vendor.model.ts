@@ -320,6 +320,12 @@ export interface Product {
   loyaltyFactor?: number;
   loyaltyFactorOverwrite?: boolean;
   btnDesign?: any;
+  productName: string;
+  product: Product;
+  quantity: number;
+  productId: number;
+  subTotal: number;
+  total: number;
 }
 
 export interface Checkout {

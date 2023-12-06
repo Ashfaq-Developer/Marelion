@@ -5,8 +5,9 @@ import { AppComponent } from './app.component';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { routes } from './app.routing';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { SharedModule } from './shared/shared.module';
+import { ErrorHandlerInterceptor } from './core/http/error-handler.interceptor';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,14 @@ import { SharedModule } from './shared/shared.module';
     SharedModule,
     RouterModule.forRoot(routes, {scrollPositionRestoration: 'enabled'})
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ErrorHandlerInterceptor,
+      multi: true
+    },
+  ],
+  bootstrap: [AppComponent],
+
 })
 export class AppModule { }

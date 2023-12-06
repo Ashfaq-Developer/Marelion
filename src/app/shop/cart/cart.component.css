@@ -1,6 +1,7 @@
 .product-cart-image {
     width: 100px;
     height: 100px;
+    object-fit: cover;
 }
 
 table > thead > tr > th, table > tbody > tr > th, table > tfoot > tr > th, table > thead > tr > td, table > tbody > tr > td, table > tfoot > tr > td {
@@ -39,9 +40,9 @@ table tr td {
 }
 
 
-@media (max-width: 767.98px) { 
+@media (max-width: 767.98px) {
     .product-cart-image {
-        width: 100px;
+        width: 45px;
         height: 45px;
     }
  }

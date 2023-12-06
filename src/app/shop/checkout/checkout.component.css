@@ -36,3 +36,12 @@
 .cursor-pointer {
     cursor: pointer;
 }
+
+.sub-section-divider {
+    margin: 0;
+    border-top: 1.5px solid #00000029 !important;
+	opacity: 1;
+}
+.font-weight-medium {
+    font-weight: 600 !important;
+}

@@ -112,6 +112,11 @@ export class SingleProductComponent extends Vendor {
   }
 
   public async addToCart(product: Product, event: any) {
+    if(!this.authenticationSercvice.isAuthenticated()) {
+      this.alertService.warningMessage("Login Required", "Login required to add items to your cart");
+      this.router.navigate(['/auth']);
+      return;
+    }
     if(!this.isItemInCart(product.id)) {
       await this.addProductToOrder(product.id, event, true);
     } else {

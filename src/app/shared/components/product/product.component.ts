@@ -37,7 +37,11 @@ export class ProductComponent extends Vendor {
   }
 
   public addToCart(product: Product, event: any) {
-
+    if(!this.authenticationSercvice.isAuthenticated()) {
+      this.alertService.warningMessage("Login Required", "Login required to add items to your cart");
+      this.router.navigate(['/auth']);
+      return;
+    }
     this.onAddToCart.emit({ product, event });
   }
 
@@ -45,7 +49,7 @@ export class ProductComponent extends Vendor {
     this.onDeleteItemFromWishlist.emit(itemId);
   }
 
-  
+
 
 
 }

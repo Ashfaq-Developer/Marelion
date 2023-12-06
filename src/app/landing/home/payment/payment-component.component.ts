@@ -57,8 +57,8 @@ export class PaymentComponent extends Vendor {
   }
 
   private clearOrder() {
-    this.eventService.fireGenericEvent({ name: 'payment-success-reset-order' });
     this.localStorageService.clearItem(this.VENDOR_ORDER);
+    this.eventService.fireGenericEvent({ name: 'payment-success-reset-order' });
   }
 
   public goBack() {

@@ -3,7 +3,6 @@ import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.componen
 import { SharedService } from '../../shared.service';
 import { Group, GroupPaginate } from '../../models/group.model';
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
-import { Product } from '../../models/product.model';
 import { GenericEvent } from '../../models/generic-event.model';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { ActivatedRoute, Params, Router } from '@angular/router';
@@ -17,6 +16,8 @@ import { AlertService } from '../../services/alert.service';
 import { Response } from '../../models/response';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LogoutConfirmationComponent } from 'src/app/shop/logout-confirmation/logout-confirmation.component';
+import { Product } from '../../models/vendor.model';
+import { Profile } from '../../models/user.modal';
 declare const jQuery: any;
 declare const $: any;
 
@@ -33,7 +34,7 @@ export class LandingHeaderComponent extends Vendor{
   public modalRef: NgbModalRef;
   public isHovered = false;
   public isFeeatuerLoading = false;
-  public profile: any = null;
+  public profile: Profile = null;
   public isLogedIn = false;
   @Output() onAddToCart = new EventEmitter();
   public isLoogedIn = true;
@@ -45,7 +46,6 @@ export class LandingHeaderComponent extends Vendor{
     protected override router: Router,
     private activatedRoute: ActivatedRoute,
     protected override authenticationService: AuthenticationService,
-    private applicationDataSerivce: ApplicationDataService,
     protected applicationEventService: ApplicationEventService,
     protected override vendorService: VendorService,
     protected override alertService: AlertService,
@@ -65,7 +65,6 @@ export class LandingHeaderComponent extends Vendor{
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
     this.getProfile();
     this.getFeatureGroups();
-    this.getCurrentUser();
     this.getGroups();
     this.getCart();
     this.loadWhishlist();
@@ -95,8 +94,6 @@ export class LandingHeaderComponent extends Vendor{
   private async getCart() {
     this.loadingStart();
     this.cartProducts = await this.getOrderProducts();
-    console.log(this.cartProducts);
-
     this.loadingFinished();
   }
 
@@ -105,9 +102,16 @@ export class LandingHeaderComponent extends Vendor{
       case 'product-added-to-cart':
         this.loadOrder();
         this.getCart();
-        this.loadWhishlist(true);
         break;
 
+      case 'payment-success-reset-order':
+        this.loadOrder();
+        this.getCart();
+        break;
+
+      case 'wishlist-update':
+        this.loadWhishlist(true);
+        break;
       default:
         break;
     }
@@ -171,12 +175,6 @@ export class LandingHeaderComponent extends Vendor{
       this.router.navigate(['/auth'], {queryParams: {message: 'Please log in to proceed to checkout.', type: 'alert'}});
     } else {
       this.router.navigate(['/shop/checkout']);
-    }
-  }
-
-  private async getCurrentUser() {
-    if(this.authenticationService.isAuthenticated()) {
-      this.currentUser = await this.applicationDataSerivce.getUser();
     }
   }
 

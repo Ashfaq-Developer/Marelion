@@ -26,7 +26,7 @@ export class SharedService extends BaseAPIClass {
   protected readonly URL_GET_CATEGORIES_HIERACHY: string  = 'open/categories/hierarchy/{id}';
   protected readonly URL_GET_SINGLE_PRODUCT: string  = 'open/product/{id}/view';
   private readonly URL_EMAIL_VERIFICAION: string = 'auth/verify-email';
-  private readonly URL_UPDATE_PROFILE: string = 'users/{id}/update';
+  private readonly URL_UPDATE_PROFILE: string = 'update-customer-user/{id}';
   private readonly URL_GET_CURRENT_USER_WISHLIST: string = 'wishlist/list-by-user';
   private readonly URL_ADD_PRODUCT_IN_WISHLIST: string = 'wishlist/create';
   private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';

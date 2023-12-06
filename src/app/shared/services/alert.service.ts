@@ -35,14 +35,14 @@ export class AlertService {
 
     public warningMessage(title: string = '', message: string, linkText: string = null, redirectLink: string = null) {
         let icon: SweetAlertIcon = 'warning';
-        let timer: number = 4000;
+        let timer: number = 3000;
         return Swal.fire({
             title,
             text: message,
             icon,
-            // timer,
+            timer,
             showConfirmButton: false,
-            footer: `<a href="${redirectLink}">${linkText}</a>`
+            footer: linkText!=null ? `<a href="${redirectLink}">${linkText}</a>` : null
           });
     }
 }

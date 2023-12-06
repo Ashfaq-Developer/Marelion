@@ -1,11 +1,22 @@
-<div class="modal-header p-4">
-	<h4 class="modal-title">Create Address</h4>
-	<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="close()"></button>
+<div class="header">
+	<h4 class="title m-0">Create Address</h4>
+	<span class="cross-icon" (click)="close()"><i class="fa-solid fa-times"></i></span>
 </div>
-<div class="modal-body p-4">
+<div class="modal-body">
 	<form class="row " [formGroup]="addressForm" *ngIf="ready">
 		<div class="col-md-12">
-			<div class="mb-4">
+			<div class="d-flex flex-wrap align-items-center">
+				<label for="lastName" class="form-label me-3">Select a label for effective delivery:</label>
+				<button class="tg-btn selection-order py-2  me-2 {{selectedAddressName == 'home' ? 'bg-dark text-white': 'bg-white text-dark'}}"  (click)="changeAddressName('home')">
+					<i class="fa-solid fa-house"></i> Home
+				</button>
+				<button class="tg-btn selection-order py-2 {{selectedAddressName == 'office' ? 'bg-dark text-white': 'bg-white text-dark'}}" (click)="changeAddressName('office')">
+					<i class="fa-solid fa-building"></i> Office
+				</button>
+			</div>
+		</div>
+		<div class="col-md-12">
+			<div class="mb-3">
 				<label for="lastName" class="form-label">Address</label>
 				<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['street']">
 				  <input type="text" class="form-control" id="street" formControlName="street">
@@ -13,21 +24,7 @@
 			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-4">
-				<label for="name" class="form-label">Moble Number</label>
-			<app-form-error-wrapper [controlName]="'Number'" [control]="addressForm.controls['number']">
-			<input type="text" class="form-control" id="number" formControlName="number">
-			</app-form-error-wrapper>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<label for="lastName" class="form-label">Landmark (Optional)</label>
-			<app-form-error-wrapper [controlName]="'Landmark'" [control]="addressForm.controls['flat']">
-			  <input type="text" class="form-control" id="landmark" formControlName="flat">
-		    </app-form-error-wrapper>
-		</div>
-		<div class="col-md-6">
-			<div class="mb-4">
+			<div class="mb-3">
 				<label for="building" class="form-label">Province</label>
 				<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['building']">
 				<input type="text" class="form-control" id="building" formControlName="building">
@@ -35,7 +32,7 @@
 			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-4">
+			<div class="mb-3">
 				<label for="name" class="form-label">City</label>
 				<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
 				<input type="text" class="form-control" id="city" formControlName="city">
@@ -43,7 +40,7 @@
 			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-4">
+			<div class="mb-3">
 				<label for="name" class="form-label">Area</label>
 				<app-form-error-wrapper [controlName]="'Area'" [control]="addressForm.controls['area']">
 				<input type="text" class="form-control" id="area" formControlName="area">
@@ -51,7 +48,7 @@
 			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-4">
+			<div class="mb-3">
 				<label for="name" class="form-label">Post Code</label>
 				<app-form-error-wrapper [controlName]="'Post Code'" [control]="addressForm.controls['postCode']">
 				<input type="text" class="form-control" id="postCode" formControlName="postCode">
@@ -59,29 +56,13 @@
 			</div>
 		</div>
 		<div class="col-md-6">
-			<div class="mb-4">
+			<div class="mb-3">
 				<label for="name" class="form-label">Country</label>
 				<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
 				<select class="form-control"  id="country" formControlName="country">
 					<option *ngFor="let country of countries" value="{{country.code}}">{{country.name}}</option>
 				  </select>
 				</app-form-error-wrapper>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<label for="lastName" class="form-label">Select a label for effective delivery:</label>
-			<div class="row">
-				<div class="col-6">
-					<button class="tg-btn py-2 {{selectedAddressName == 'home' ? 'bg-dark text-white': 'bg-white text-dark'}}"  (click)="changeAddressName('home')">
-						<i class="fa-solid fa-house"></i> Home
-					</button>
-				</div>
-
-				<div class="col-6">
-					<button class="tg-btn py-2 {{selectedAddressName == 'office' ? 'bg-dark text-white': 'bg-white text-dark'}}" (click)="changeAddressName('office')">
-						<i class="fa-solid fa-building"></i> Office
-					</button>
-				</div>
 			</div>
 		</div>
 		<div class="col-md-6">
@@ -94,7 +75,7 @@
 		</div>
 	</form>
 </div>
-<div class="modal-footer p-4">
+<div class="modal-footer">
 	<button type="button" class="tg-btn bg-danger" (click)="close()">Close</button>
 	<button type="button" class="tg-btn" [disabled]="!this.addressForm.valid || httpProcess" (click)="saveChanges()">Save changes</button>
 </div>

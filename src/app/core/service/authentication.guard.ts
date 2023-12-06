@@ -13,7 +13,7 @@ export class AuthenticationGuard implements CanActivate {
     if (this.authenticationService.isAuthenticated()) {
       return true;
     }
-    this.router.navigate(['/auth'], {
+    this.router.navigate(['/home'], {
       replaceUrl: true
     });
     return false;

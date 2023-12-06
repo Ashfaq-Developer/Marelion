@@ -1,13 +1,20 @@
-<router-outlet></router-outlet>
+<router-outlet *ngIf="!loading"></router-outlet>
 
 <div id="g_id_onload"
     data-client_id="975565770186-g624ilbipovq4lsnfa52v5u4h9tu54tt.apps.googleusercontent.com"
     data-context="signin"
     data-ux_mode="popup"
     data-auto_select="true"
-    data-itp_support="true">
+    data-itp_support="true" *ngIf="isShowGoogleLogin && !loading">
 </div>
 
 <div class="mega-loading" *ngIf="megaLoading">
     <h1 class="text-white">Please Wait....</h1>
+</div>
+<div class="mega-loading" *ngIf="megaLoading">
+    <h1 class="text-white">Please Wait....</h1>
+</div>
+
+<div *ngIf="loading" class="app-loading">
+    <h2>Loading...</h2>
 </div>

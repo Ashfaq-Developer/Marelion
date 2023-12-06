@@ -14,6 +14,7 @@ import { GenericEvent } from './shared/models/generic-event.model';
 })
 export class AppComponent extends AbstractBaseComponent{
   public megaLoading = false;
+  public isShowGoogleLogin = false;
 
   constructor (
     private applicationDataService: ApplicationDataService,
@@ -27,13 +28,17 @@ export class AppComponent extends AbstractBaseComponent{
 
   ngOnInit() {
     this.applicationEvent.genericEvent.subscribe(this.handleEvent.bind(this));
+    this.getApplicationData();
     this.socailAuthService.initGoogleAuthPrompt();
   }
 
   private async getApplicationData() {
     if(this.authneticationService.isAuthenticated()) {
-      await this.applicationDataService.fetchAppDataAsync();
+      this.isShowGoogleLogin = true;
     }
+    this.loadingStart();
+    await this.applicationDataService.fetchAppDataAsync();
+    this.loadingFinished();
   }
 
   private handleEvent(event: GenericEvent) {

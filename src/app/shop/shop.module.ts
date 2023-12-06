@@ -11,9 +11,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { WishlistComponent } from './wishlist/wishlist.component';
 import { LogoutConfirmationComponent } from './logout-confirmation/logout-confirmation.component';
 import { AddressesComponent } from './addresses/addresses.component';
-import { CreateAddressesComponent } from './create-addresses/create-addresses.component';
 import { ProfileComponent } from '../landing/authentication/profile/profile.component';
-import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
 
 
 
@@ -24,7 +22,6 @@ import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
     CreateUpdateAddressComponent,
     WishlistComponent,
     LogoutConfirmationComponent,
-    CreateAddressesComponent,
     AddressesComponent
   ],
   imports: [
@@ -45,19 +42,23 @@ import { MyOrdersComponent } from './orders/my-orders/my-orders.component';
       },
       {
         path: 'wishlist',
-        component: WishlistComponent
+        component: WishlistComponent,
+        canActivate: [AuthenticationGuard]
       },
       {
         path: 'my-addresses',
-        component: AddressesComponent
+        component: AddressesComponent,
+        canActivate: [AuthenticationGuard]
       },
       {
         path: 'profile',
-        component: ProfileComponent
+        component: ProfileComponent,
+        canActivate: [AuthenticationGuard]
       },
       {
         path: "my-orders",
-        loadChildren: ()=>import('./orders/orders.module').then(m=>m.OrdersModule)
+        loadChildren: ()=>import('./orders/orders.module').then(m=>m.OrdersModule),
+        canActivate: [AuthenticationGuard]
       }
     ])
   ],

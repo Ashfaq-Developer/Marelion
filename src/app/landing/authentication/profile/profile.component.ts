@@ -12,6 +12,7 @@ import { AlertService } from 'src/app/shared/services/alert.service';
 import { AuthenticationService } from '../authentication.service';
 import { Gender } from 'src/app/shared/models/authentication.model';
 import { SocialAuthService } from '../social-auth.service';
+import { Profile } from 'src/app/shared/models/user.modal';
 
 @Component({
   selector: 'app-profile',
@@ -19,7 +20,7 @@ import { SocialAuthService } from '../social-auth.service';
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent extends Vendor {
-  public profile: any = null;
+  public profile: Profile = null;
   public profileForm: FormGroup;
   public isChangesUpdated: boolean = false;
   public genderEnum = Gender;
@@ -68,12 +69,12 @@ export class ProfileComponent extends Vendor {
   private initForm() {
     this.profileForm = this.formBuilder.group({
       id: [this.profile.id, []],
-      FirstName: [this.profile.firstName, [Validators.required]],
-      LastName: [this.profile.lastName, [Validators.required]],
-      Email: [this.profile.email, [Validators.required]],
-      Mobile: [this.profile.mobile, []],
-      Birthday: [this.profile.Birthday, []],
-      genderId: [this.profile.genderId?this.profile.genderId:'', []],
+      FirstName: [this.profile.customerDetails.firstName, [Validators.required]],
+      LastName: [this.profile.customerDetails.lastName, [Validators.required]],
+      Email: [this.profile.customerDetails.email, [Validators.required]],
+      Mobile: [this.profile.customerDetails.mobile, []],
+      Birthday: [this.profile.customerDetails.birthday ? this.profile.customerDetails.birthday.split('T')[0]: '', []],
+      genderId: [this.profile.customerDetails.genderId, []],
 
     });
     this.ready = true;

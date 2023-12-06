@@ -8,10 +8,10 @@ import {
 } from '@angular/common/http';
 import { catchError, Observable } from 'rxjs';
 import { Router } from '@angular/router';
-import { ApplicationEventService } from 'src/app/shared/services/application-event.service';
-import { ErrorMessageService } from 'src/app/shared/services/error-message.service';
 import { environment } from '@env/environment';
-import { AuthenticationService } from 'src/app/authentication/authentication.service';
+import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
+import { ErrorMessageService } from '../service/error-message.service';
+import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 
 @Injectable()
 export class ErrorHandlerInterceptor implements HttpInterceptor {
@@ -22,7 +22,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
     private router: Router,
     private applicationEvent: ApplicationEventService,
     private errorMessageService: ErrorMessageService,
-    private authService: AuthenticationService
+    private authService: AuthenticationService,
   ) { }
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
@@ -46,14 +46,14 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
       case 415:
         this.errorMessageService.clear();
         let payloadError = errorResponse.error.title;
-        this.errorMessageService.requestPayloadErrors(payloadError, 'Payload Error', response.url);
+        // this.errorMessageService.requestPayloadErrors(payloadError, 'Payload Error', response.url);
         this.applicationEvent.fireGenericEvent({ name: 'request-data-error' });
         break;
       case 422:
         const validationErrors = errorResponse.error.errors || errorResponse.error.message;
         if (validationErrors !== null) {
           this.errorMessageService.clear();
-          this.errorMessageService.setValidationErrors(validationErrors, 'Validation', response.url);
+          // this.errorMessageService.setValidationErrors(validationErrors, 'Validation', response.url);
           this.applicationEvent.fireGenericEvent({ name: 'validation' });
         }
         break;
@@ -61,6 +61,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
       case 500:
         const serveError = errorResponse.error.errors || errorResponse.error.message;
         this.errorMessageService.clear();
+
         this.errorMessageService.setErrorList(serveError, 'Server', response.url);
         this.applicationEvent.fireGenericEvent({ name: 'internal-server' });
         break;

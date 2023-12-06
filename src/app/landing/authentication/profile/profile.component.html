@@ -46,23 +46,23 @@
                             <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label class="form-label">Mobile</label>
-                                    <input type="number" class="form-control rounded-0" id="Mobile" placeholder="Mobile" formControlName="Mobile">
+                                    <input type="tel" class="form-control rounded-0" id="Mobile" placeholder="Mobile" formControlName="Mobile">
                                   </div>
                             </div>
 
                             <div class="col-lg-4 col-md-12 col-sm-12">
                                 <div class="mb-2">
                                     <label class="form-label">Birthday</label>
-                                    <input type="date" class="form-control rounded-0" id="Birthday" placeholder="Birthday" formControlName="Birthday">
+                                    <input type="date" class="form-control rounded-0" id="Birthday" value="{{this.profile.customerDetails.birthday}}" placeholder="Birthday" formControlName="Birthday">
                                   </div>
                             </div>
 
                             <div class="col-lg-4 col-md-12 col-sm-12">
                                 <label class="form-label">Gendar</label>
                                 <select class="form-select custom-selector form-select-lg" formControlName="genderId">
-                                    <option value="" selected="{{!this.profile.genderId ? 'true' : 'false'}}">Select a gender</option>
-                                    <option value="{{genderEnum.Male}}" selected="{{this.profile.genderId == 197 ? 'true' : 'false'}}">Male</option>
-                                    <option value="{{genderEnum.Female}}" selected="{{this.profile.genderId == 198 ? 'true' : 'false'}}">Female</option>
+                                    <option value="">Select a gender</option>
+                                    <option value="{{genderEnum.Male}}" selected>Male</option>
+                                    <option value="{{genderEnum.Female}}" selected>Female</option>
                                 </select>
                             </div>
 

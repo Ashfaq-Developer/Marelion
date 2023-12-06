@@ -32,7 +32,7 @@
                             <div class="dropdown tg-themedropdown login-tab tg-currencydropdown" *ngIf="isLogedIn">
                                 <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown d-flex align-items-center g-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <i class="fa fa-user text-secondary me-1"></i>
-                                    <span class="login-user">{{ ' ' +currentUser?.firstName+' '+currentUser?.lastName }}</span>
+                                    <span class="login-user">{{ ' ' +profile?.customerDetails?.firstName+' '+profile?.customerDetails?.lastName }}</span>
                                 </a>
 								<ul class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-currenty">
 									<li [routerLink]="['/shop/profile']">
@@ -136,14 +136,14 @@
                                     </div>
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts | slice:0:5">
                                         <div class="tg-minicarproduct">
-                                            <figure *ngIf="product.productImages">
+                                            <figure *ngIf="product.product.productImages">
                                                 <img class="cart-product"
-                                                    [src]="'data:image/jpeg;base64,'+product.productImages[0].image"
-                                                    *ngIf="product.productImages.length > 0" alt="image description">
+                                                    [src]="'data:image/jpeg;base64,'+product.product.productImages[0].image"
+                                                    *ngIf="product.product.productImages.length > 0" alt="image description">
                                                 <img src="https://placehold.co/70x70"
-                                                    *ngIf="product.productImages.length == 0" alt="image description">
+                                                    *ngIf="product.product.productImages.length == 0" alt="image description">
                                             </figure>
-                                            <figure *ngIf="!product.productImages">
+                                            <figure *ngIf="!product.product.productImages">
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">

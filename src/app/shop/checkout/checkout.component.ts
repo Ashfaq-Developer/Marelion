@@ -1,15 +1,16 @@
 import { Component } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { Product } from 'src/app/shared/models/product.model';
 import { CreateUpdateAddressComponent } from '../create-update-address/create-update-address.component';
 import { Vendor } from 'src/app/shared/Vendor';
 import { Router } from '@angular/router';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
-import { CustomerAddress } from 'src/app/shared/models/vendor.model';
+import { CustomerAddress, Product } from 'src/app/shared/models/vendor.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { AlertService } from 'src/app/shared/services/alert.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
+import { ApplicationDataService } from 'src/app/core/service/application-data.service';
+import { Profile } from 'src/app/shared/models/user.modal';
 
 @Component({
   selector: 'app-checkout',
@@ -21,7 +22,7 @@ export class CheckoutComponent extends Vendor {
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
-  public customer;
+  public profile: Profile = null;
   public addressList: CustomerAddress[];
   public defaultAddress: CustomerAddress = null;
 
@@ -34,20 +35,23 @@ export class CheckoutComponent extends Vendor {
     protected applicationEventService: ApplicationEventService,
     protected override sharedService: SharedService,
     protected override alertService: AlertService,
-    protected authenticationSercvice: AuthenticationService
+    protected authenticationSercvice: AuthenticationService,
+    private applicationData: ApplicationDataService
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationSercvice);
 
   }
 
   ngOnInit() {
+    this.getCart();
     this.getCustomerWithAddress();
   }
 
   public showAddressModal(address: CustomerAddress = null) {
     this.modalRef = this.modalService.open(CreateUpdateAddressComponent, {
-      // backdrop: 'static'
-      size: 'lg'
+      backdrop: 'static',
+      size: 'lg',
+      keyboard: false
     });
     this.modalRef.componentInstance.setData(address, this.currentOrder.customer.id);
     this.modalRef.componentInstance.emitData.subscribe((event: any) => {
@@ -66,12 +70,9 @@ export class CheckoutComponent extends Vendor {
   public async getCustomerWithAddress() {
     try {
       this.loadingStart();
-      if (this.currentOrder == null) {
-        this.loadOrder();
-      }
-      const response = await this.vendorService.getCustomerWithAddressAsync(this.currentOrder.customer.id);
-      this.customer = response.data[0];
-      this.addressList = this.customer.addresses;
+      this.profile = await this.applicationData.getUser();
+      const response = await this.vendorService.getCustomerWithAddressAsync(this.profile.customerDetails.id);
+      this.addressList = response.data[0].addresses;
       if (this.addressList != null) {
         this.defaultAddress = this.addressList.find(address => address.isDefaultAddress == true);
       }
@@ -87,12 +88,24 @@ export class CheckoutComponent extends Vendor {
 
   public async payForOrder(paymentType: string) {
     try {
+      this.httpProcessStart();
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
       if(response?.link != null){
         window.location.href = response.link;
       }
+      this.httpProcessEnd();
     } catch (error) {
-
+      this.httpProcessEnd();
     }
+  }
+
+  private async getCart() {
+    this.loadingStart();
+    this.cartProducts = await this.getOrderProducts();
+    if(this.cartProducts.length == 0) {
+      this.alertService.warningMessage("Cart is Empty", null, null);
+      this.router.navigate(['/home']);
+    }
+    this.loadingFinished();
   }
 }
