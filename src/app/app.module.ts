@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
@@ -8,6 +8,7 @@ import { routes } from './app.routing';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { SharedModule } from './shared/shared.module';
 import { ErrorHandlerInterceptor } from './core/http/error-handler.interceptor';
+import { GlobalErrorHandler } from './core/http/globalErrorHandler';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { ErrorHandlerInterceptor } from './core/http/error-handler.interceptor';
       useClass: ErrorHandlerInterceptor,
       multi: true
     },
+    {provide: ErrorHandler, useClass: GlobalErrorHandler}
   ],
   bootstrap: [AppComponent],
 
