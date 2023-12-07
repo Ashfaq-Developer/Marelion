@@ -53,7 +53,7 @@ export class CheckoutComponent extends Vendor {
       size: 'lg',
       keyboard: false
     });
-    this.modalRef.componentInstance.setData(address, this.currentOrder.customer.id);
+    this.modalRef.componentInstance.setData(address, this.profile.customerDetails.id);
     this.modalRef.componentInstance.emitData.subscribe((event: any) => {
       switch (event.name) {
         case 'close':

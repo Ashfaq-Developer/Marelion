@@ -50,7 +50,6 @@ export class AddressesComponent extends Vendor{
       backdrop: 'static',
       keyboard: false,
       size: 'lg',
-      fullscreen: 'md',
     });
     this.modalRef.componentInstance.setData(address, this.profile.customerDetails.id);
     this.modalRef.componentInstance.emitData.subscribe((event: any) => {
