@@ -68,7 +68,7 @@ export class ProfileComponent extends Vendor {
 
   private initForm() {
     this.profileForm = this.formBuilder.group({
-      id: [this.profile.customerDetails.id, []],
+      id: [this.profile.id, []],
       FirstName: [this.profile.customerDetails.firstName, [Validators.required]],
       LastName: [this.profile.customerDetails.lastName, [Validators.required]],
       Email: [this.profile.customerDetails.email, [Validators.required]],

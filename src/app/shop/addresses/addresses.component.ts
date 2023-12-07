@@ -52,7 +52,7 @@ export class AddressesComponent extends Vendor{
       size: 'lg',
       fullscreen: 'md',
     });
-    this.modalRef.componentInstance.setData(address);
+    this.modalRef.componentInstance.setData(address, this.profile.customerDetails.id);
     this.modalRef.componentInstance.emitData.subscribe((event: any) => {
       switch(event.name) {
         case 'close':
