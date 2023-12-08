@@ -22,27 +22,37 @@
                         <table class="table">
                             <thead class="table-dark">
                                 <tr class="header">
-                                    <th>Order #</th>
+                                    <th class="text-start">Order #</th>
                                     <th>Date</th>
                                     <th>Status</th>
                                     <th>Total</th>
                                     <th class="manage">Payment Method</th>
+                                    <th class="text-end">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                <tr>
+                                    <td colspan="6" *ngIf="loading">
+                                        <h3 class="text-center text-muted">Loading...</h3>
+                                    </td>
+                                </tr>
                                 <tr *ngFor="let order of recentOrders" class="order-list">
-                                    <th><span>#</span>{{order?.orderNo}}</th>
-                                    <th>{{order?.invoiceDate | date: 'short'}}</th>
-                                    <th><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></th>
-                                    <th><span>{{order?.total | currency: "EUR" : "symbol"}}</span></th>
-                                    <th class="manage">{{order?.mode}}</th>
+                                    <td class="text-start"><span>#</span>{{order?.orderNo}}</td>
+                                    <td>{{order?.invoiceDate | date: 'short'}}</td>
+                                    <td><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></td>
+                                    <td><span>{{order?.total | currency: "EUR" : "symbol"}}</span></td>
+                                    <td class="manage">{{order?.mode}}</td>
+                                    <td class="text-end d-flex justify-content-end">
+                                        <button href="javascript:;" class="small-buttons me-2" [disabled]="httpProcess" (click)="downloadInvoice(order.invoice.id)"><i class="fa-solid fa-cloud-arrow-down"></i></button>
+                                        <button href="javascript:;" class="small-buttons" [disabled]="httpProcess" (click)="viewInvoice(order.invoice.id)"><i class="fa-solid fa-eye"></i></button>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
-                    <p class="message" *ngIf="!recentOrders?.length && !httpProcess">No Order yet</p>
+                    <p class="message" *ngIf="!recentOrders?.length && !loading">No Order yet</p>
                 </div>
             </div>
         </div>
-    </main> 
+    </main>
 </section>

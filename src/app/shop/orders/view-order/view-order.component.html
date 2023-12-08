@@ -1,0 +1,17 @@
+
+<div id="sign-in-dialog" class="zoom-anim-dialog">
+    <div class="modal_header header">
+        <h3>View Order</h3>
+        <span class="cross-icon" (click)="close()"><i class="fa-solid fa-times"></i></span>
+    </div>
+    <div>
+        <div>
+            <div class="pt-10" *ngIf="loading">
+
+            </div>
+            <div *ngIf="!loading">
+                <iframe [srcdoc]="transform(invoiceHTML, 'html')" frameborder="0" style="min-height: 600px; padding: 15px;"></iframe>
+            </div>
+        </div>
+    </div>
+</div>

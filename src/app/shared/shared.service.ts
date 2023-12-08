@@ -43,6 +43,11 @@ export class SharedService extends BaseAPIClass {
     return await firstValueFrom(this.getAsync<GroupPaginate>(this.URL_GET_GROUPS, {}, {}, true));
    }
 
+   public getAuthHeaders() {
+    return this.getAuthHeadersAsync(false);
+  }
+
+
    public async getProductsAsync(filter: PaginationFilter) {
     return await firstValueFrom(this.getAsync<ProductPaginate>(this.URL_GET_PRODUCTS, filter, {}, true));
    }

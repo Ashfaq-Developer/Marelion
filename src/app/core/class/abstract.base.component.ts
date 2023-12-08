@@ -26,7 +26,7 @@ export abstract class AbstractBaseComponent implements OnDestroy {
     protected readonly taxPercentage: number = 19;
 
     constructor(
-        public sanitizer?: DomSanitizer
+        protected sanitizer?: DomSanitizer
     ) {
 
     }
