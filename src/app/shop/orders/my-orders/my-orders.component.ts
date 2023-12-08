@@ -16,6 +16,7 @@ import { environment } from '@env/environment';
 import { InvoiceDownloadOptions } from 'src/app/shared/models/orders.modal';
 import { HttpClient } from '@angular/common/http';
 import { ViewOrderComponent } from '../view-order/view-order.component';
+import { Profile } from 'src/app/shared/models/user.modal';
 
 @Component({
   selector: 'app-my-orders',
@@ -46,16 +47,15 @@ export class MyOrdersComponent extends Vendor{
   }
 
   ngOnInit(){
-    this.getCustomerDetails();
     this.getRecentOrders();
   }
 
   public async getRecentOrders() {
     this.loadingStart();
     try {
-      const user = await this.applicationDataService.getUser();
+      const user: Profile = await this.applicationDataService.getUser();
       if (user != null) {
-        const customer: Customer = await this.applicationDataService.getCustomerProfile(user.id);
+        const customer: Customer = await this.applicationDataService.getCustomerProfile(user.customerDetails.id);
         if (customer == null) {
           this.httpProcessEnd();
           return
@@ -70,17 +70,6 @@ export class MyOrdersComponent extends Vendor{
       this.loadingFinished();
     } catch (error) {
       this.loadingFinished();
-    }
-  }
-
-  private async getCustomerDetails() {
-    try {
-      this.loadingCustomer = true;
-      let userId = (await this.applicationDataService.getUser()).id;
-      this.customer = await this.applicationDataService.getCustomerProfile(userId);
-      this.loadingCustomer = false;
-    } catch (error) {
-      this.loadingCustomer = false;
     }
   }
 
