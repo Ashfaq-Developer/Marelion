@@ -55,12 +55,7 @@ export class MyOrdersComponent extends Vendor{
     try {
       const user: Profile = await this.applicationDataService.getUser();
       if (user != null) {
-        const customer: Customer = await this.applicationDataService.getCustomerProfile(user.customerDetails.id);
-        if (customer == null) {
-          this.httpProcessEnd();
-          return
-        }
-        const response: any = await this.orderService.getRecentOrdersByCustomerId(customer.id);
+        const response: any = await this.orderService.getRecentOrdersByCustomerId(user.customerDetails.id);
         if (response?.orders != null && response?.orders?.length > 0) {
           this.recentOrders = response.orders;
         } else {
