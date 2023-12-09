@@ -13,11 +13,17 @@
         </div>
     </div>
 </div>
-    <div class="container">
+
+<div class="container">
         <div class="row">
+            
             <!-- <div class="col-sm-12 col-md-2 col-lg-3"></div> -->
             <div class="col-sm-12 col-md-12 col-lg-12"  *ngIf="ready">
+                
                 <div class="profile my-5 ">
+                    <div class="go-back-btn" style="margin-bottom: -30px;" (click)="goBack()">
+                        <a href="javascript:;"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
+                    </div>
                     <form class="my-5" [formGroup]="profileForm">
                         <h2 class="fw-bold mt-5 ">Manage Profile</h2>
                         <div class="alert alert-success" role="alert" *ngIf="isChangesUpdated">Profile update successfully</div>

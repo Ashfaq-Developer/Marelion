@@ -27,6 +27,9 @@
                                     <h2 class="text-center text-muted">Loading...</h2>
                                 </div>
                             </div>
+                            <div class="go-back-btn" style="margin-bottom: 10px;">
+                                <a href="javascript:;" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
+                            </div>
                             <div class="row" *ngIf="!loading && product">
                                 <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
                                     <div class="tg-postbook">
@@ -89,7 +92,6 @@
                                                     </a>
                                                 </div>
                                             </div>
-                                            <a class="tg-btn tg-active tg-btn-lg bg-danger" href="javascript:;" (click)="goBack()">Go Back</a>
                                         </div>
                                         <button class="wishlist-button" (click)="addProductToWishlist(product.id, $event)"><i class="fa fa-heart {{inWishlist(product.id) ? 'text-danger' : ''}}"></i></button>
                                     </div>

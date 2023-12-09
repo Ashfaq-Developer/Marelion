@@ -110,6 +110,8 @@ export class MyOrdersComponent extends Vendor{
       }
     })
   }
-
+  public goBack() {
+    history.back();
+  }
 
 }
