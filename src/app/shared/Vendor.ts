@@ -1,6 +1,6 @@
 import { Router } from "@angular/router";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { Order, OrderProduct, OrderResponse, Product } from "./models/vendor.model";
+import { Order, OrderProduct, OrderResponse } from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -10,6 +10,7 @@ import { AuthenticationService } from "../landing/authentication/authentication.
 import { Category } from "./models/catgory.model";
 import { Group } from "./models/group.model";
 import { DomSanitizer } from "@angular/platform-browser";
+import { environment } from "@env/environment";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
@@ -307,6 +308,15 @@ export class Vendor extends AbstractBaseComponent {
 
   public gotToGroup(group: Group) {
     this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
+  }
+
+  public getPorductImage(media: any) {
+    let thumbnail: any = "https://placehold.co/375x465";
+    if (media != null && media.links.length) {
+      thumbnail = media.links[0];
+      return `${environment.server}www/public/storage/files/${thumbnail.uuid}.${thumbnail.extension}`;
+    }
+    return thumbnail;
   }
 
 }

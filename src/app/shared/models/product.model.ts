@@ -70,6 +70,7 @@ export interface ProductPaginate {
     productId: number,
     productImage: Blob,
     links: Link[];
+    media?: any
   }
 
   export interface Supplier {
