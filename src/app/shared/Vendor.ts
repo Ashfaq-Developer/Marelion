@@ -311,10 +311,14 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public getPorductImage(media: any) {
+    // debugger;
     let thumbnail: any = "https://placehold.co/375x465";
-    if (media != null && media.links.length) {
+    if (media != null && media.hasOwnProperty('links')) {
       thumbnail = media.links[0];
       return `${environment.server}www/public/storage/files/${thumbnail.uuid}.${thumbnail.extension}`;
+    } else if(Array.isArray(media) && media.length > 0) {
+      thumbnail = media[0];
+      return `${environment.server}www/public/storage/files/${thumbnail.value}.${thumbnail.key}`;
     }
     return thumbnail;
   }

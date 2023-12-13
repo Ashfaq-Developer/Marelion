@@ -1,9 +1,13 @@
 .wrapper{
-    width: 425px;
+    max-width: 425px;
     background: #fff;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
     padding: 16px;
     border-radius: 7px;
+    position: fixed;
+    bottom: 3%;
+    left: 2%;
+    z-index: 1000000000;
 }
 
 .content .title{
@@ -14,6 +18,7 @@
 
 .content .cross{
     font-size: 22px;
+    cursor: pointer;
 }
 
 .cookie-btn .accept-btn{
@@ -23,6 +28,7 @@
     font-size: 14px;
     padding: 5px 25px;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 .cookie-btn .pre-btn{

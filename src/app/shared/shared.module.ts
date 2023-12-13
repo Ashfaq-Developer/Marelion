@@ -36,7 +36,8 @@ import { CookiesComponent } from './components/cookies/cookies.component';
     LoaderComponent,
     ProductComponent,
     MobileMenuComponent,
-    AutoFocusDirective
+    AutoFocusDirective,
+    CookiesComponent
   ]
 })
 export class SharedModule { }
