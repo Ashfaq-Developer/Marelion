@@ -33,7 +33,7 @@
                                         <section id="main-carousel" class="splide" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel.">
                                             <div class="splide__track">
                                                     <ul class="splide__list light-gallery gallery">
-                                                        <li class="splide__slide" *ngIf="product?.links == null && !product?.links.length">
+                                                        <li class="splide__slide" *ngIf="product?.links == null || !product?.links.length">
                                                             <a href="https://placehold.co/375x530">
                                                                 <img src="https://placehold.co/375x530" alt="" class="main-image">
                                                             </a>
