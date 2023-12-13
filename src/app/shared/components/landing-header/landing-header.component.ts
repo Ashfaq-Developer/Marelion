@@ -93,7 +93,7 @@ export class LandingHeaderComponent extends Vendor{
 
   private async getCart() {
     this.loadingStart();
-    this.cartProducts = await this.getOrderProducts();
+    this.cartProducts = await this.getOrderProducts();    
     this.loadingFinished();
   }
 

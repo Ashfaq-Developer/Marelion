@@ -326,6 +326,7 @@ export interface Product {
   productId: number;
   subTotal: number;
   total: number;
+  links: any[]
 }
 
 export interface Checkout {

@@ -38,12 +38,11 @@
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let orderProduct of getOrderProducts()">
-                                                <td width="100" *ngIf="orderProduct.product.productImages">
-                                                    <img [src]="'data:image/jpeg;base64,'+orderProduct.product.productImages[0].image" *ngIf="orderProduct.product.productImages.length > 0" class="product-cart-image" alt="">
-                                                    <img src="https://placehold.co/375x530" *ngIf="orderProduct.product.productImages.length == 0" class="product-cart-image" alt="">
+                                                <td width="100" *ngIf="orderProduct.product?.links.length">
+                                                    <img [src]="getFileUri(orderProduct.product.links[0].value, orderProduct.product.links[0].key)" class="product-cart-image" alt="">
                                                 </td>
-                                                <td width="100" *ngIf="!orderProduct.product.productImages">
-                                                    <img src="https://placehold.co/375x530" class="product-cart-image" alt="">
+                                                <td width="100" *ngIf="!orderProduct.product?.links.length">
+                                                    <img src="https://placehold.co/150x150" class="product-cart-image" alt="">
                                                 </td>
                                                  <td class="text-left">
 

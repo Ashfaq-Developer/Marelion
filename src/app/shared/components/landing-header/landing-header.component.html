@@ -83,17 +83,12 @@
                                     </div>
                                     <div class="tg-minicartbody" *ngFor="let item of wishlist | slice:0:5">
                                         <div class="tg-minicarproduct pt-4">
-                                            <figure *ngIf="item.product.productImages">
+                                            <figure>
                                                 <img class="cart-product"
-                                                    [src]="'data:image/jpeg;base64,'+item.product?.productImages[0].image"
-                                                    *ngIf="item.product.productImages.length > 0"
+                                                [src]="getPorductImage(item.product?.media)" *ngIf="item.product?.media?.links.length"
+                                                    alt="image  description">
+                                                <img [src]="getFileUri(item.product.links[0].value, item.product.links[0].key)" *ngIf="!item.product?.media?.links.length"
                                                     alt="image description">
-                                                <img src="https://placehold.co/70x70"
-                                                    *ngIf="item.product.productImages.length == 0"
-                                                    alt="image description">
-                                            </figure>
-                                            <figure *ngIf="!item.product.productImages">
-                                                <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="d-flex justify-content-between align-items-baseline">
                                                 <div class="tg-minicarproductdata">
@@ -136,14 +131,11 @@
                                     </div>
                                     <div class="tg-minicartbody" *ngFor="let product of cartProducts | slice:0:5">
                                         <div class="tg-minicarproduct">
-                                            <figure *ngIf="product.product.productImages">
+                                            <figure *ngIf="product.product?.links.length">
                                                 <img class="cart-product"
-                                                    [src]="'data:image/jpeg;base64,'+product.product.productImages[0].image"
-                                                    *ngIf="product.product.productImages.length > 0" alt="image description">
-                                                <img src="https://placehold.co/70x70"
-                                                    *ngIf="product.product.productImages.length == 0" alt="image description">
+                                                    [src]="getFileUri(product.product.links[0].value, product.product?.links[0].key)" alt="image description">
                                             </figure>
-                                            <figure *ngIf="!product.product.productImages">
+                                            <figure *ngIf="product.product?.links == null || !product.product?.links.length">
                                                 <img src="https://placehold.co/70x70" alt="image description">
                                             </figure>
                                             <div class="tg-minicarproductdata">

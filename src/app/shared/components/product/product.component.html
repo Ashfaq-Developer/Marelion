@@ -1,7 +1,7 @@
 <div class="tg-postbook">
     <a href="javascript:;" [routerLink]="['/single-product/'+product.id]">
-            <img class="product-image" [src]="'data:image/jpeg;base64,'+product.productImages[0]?.image" *ngIf="product?.productImages?.length > 0" alt="image description">
-            <img class="product-image" [src]="getPorductImage(product?.media)" alt="image description">
+            <img class="product-image" [src]="getPorductImage(product?.media)" *ngIf="product?.media?.links.length" alt="image description">
+            <img class="product-image" [src]="getFileUri(product.links[0].value, product.links[0].key)" *ngIf="!product?.media?.links.length" alt="image description">
 
     </a>
     <div class="tg-postbookcontent pt-0">

@@ -33,14 +33,9 @@
                                         <section id="main-carousel" class="splide" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel.">
                                             <div class="splide__track">
                                                     <ul class="splide__list light-gallery gallery">
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
+                                                        <li class="splide__slide" *ngIf="product?.links == null && !product?.links.length">
                                                             <a href="https://placehold.co/375x530">
                                                                 <img src="https://placehold.co/375x530" alt="" class="main-image">
-                                                            </a>
-                                                        </li>
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0">
-                                                            <a href="{{blobToImage(product.productImages[0].image)}}">
-                                                                <img src="{{blobToImage(product.productImages[0].image)}}" alt="" class="main-image">
                                                             </a>
                                                         </li>
                                                         <li class="splide__slide" *ngFor="let link of product.links">

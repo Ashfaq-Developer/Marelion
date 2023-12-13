@@ -19,6 +19,10 @@
     width: 50px !important;
 }
 
+.tg-btnstyletwo:hover{
+    font-size: 13px !important;
+}
+
 .wishlist-button {
     position: absolute;
     top: 10px;

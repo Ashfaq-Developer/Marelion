@@ -124,6 +124,10 @@ ul li {
     padding: 0;
 }
 
+.tg-minicarproduct figure img{
+    width: 65px !important;
+}
+
 @media (max-width: 480px) {
     .tg-headervtwo .tg-formsearch fieldset button {
         width: 6rem !important;
