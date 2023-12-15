@@ -1,6 +1,6 @@
 import { Router } from "@angular/router";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { Order, OrderProduct, OrderResponse } from "./models/vendor.model";
+import { MediaLink, Order, OrderProduct, OrderResponse } from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -310,17 +310,19 @@ export class Vendor extends AbstractBaseComponent {
     this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
   }
 
-  public getPorductImage(media: any) {
-    // debugger;
-    let thumbnail: any = "https://placehold.co/375x465";
-    if (media != null && media.hasOwnProperty('links')) {
-      thumbnail = media.links[0];
-      return `${environment.server}www/public/storage/files/${thumbnail.uuid}.${thumbnail.extension}`;
-    } else if(Array.isArray(media) && media.length > 0) {
-      thumbnail = media[0];
-      return `${environment.server}www/public/storage/files/${thumbnail.value}.${thumbnail.key}`;
+  public getProductImage(uuid: string, extension: string) {
+    const url = `${environment.server}www/public/storage/files/${uuid}.${extension}`;
+    return url;
+  }
+
+  public getThumbnail(links: MediaLink[]) {
+    let thumb: MediaLink = null;
+    if(links.length > 0) {
+      thumb = links[0];
+    } else {
+      thumb = { extension: "jpg", uuid: "default", fileName: "placeholder" };
     }
-    return thumbnail;
+    return this.getProductImage(thumb.uuid, thumb.extension);
   }
 
 }

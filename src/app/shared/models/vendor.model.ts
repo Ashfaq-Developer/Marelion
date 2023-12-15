@@ -698,3 +698,10 @@ export const COUNTRIES = [
   { name: "Zambia", code: "ZM" },
   { name: "Zimbabwe", code: "ZW" }
 ];
+
+export interface MediaLink {
+  mediaId?: number
+  extension?: string
+  fileName?: string
+  uuid?: string
+}

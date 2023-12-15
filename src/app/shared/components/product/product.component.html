@@ -1,6 +1,6 @@
 <div class="tg-postbook">
     <a href="javascript:;" [routerLink]="['/single-product/'+product.id]" *ngIf="product">
-            <img class="product-image 1" [src]="getPorductImage(product.media != null ? product.media : product.links)" alt="image description">
+        <img [src]="getThumbnail(product?.media?.links)" alt="image" class="product-image 1">
     </a>
     <div class="tg-postbookcontent pt-0">
         <ul class="tg-bookscategories mt-2 mb-1">

@@ -1,7 +1,5 @@
 import { Routes } from "@angular/router";
 import { LandingWrapperComponent } from "./landing/landing-wrapper/landing-wrapper.component";
-import { ContactComponent } from "./landing/contact/contact.component";
-import { CheckoutComponent } from "./shop/checkout/checkout.component";
 
 export const routes: Routes = [
     {

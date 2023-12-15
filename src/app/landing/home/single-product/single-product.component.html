@@ -37,9 +37,7 @@
                                             <div class="splide__track">
                                                     <ul class="splide__list light-gallery gallery">
                                                         <li class="splide__slide" *ngIf="product?.links == null || !product?.links.length">
-                                                            <a href="https://placehold.co/375x530">
-                                                                <img src="https://placehold.co/375x530" alt="" class="main-image">
-                                                            </a>
+                                                            <img src="{{getProductImage('default', 'jpg')}}" alt="" class="main-image">
                                                         </li>
                                                         <li class="splide__slide" *ngFor="let link of product.links">
                                                             <a href="{{getFileUri(link.value, link.key)}}">
@@ -54,10 +52,7 @@
                                             <div class="splide__track">
                                                     <ul class="splide__list">
                                                         <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
-                                                            <img src="https://placehold.co/375x530" alt="">
-                                                        </li>
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0 ">
-                                                            <img src="{{blobToImage(product.productImages[0].image)}}" alt="">
+                                                            <img src="{{getProductImage('default', 'jpg')}}" alt="" class="main-image">
                                                         </li>
                                                         <li class="splide__slide" *ngFor="let link of product.links">
                                                             <img src="{{getFileUri(link.value, link.key)}}" alt="">
