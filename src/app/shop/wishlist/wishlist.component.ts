@@ -110,4 +110,7 @@ export class WishlistComponent extends Vendor{
     console.log(event);
     this.deleteProductToWishlist(event);
   }
+  public goBack() {
+    history.back();
+  }
 }
