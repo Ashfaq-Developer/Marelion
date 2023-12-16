@@ -35,6 +35,7 @@ export class AppComponent extends AbstractBaseComponent{
   private async getApplicationData() {
     if(this.authneticationService.isAuthenticated()) {
       this.isShowGoogleLogin = true;
+
     }
     this.loadingStart();
     await this.applicationDataService.fetchAppDataAsync();

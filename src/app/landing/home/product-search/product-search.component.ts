@@ -10,6 +10,7 @@ import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
+declare const $: any;
 
 @Component({
   selector: 'app-product-search',
@@ -46,6 +47,7 @@ export class ProductSearchComponent extends Vendor{
       if(params) {
         this.pageTitle = '<span class="pb-0">Search</span>'+params.value;
         this.params = params;
+        this.setSearchInputValue();
       }
       this.filter.pageNumber = 1;
       this.getProducts();
@@ -60,7 +62,8 @@ export class ProductSearchComponent extends Vendor{
       this.message = 'No Item';
       this.products = [];
       if(String(this.params.value).length >= 3) {
-        const response: ProductPaginate = await this.sharedService.asyncProductSearchAsync({value: this.params.value});
+        this.filter.query = this.params.value;
+        const response: ProductPaginate = await this.sharedService.getProductsAsync(this.filter);
         this.products = response.data;
         if(this.products.length == 0) {
           this.message = 'Item not found';
@@ -92,6 +95,10 @@ export class ProductSearchComponent extends Vendor{
   onChange(event: any) {
     this.filter.pageNumber = event;
     this.getProducts();
+  }
+
+  private setSearchInputValue() {
+    $('#product-search-input').val(this.params.value);
   }
 
 }
