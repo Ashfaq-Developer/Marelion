@@ -139,6 +139,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   protected async loadWhishlist(isForce = false) {
+    let loading = false;
     if(isForce) {
       this.wishlist = null;
     }
@@ -241,9 +242,9 @@ export class Vendor extends AbstractBaseComponent {
         if(!this.inWishlist(productId)) {
           const payload: WishlistPayload = { productId: productId };
           const response: any = await this.sharedService.asyncCreateWishlist(payload);
-          this.loadWhishlist(true);
-          this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
+          this.eventService.fireGenericEvent({ name: 'wishlist-update' });
           this.alertService.sucessMessage("", "Product added to wishlist");
+          $(event.target).addClass('text-danger');
         }
       } else {
         this.alertService.warningMessage("", "Login Required", "Go to Login", "/auth");
@@ -260,8 +261,7 @@ export class Vendor extends AbstractBaseComponent {
       this.httpProcessStart();
       if (this.authenticationService.isAuthenticated()) {
         const response: any = await this.sharedService.asyncDeleteWishlist(id);
-        this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
-        this.loadWhishlist(true);
+        this.eventService.fireGenericEvent({ name: 'wishlist-update' });
         this.alertService.sucessMessage("", "Product deleted from wishlist");
       } else {
         this.alertService.errorMessage("", "Login Required");
@@ -319,6 +319,10 @@ export class Vendor extends AbstractBaseComponent {
     let thumb: MediaLink = null;
     if(links.length > 0) {
       thumb = links[0];
+      if(!thumb.uuid) {
+        thumb.uuid = links[0].value;
+        thumb.extension = links[0].key
+      }
     } else {
       thumb = { extension: "jpg", uuid: "default", fileName: "placeholder" };
     }

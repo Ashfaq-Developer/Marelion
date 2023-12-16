@@ -35,6 +35,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_REMOVE_ALL_PRODUCT_FROM_ORDER: string = 'order/remove-all-products';
   private readonly URL_GET_FEATURED_CATEGORIES: string  = 'open/category/featured';
   private readonly URL_GET_FEATURED_GROUPS: string  = 'open/groups/featured';
+  private readonly URL_GET_ORDER_BY_CUSTOMER_ID: string = 'order/get-by-cutomer/{customerId}';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -74,6 +75,11 @@ export class VendorService extends BaseAPIClass {
 
   public async getOrderByUUID(orderUUID: string) {
     const url = this.URL_FETCH_ORDER_BY_UUID.replace('{orderUUID}', orderUUID);
+    return await firstValueFrom(this.getAsync<any>(url, {}, {}, false));
+  }
+
+  public async getOrderByCustomerId(customerId: number) {
+    const url = this.URL_GET_ORDER_BY_CUSTOMER_ID.replace('{customerId}', customerId.toString());
     return await firstValueFrom(this.getAsync<any>(url, {}, {}, false));
   }
 

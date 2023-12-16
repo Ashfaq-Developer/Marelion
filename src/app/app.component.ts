@@ -6,6 +6,8 @@ import { SharedService } from './shared/shared.service';
 import { SocialAuthService } from './landing/authentication/social-auth.service';
 import { ApplicationEventService } from './shared/services/applcation-event.service';
 import { GenericEvent } from './shared/models/generic-event.model';
+import { VendorService } from './shared/services/vendor.service';
+import { OrderResponse } from './shared/models/vendor.model';
 
 @Component({
   selector: 'app-root',
@@ -20,7 +22,9 @@ export class AppComponent extends AbstractBaseComponent{
     private applicationDataService: ApplicationDataService,
     private authneticationService: AuthenticationService,
     private socailAuthService: SocialAuthService,
-    private applicationEvent: ApplicationEventService
+    private applicationEvent: ApplicationEventService,
+    private vendorService: VendorService,
+    private sharedService: SharedService
     ) {
     super();
   }
@@ -33,12 +37,17 @@ export class AppComponent extends AbstractBaseComponent{
   }
 
   private async getApplicationData() {
-    if(this.authneticationService.isAuthenticated()) {
-      this.isShowGoogleLogin = true;
-
-    }
     this.loadingStart();
     await this.applicationDataService.fetchAppDataAsync();
+    if(this.authneticationService.isAuthenticated()) {
+      let profile = await this.applicationDataService.getUser();
+      const orderResponse: OrderResponse = await this.vendorService.getOrderByCustomerId(profile.customerDetails.id);
+      if(orderResponse.data.order != null) {
+        this.vendorService.saveCurrentOrder(orderResponse.data.order);
+      }
+      await this.sharedService.getWishlist();
+      this.isShowGoogleLogin = true;
+    }
     this.loadingFinished();
   }
 

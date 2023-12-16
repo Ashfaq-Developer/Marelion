@@ -19,7 +19,7 @@ export class WishlistComponent extends Vendor{
   public cartProducts: Product[] = [];
   @Input() public product: Product;
 
-  
+
   ngOnInit() {
     this.getCart();
     this.loadWhishlist();
@@ -27,8 +27,6 @@ export class WishlistComponent extends Vendor{
       this.initJs();
     }, 3000);
 
-    console.log(this.loadWhishlist);
-    
   }
 
   constructor(
@@ -86,6 +84,8 @@ export class WishlistComponent extends Vendor{
       case 'product-added-to-cart':
         this.loadOrder();
         this.getCart();
+        break;
+      case 'wishlist-update':
         this.loadWhishlist(true);
         break;
 

@@ -704,4 +704,6 @@ export interface MediaLink {
   extension?: string
   fileName?: string
   uuid?: string
+  value?: string
+  key?: string
 }
