@@ -41,7 +41,7 @@ export class AppComponent extends AbstractBaseComponent{
     await this.applicationDataService.fetchAppDataAsync();
     if(this.authneticationService.isAuthenticated()) {
       let profile = await this.applicationDataService.getUser();
-      const orderResponse: OrderResponse = await this.vendorService.getOrderByCustomerId(profile.customerDetails.id);
+      const orderResponse: OrderResponse = await this.vendorService.getCustomerPendingOrder();
       if(orderResponse.data.order != null) {
         this.vendorService.saveCurrentOrder(orderResponse.data.order);
       }
