@@ -207,7 +207,7 @@
                                                         [attr.aria-controls]="'group-'+group.id" role="tab"
                                                         data-toggle="tab"
 
-                                                        (mouseover)="onMegNavItemHover(group.id)">nnn{{group.name}}</a>
+                                                        (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
                                                 </li>
                                             </ul>
                                             <div class="tab-content tg-themetabcontent">
@@ -235,7 +235,7 @@
                                     </li>
                                     <li *ngFor="let group of featureGroups | slice:0:12" [ngClass]="{'menu-item-has-children': group._Categories.length > 0}">
                                         <span class="tg-dropdowarrow"><i class="fa fa-angle-right"></i></span>
-                                        <a href="javascript:void(0);" class="nnn {{group.name}}" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>
+                                        <a href="javascript:void(0);" class="{{group.name}}" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>
                                         <ul class="sub-menu p-0">
                                             <li class="nav-hover" [ngClass]="{'menu-item-has-children': category._ChildCategories.length > 0}" *ngFor="let category of group?._Categories">
                                                 <a href="javascript:;" title="{{category.name}}" class="nav-hover d-flex justify-content-between" (click)="categoryGotoPage(category)">
