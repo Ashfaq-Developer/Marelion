@@ -9,6 +9,7 @@ import { SharedService } from 'src/app/shared/shared.service';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { PaginationFilter } from 'src/app/shared/models/pagination.model';
 import { Category, CategoryPaginate } from 'src/app/shared/models/catgory.model';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-categories',
@@ -58,6 +59,12 @@ export class CategoriesComponent extends Vendor {
       filter.groupId = this.params.value;
       const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
       this.categories = response.data;
+      
+      this.categories = response.data.map((category: Category) => {
+        category.uri = environment.serverUrl + "media/serve/7/" + category.id;
+        return category;
+      });
+
       this.loadingFinished();
     } catch (error) {
       this.loadingFinished();

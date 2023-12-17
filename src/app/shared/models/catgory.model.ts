@@ -24,7 +24,8 @@ export interface CategoryPaginate{
     productsCount: number
     groupId: number
     products: Product[];
+    uri?: string;
+    noOfProducts: number;
     _Products: any[];
     _ChildCategories: Category[] | null;
-    noOfProducts: number;
   }
