@@ -334,8 +334,8 @@ address { font-style: italic; }
 .tg-btn:hover,
 .tg-btn.tg-active {color:#fff;}
 .tg-btnsm {
-	padding: 0 20px;
-	line-height: 30px;
+	/* padding: 0 20px; */
+	/* line-height: 30px; */
 }
 .tg-btnlg { width: 100%;}
 .tg-socialicons {
@@ -2879,7 +2879,7 @@ li.menu-item-has-mega-menu { position: static; }
 	float: left;
 	padding: 20px 0;
 	position: relative;
-	background: #484848;
+	background: #0c131e;
 }
 .tg-copyright{
 	color: #fff;

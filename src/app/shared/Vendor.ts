@@ -42,8 +42,25 @@ export class Vendor extends AbstractBaseComponent {
           event.target.disabled = false;
         }, 500);
         this.eventService.fireGenericEvent({ name: "run-animation" });
+      } else if(increase == false) {
+        let quantity = existingOrderProduct.quantity-1;
+        if(quantity == 0 || quantity < 0) {
+          this.removeItem(this.currentOrder.id, productId);
+          $('#product-quantity-'+productId).val(1);
+        } else {
+          this.adjustProductQuantity(existingOrderProduct, -1);
+        }
+        setTimeout(() => {
+          event.target.disabled = false;
+        }, 500);
       } else {
-        this.adjustProductQuantity(existingOrderProduct, -1);
+        let quantity = Number($('#product-quantity-'+productId).val());
+        if(quantity == 0 || quantity < 0) {
+          this.removeItem(this.currentOrder.id, productId);
+          $('#product-quantity-'+productId).val(1);
+        } else {
+          this.adjustProductQuantity(existingOrderProduct, quantity);
+        }
         setTimeout(() => {
           event.target.disabled = false;
         }, 500);
@@ -76,13 +93,13 @@ export class Vendor extends AbstractBaseComponent {
     return orderProduct.quantity;
   }
 
-  public async addProductToOrderAsync(productId: number) {
+  public async addProductToOrderAsync(productId: number, quantity: number = 1) {
     try {
       if (this.currentOrder == null) {
         this.loadOrder();
       }
       const orderId = this.currentOrder == null ? -1 : this.currentOrder.id;
-      const orderResponse: OrderResponse = await this.vendorService.addProductToOrder(orderId, productId);
+      const orderResponse: OrderResponse = await this.vendorService.addProductToOrder(orderId, productId, quantity);
       this.currentOrder = orderResponse.data.order;
       this.vendorService.saveCurrentOrder(this.currentOrder);
     } catch (error) {
@@ -182,25 +199,27 @@ export class Vendor extends AbstractBaseComponent {
   public async addProductToOrder(productId: number, event: any, isCustomQuantity = false) {
     event.target.disabled = true;
     let existingOrderProduct = null;
-    if (this.currentOrder == null) {
-      await this.addProductToOrderAsync(productId);
-    } else {
-      let existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
-      if (existingOrderProduct == null) {
-        await this.addProductToOrderAsync(productId);
-        existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
-      }
+    if(this.currentOrder != null) {
+      existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
     }
-    existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
     let quantity = 1;
     if(isCustomQuantity) {
-      quantity = Number($('#product-quantity-'+existingOrderProduct.productId).val());
+      quantity = Number($('#product-quantity-'+productId).val());
       if(quantity < 1) {
         quantity = 1;
       }
     }
-    this.adjustProductQuantity(existingOrderProduct, quantity);
+    if (this.currentOrder == null) {
+      await this.addProductToOrderAsync(productId, quantity);
+    } else {
+      let existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+      if (existingOrderProduct == null) {
+        await this.addProductToOrderAsync(productId, quantity);
+        existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+      }
+    }
     event.target.disabled = false;
+    this.loadOrder();
     this.eventService.fireGenericEvent({ name: "run-animation" });
   }
 
@@ -285,7 +304,7 @@ export class Vendor extends AbstractBaseComponent {
     return false;
   }
 
-  public updateProductQuantityWithoutOrder(productId, isIncrement = false) {
+  public updateProductQuantityWithoutOrder(productId, isIncrement = false, event: any) {
     let value = Number($('#product-quantity-'+productId).val());
     if(isIncrement) {
       $('#product-quantity-'+productId).val(value+1)
@@ -293,6 +312,9 @@ export class Vendor extends AbstractBaseComponent {
       if(value > 1) {
         $('#product-quantity-'+productId).val(value-1)
       }
+    }
+    if(this.isItemInCart(productId)) {
+      this.updateProductQuantity(productId, isIncrement, event);
     }
   }
 

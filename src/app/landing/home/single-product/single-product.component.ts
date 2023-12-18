@@ -161,6 +161,8 @@ export class SingleProductComponent extends Vendor {
       pagination  : false,
       isNavigation: true,
       arrows    : false,
+      direction: 'ttb',
+      height: 200,
       breakpoints : {
         600: {
           fixedWidth : 44,

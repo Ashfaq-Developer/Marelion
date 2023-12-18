@@ -1,30 +1,15 @@
-<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                <div class="tg-innerbannercontent">
-                    <h1>Cart</h1>
-                    <ol class="tg-breadcrumb">
-                        <li><a href="javascript:void(0);">Home</a></li>
-                        <li class="tg-active">Cart</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <div class="tg-haslayout py-5">
     <div class="container">
         <div class="row">
             <div id="tg-twocolumns" class="tg-twocolumns">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="go-back-btn" style="margin-bottom: 10px;" (click)="goBack()">
-                        <a href="javascript:;"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
-                    </div>
                     <div id="tg-content" class="tg-content">
                         <div class="tg-products">
-                            <div class="tg-sectionhead pb-0 mb-2">
-                                <h2>My Cart ({{getOrderProducts().length}})</h2>
+                            <div class="tg-sectionhead pb-0 mb-0">
+                                <h2>
+                                    <span class="pb-0">My Cart</span>
+                                    Items ({{getOrderProducts().length}})
+                                </h2>
                             </div>
                             <div class="tg-productgrid">
                                 <div *ngIf="getOrderProducts().length > 0" class="table-responsive border-0">
@@ -48,8 +33,7 @@
                                                     <img src="https://placehold.co/150x150" class="product-cart-image" alt="">
                                                 </td>
                                                  <td class="text-left">
-
-                                                    <h4 class="mb-0">{{orderProduct.productName}}</h4>
+                                                    <h4 class="mb-0"><a href="javascript:;" [routerLink]="['/single-product/'+orderProduct.product.id]">{{orderProduct.productName}}</a></h4>
                                                 </td>
                                                 <td class="text-center"><h4>{{orderProduct.unitPrice | currency: "EUR" : "symbol"}}</h4></td>
                                                 <td class="d-felx justify-content-center">
@@ -93,7 +77,8 @@
                                             <h3 class="mb-0 fw-bold">{{getTotalWithVat() | currency: "EUR" : "symbol"}}</h3>
                                         </div>
                                         <div class="d-flex justify-content-end mt-4">
-                                            <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">CHECKOUT</a>
+                                            <a class="tg-btn btn-danger bg-secondary me-3" href="javascript:;" (click)="goBack()">Back</a>
+                                            <a class="tg-btn" href="javascript:;" (click)="goToCheckout()">Checkout</a>
                                         </div>
                                     </div>
                                 </div>

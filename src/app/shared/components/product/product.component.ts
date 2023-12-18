@@ -15,6 +15,8 @@ declare const $: any;
 })
 export class ProductComponent extends Vendor {
 
+  public isDisabled = false;
+
   constructor (
     protected override sharedService: SharedService,
     protected override alertService: AlertService,
@@ -38,10 +40,11 @@ export class ProductComponent extends Vendor {
 
   public addToCart(product: Product, event: any) {
     if(!this.authenticationSercvice.isAuthenticated()) {
-      this.alertService.warningMessage("Login Required", "Login required to add items to your cart");
+      // this.alertService.warningMessage("Login Required", "Login required to add items to your cart");
       this.router.navigate(['/auth']);
       return;
     }
+    this.isDisabled = true;
     this.onAddToCart.emit({ product, event });
   }
 
