@@ -150,18 +150,16 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public getTotal() {
-    let total = 0;
-    if (this.currentOrder != null) total = this.currentOrder.total - (this.currentOrder.vatTotal + this.currentOrder.shippingCost);
-    return total;
+    return Number(this.currentOrder.subTotal);
   }
 
   public getTotalWithVat() {
-    return Number(this.getTotal() + this.getVatAmount()) || 0;
+    return Number(this.currentOrder.total);
   }
 
 
   public getVatAmount() {
-    return Number((this.getTotal() * 19) / 100);
+    return Number(this.currentOrder.vatTotal);
   }
 
   public productsCount() {
@@ -214,11 +212,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public goHome() {
-    if (document.location.hostname == "localhost") {
-      this.router.navigateByUrl("/");
-    } else {
-      document.location = "http://wartags.wotma-events.com";
-    }
+    this.router.navigateByUrl("/");
   }
 
   public async removeAllProduct() {

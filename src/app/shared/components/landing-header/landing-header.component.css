@@ -126,6 +126,7 @@ ul li {
 
 .tg-minicarproduct figure img{
     width: 65px !important;
+    min-height: 65px !important;
 }
 
 @media (max-width: 480px) {
