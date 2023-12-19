@@ -2,7 +2,9 @@
 @import "https://cdn.jsdelivr.net/npm/sweetalert2@8/dist/sweetalert2.min.css";
 
 
-
+*{
+  font-family: "Sora-Light" ;
+}
 .tg-booktitle h3{
   font-size: 12px !important;
 }
