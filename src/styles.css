@@ -45,9 +45,6 @@ input {
   cursor: pointer;
 }
 
-a, p a, p a:hover, a:hover, a:focus, a:active, .tg-stars span:after, .tg-textbox h3 span, .tg-bookprice ins, .tg-newsletter h4, .tg-404errorcontent span, .tg-widget ul li:hover a, .tg-widget ul li a:hover, .tg-widget ul li:hover a span, .tg-widget ul li:hover a em, .tg-relatedbooks .tg-postbook .tg-bookprice ins {
-  font-size: 14px;
-}
 .owl-stage-outer {
   overflow: visible !important;
 }
@@ -85,4 +82,7 @@ a, p a, p a:hover, a:hover, a:focus, a:active, .tg-stars span:after, .tg-textbox
 .tg-postbook:hover img {
   transition: 0.25s;
   transform: scale(1.05);
+}
+.cursor-pointer {
+  cursor: pointer !important;
 }

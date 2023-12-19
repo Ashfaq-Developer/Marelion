@@ -108,4 +108,5 @@ export class CheckoutComponent extends Vendor {
     }
     this.loadingFinished();
   }
+ 
 }

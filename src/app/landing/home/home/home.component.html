@@ -39,9 +39,12 @@
                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                 </div>
                 <div class="col-md-3 col-sm-6 my-1" *ngFor="let cat of featureCats | slice:0:4">
-                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" (click)="categoryGotoPage(cat)" [ngClass]="{'active': cat.id == selectedCatId }" style="background: linear-gradient(#00000066, #00000066), url('{{blobToImage(cat.image)}}');">
+                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" 
+                    (click)="categoryGotoPage(cat)"
+                    [style.background-image]="'url(' + cat.uri + ')'"
+                    [ngClass]="{'active': cat.id == selectedCatId }" style="background: linear-gradient(#00000066, #00000066)">
                         <div>
-                            <h3 class="mb-0 fw-bold text-white">{{cat.name}}</h3>
+                            <h3 class="mb-0 fw-bold">{{cat.name}}</h3>
                         </div>
                     </div>
                 </div>

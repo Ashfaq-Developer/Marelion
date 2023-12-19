@@ -89,4 +89,7 @@ export class AddressesComponent extends Vendor{
 
     }
   }
+  public goBack() {
+    history.back();
+  }
 }

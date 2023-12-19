@@ -141,6 +141,10 @@ export class ProfileComponent extends Vendor {
     }
   }
 
+  public goBack() {
+    history.back();
+  }
+
 
 
 

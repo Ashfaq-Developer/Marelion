@@ -13,6 +13,7 @@ import { Category } from 'src/app/shared/models/catgory.model';
 import { Response } from 'src/app/shared/models/response';
 import { Group } from 'src/app/shared/models/group.model';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
+import { environment } from '@env/environment';
 declare const jQuery: any;
 declare const $: any;
 
@@ -330,6 +331,12 @@ export class HomeComponent extends Vendor{
       this.loadingStart();
       const response: Response = await this.vendorService.getFeatureCategories();
       this.featureCats = response.data;
+
+      this.featureCats = response.data.map((category: Category) => {
+        category.uri = environment.serverUrl + "media/serve/7/" + category.id;
+        return category;
+      });
+
       this.loadingFinished();
     } catch (error) {
       console.log('====================================');
@@ -347,10 +354,7 @@ export class HomeComponent extends Vendor{
   private eventHander(event: GenericEvent) {
     switch (event.name) {
       case 'product-added-to-cart':
-        console.log('====================================');
-        console.log("I am calling.");
-        console.log('====================================');
-        this.getProducts();
+        this.loadOrder();
         break;
     }
   }

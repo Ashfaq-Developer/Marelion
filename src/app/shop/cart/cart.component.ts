@@ -109,5 +109,8 @@ export class CartComponent extends Vendor {
       this.router.navigate(['/shop/checkout']);
     }
   }
+  public goBack() {
+    history.back();
+  }
 
 }

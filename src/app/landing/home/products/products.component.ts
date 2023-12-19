@@ -136,7 +136,11 @@ export class ProductsComponent extends Vendor {
   public async getCategories() {
     try {
       this.secondLoadingStart();
-      const response: any = await this.sharedService.asyncGetCategoryHierarchy(this.params.value);
+      let category=0;
+      if(this.params.value) {
+        category = this.params.value;
+      }
+      const response: any = await this.sharedService.asyncGetCategoryHierarchy(category);
       this.categories = response.data;
       this.secondLoadingFinished();
     } catch (error) {

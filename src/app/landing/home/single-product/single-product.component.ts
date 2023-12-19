@@ -161,6 +161,8 @@ export class SingleProductComponent extends Vendor {
       pagination  : false,
       isNavigation: true,
       arrows    : false,
+      direction: 'ttb',
+      height: 300,
       breakpoints : {
         600: {
           fixedWidth : 44,
@@ -170,7 +172,17 @@ export class SingleProductComponent extends Vendor {
     } );
     main.sync( thumbnails );
     main.mount();
-    thumbnails.mount()
+    thumbnails.mount();
+
+
+    $(".images img").click(function(){
+      $("#full-image").attr("src", $(this).attr("src"));
+      $('#image-viewer').show();
+    });
+
+    $("#image-viewer .close").click(function(){
+      $('#image-viewer').hide();
+    });
   }
 
 

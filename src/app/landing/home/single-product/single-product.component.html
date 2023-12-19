@@ -1,19 +1,4 @@
-<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" data-image-src="" style="background: url('assets/images/parallax/bgparallax-07.jpg')">
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                <div class="tg-innerbannercontent">
-                    <h1>Product Preview</h1>
-                    <ol class="tg-breadcrumb">
-                        <li class="tg-active">home</li>
-                        <li class="tg-active">Products</li>
-                        <li class="tg-active">{{product ? product.name : ''}}</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <div class="py-5 tg-haslayout">
     <div class="container">
@@ -27,74 +12,47 @@
                                     <h2 class="text-center text-muted">Loading...</h2>
                                 </div>
                             </div>
+                            <div class="go-back-btn" style="margin-bottom: 10px;">
+                                <a href="javascript:;" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
+                            </div>
                             <div class="row" *ngIf="!loading && product">
-                                <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6" >
                                     <div class="tg-postbook">
-                                        <section id="main-carousel" class="splide" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel.">
-                                            <div class="splide__track">
-                                                    <ul class="splide__list light-gallery gallery">
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
-                                                            <a href="https://placehold.co/375x530">
-                                                                <img src="https://placehold.co/375x530" alt="" class="main-image">
-                                                            </a>
-                                                        </li>
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0">
-                                                            <a href="{{blobToImage(product.productImages[0].image)}}">
-                                                                <img src="{{blobToImage(product.productImages[0].image)}}" alt="" class="main-image">
-                                                            </a>
-                                                        </li>
-                                                        <li class="splide__slide" *ngFor="let link of product.links">
-                                                            <a href="{{getFileUri(link.value, link.key)}}">
-                                                                <img src="{{getFileUri(link.value, link.key)}}" alt="" class="main-image">
-                                                            </a>
-                                                        </li>
-                                                    </ul>
+                                        <div class="row">
+                                            <div class="col-2">
+                                                <section id="thumbnail-carousel" class="splide mt-3" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
+                                                    >
+                                                    <div class="splide__track">
+                                                            <ul class="splide__list">
+                                                                <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
+                                                                    <img src="{{getProductImage('default', 'jpg')}}" alt="" class="main-image">
+                                                                </li>
+                                                                <li class="splide__slide" *ngFor="let link of product.links">
+                                                                    <img src="{{getFileUri(link.value, link.key)}}" alt="">
+                                                                </li>
+                                                            </ul>
+                                                    </div>
+                                                </section>
                                             </div>
-                                        </section>
-                                        <section id="thumbnail-carousel" class="splide mt-3" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel."
-                                            >
-                                            <div class="splide__track">
-                                                    <ul class="splide__list">
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length == 0 && product.links.length == 0">
-                                                            <img src="https://placehold.co/375x530" alt="">
-                                                        </li>
-                                                        <li class="splide__slide" *ngIf="product?.productImages?.length > 0 ">
-                                                            <img src="{{blobToImage(product.productImages[0].image)}}" alt="">
-                                                        </li>
-                                                        <li class="splide__slide" *ngFor="let link of product.links">
-                                                            <img src="{{getFileUri(link.value, link.key)}}" alt="">
-                                                        </li>
-                                                    </ul>
+                                            <div class="col-10">
+                                                <section id="main-carousel" class="splide" aria-label="The carousel with thumbnails. Selecting a thumbnail will change the Beautiful Gallery carousel.">
+                                                    <div class="splide__track">
+                                                            <ul class="splide__list light-gallery gallery">
+                                                                <li class="splide__slide images cursor-pointer" *ngIf="product?.links == null || !product?.links.length">
+                                                                    <img src="{{getProductImage('default', 'jpg')}}" alt="" class="main-image">
+                                                                </li>
+                                                                <li class="splide__slide images cursor-pointer" *ngFor="let link of product.links">
+                                                                    <img src="{{getFileUri(link.value, link.key)}}" alt="" class="main-image">
+                                                                </li>
+                                                            </ul>
+                                                    </div>
+                                                </section>
                                             </div>
-                                        </section>
-                                        <div class="tg-postbookcontent">
-                                            <div class="d-flex">
-                                                <span class="tg-bookprice">
-                                                    <ins>{{product.retailPrice | currency: 'EUR' : 'symbol'}}</ins>
-                                                </span>
-                                                <ul class="tg-delevrystock w-100">
-                                                    <li class="d-flex"><i class="fa-solid fa-shop"></i><span>Status: <em>In Stock</em></span></li>
-                                                </ul>
-                                            </div>
-                                            <p>For more quantity please contact the seller.</p>
-                                            <div class="w-100 d-flex justify-content-start align-items-center">
-                                                <div class="d-flex quantity-wrapper justify-content-center">
-                                                    <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false)"><i class="fa-solid fa-minus"></i></button>
-                                                    <input class="text-center" id="product-quantity-{{product.id}}" type="number" value="{{getProductQuantity(product.id) == 0 ? 1 : getProductQuantity(product.id)}}">
-                                                    <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true)"><i class="fa-solid fa-plus"></i></button>
-                                                </div>
-                                                <div>
-                                                    <a class="tg-btn tg-btnstyletwo m-0 small-cart-button  px-4 ms-2" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
-                                                        <i class="fa fa-shopping-basket p-0"></i>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <a class="tg-btn tg-active tg-btn-lg bg-danger" href="javascript:;" (click)="goBack()">Go Back</a>
                                         </div>
                                         <button class="wishlist-button" (click)="addProductToWishlist(product.id, $event)"><i class="fa fa-heart {{inWishlist(product.id) ? 'text-danger' : ''}}"></i></button>
                                     </div>
                                 </div>
-                                <div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
                                     <div class="tg-productcontent">
                                         <ul class="tg-bookscategories mb-2" >
                                             <li ><a href="javascript:;" (click)="categoryGotoPage(product.category)" >{{product.categoryName}}</a></li>
@@ -102,17 +60,53 @@
                                         <div class="tg-booktitle">
                                             <h4>{{product.name}}</h4>
                                         </div>
-                                        <span class="tg-bookwriter mt-3">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
+                                        <span class="tg-bookwriter">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
                                         <div class="tg-description">
                                             <p [innerHTML]="product.description"></p>
                                         </div>
-                                        <div *ngIf="product.longDescription">
-                                            <div class="tg-sectionhead">
-                                                <h2>Product Details</h2>
+                                        <div class="tg-postbookcontent mt-0">
+                                            <span class="tg-bookprice mb-2">
+                                                <ins>
+                                                    <div class="badge badge-dark bg-dark"><h3 class="text-white m-0 fw-bold">{{product.retailPrice | currency: 'EUR' : 'symbol'}}</h3></div>
+                                                </ins>
+                                            </span>
+                                            <ul class="tg-delevrystock w-100 px-0">
+                                                <li class="d-flex"><span>Status: <em>In Stock</em></span></li>
+                                            </ul>
+                                            <p>For more quantity please contact the seller.</p>
+                                            <div class="w-100 d-flex justify-content-start align-items-center">
+                                                <div class="d-flex quantity-wrapper justify-content-center">
+                                                    <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false, $event)"><i class="fa-solid fa-minus"></i></button>
+                                                    <input class="text-center" id="product-quantity-{{product.id}}" type="number" value="{{getProductQuantity(product.id) == 0 ? 1 : getProductQuantity(product.id)}}">
+                                                    <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true, $event)"><i class="fa-solid fa-plus"></i></button>
+                                                </div>
+                                                <div class="pl-2">
+                                                    <a class="tg-btn tg-btnstyletwo m-0 small-cart-button px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
+                                                        <svg fill="#fff" width="20" height="20" version="1.1" id="lni_lni-shopping-basket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                                        x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+                                                        <g>
+                                                            <path d="M56.4,19.6H54L47.5,3.2C47,2,45.7,1.5,44.6,1.9c-1.2,0.5-1.7,1.8-1.3,2.9l5.8,14.8H14.9l5.8-14.7c0.5-1.2-0.1-2.5-1.3-2.9
+                                                                C18.3,1.5,17,2,16.5,3.2L10,19.6H7.6c-1.8,0-3.3,1.5-3.3,3.3V31c0,1.7,1.2,3,2.9,3.2L9.7,56c0.4,3.6,3.4,6.3,7,6.3h30.6
+                                                                c3.6,0,6.6-2.7,7-6.3l2.5-21.8c1.6-0.2,2.9-1.6,2.9-3.2v-8.2C59.7,21,58.2,19.6,56.4,19.6z M8.8,24.1h46.4v5.7H8.8V24.1z
+                                                                M47.3,57.8H16.7c-1.3,0-2.4-1-2.6-2.3l-2.4-21.2h40.6l-2.4,21.2C49.7,56.8,48.6,57.8,47.3,57.8z"/>
+                                                            <path d="M21.8,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C24.1,39.8,23.1,38.8,21.8,38.8z"/>
+                                                            <path d="M42.2,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C44.4,39.8,43.4,38.8,42.2,38.8z"/>
+                                                        </g>
+                                                        </svg>
+                                                    </a>
+                                                </div>
                                             </div>
-                                            <div class="tg-description">
-                                                <p [innerHTML]="product.longDescription"></p>
-                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div *ngIf="product.longDescription">
+                                        <div class="tg-sectionhead mt-4">
+                                            <h2>Product Details</h2>
+                                        </div>
+                                        <div class="tg-description">
+                                            <p [innerHTML]="product.longDescription"></p>
                                         </div>
                                     </div>
                                 </div>
@@ -146,4 +140,11 @@
             </div>
         </div>
     </div>
+</div>
+
+
+<!-- Image Viewr -->
+<div id="image-viewer">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="full-image">
 </div>

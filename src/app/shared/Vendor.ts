@@ -1,6 +1,6 @@
 import { Router } from "@angular/router";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { Order, OrderProduct, OrderResponse, Product } from "./models/vendor.model";
+import { MediaLink, Order, OrderProduct, OrderResponse } from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -10,6 +10,7 @@ import { AuthenticationService } from "../landing/authentication/authentication.
 import { Category } from "./models/catgory.model";
 import { Group } from "./models/group.model";
 import { DomSanitizer } from "@angular/platform-browser";
+import { environment } from "@env/environment";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
@@ -41,8 +42,25 @@ export class Vendor extends AbstractBaseComponent {
           event.target.disabled = false;
         }, 500);
         this.eventService.fireGenericEvent({ name: "run-animation" });
+      } else if(increase == false) {
+        let quantity = existingOrderProduct.quantity-1;
+        if(quantity == 0 || quantity < 0) {
+          this.removeItem(this.currentOrder.id, productId);
+          $('#product-quantity-'+productId).val(1);
+        } else {
+          this.adjustProductQuantity(existingOrderProduct, -1);
+        }
+        setTimeout(() => {
+          event.target.disabled = false;
+        }, 500);
       } else {
-        this.adjustProductQuantity(existingOrderProduct, -1);
+        let quantity = Number($('#product-quantity-'+productId).val());
+        if(quantity == 0 || quantity < 0) {
+          this.removeItem(this.currentOrder.id, productId);
+          $('#product-quantity-'+productId).val(1);
+        } else {
+          this.adjustProductQuantity(existingOrderProduct, quantity);
+        }
         setTimeout(() => {
           event.target.disabled = false;
         }, 500);
@@ -75,13 +93,13 @@ export class Vendor extends AbstractBaseComponent {
     return orderProduct.quantity;
   }
 
-  public async addProductToOrderAsync(productId: number) {
+  public async addProductToOrderAsync(productId: number, quantity: number = 1) {
     try {
       if (this.currentOrder == null) {
         this.loadOrder();
       }
       const orderId = this.currentOrder == null ? -1 : this.currentOrder.id;
-      const orderResponse: OrderResponse = await this.vendorService.addProductToOrder(orderId, productId);
+      const orderResponse: OrderResponse = await this.vendorService.addProductToOrder(orderId, productId, quantity);
       this.currentOrder = orderResponse.data.order;
       this.vendorService.saveCurrentOrder(this.currentOrder);
     } catch (error) {
@@ -138,6 +156,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   protected async loadWhishlist(isForce = false) {
+    let loading = false;
     if(isForce) {
       this.wishlist = null;
     }
@@ -148,18 +167,16 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public getTotal() {
-    let total = 0;
-    if (this.currentOrder != null) total = this.currentOrder.total - (this.currentOrder.vatTotal + this.currentOrder.shippingCost);
-    return total;
+    return Number(this.currentOrder.subTotal);
   }
 
   public getTotalWithVat() {
-    return Number(this.getTotal() + this.getVatAmount()) || 0;
+    return Number(this.currentOrder.total);
   }
 
 
   public getVatAmount() {
-    return Number((this.getTotal() * 19) / 100);
+    return Number(this.currentOrder.vatTotal);
   }
 
   public productsCount() {
@@ -182,25 +199,27 @@ export class Vendor extends AbstractBaseComponent {
   public async addProductToOrder(productId: number, event: any, isCustomQuantity = false) {
     event.target.disabled = true;
     let existingOrderProduct = null;
-    if (this.currentOrder == null) {
-      await this.addProductToOrderAsync(productId);
-    } else {
-      let existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
-      if (existingOrderProduct == null) {
-        await this.addProductToOrderAsync(productId);
-        existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
-      }
+    if(this.currentOrder != null) {
+      existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
     }
-    existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
     let quantity = 1;
     if(isCustomQuantity) {
-      quantity = Number($('#product-quantity-'+existingOrderProduct.productId).val());
+      quantity = Number($('#product-quantity-'+productId).val());
       if(quantity < 1) {
         quantity = 1;
       }
     }
-    this.adjustProductQuantity(existingOrderProduct, quantity);
+    if (this.currentOrder == null) {
+      await this.addProductToOrderAsync(productId, quantity);
+    } else {
+      let existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+      if (existingOrderProduct == null) {
+        await this.addProductToOrderAsync(productId, quantity);
+        existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
+      }
+    }
     event.target.disabled = false;
+    this.loadOrder();
     this.eventService.fireGenericEvent({ name: "run-animation" });
   }
 
@@ -212,11 +231,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public goHome() {
-    if (document.location.hostname == "localhost") {
-      this.router.navigateByUrl("/");
-    } else {
-      document.location = "http://wartags.wotma-events.com";
-    }
+    this.router.navigateByUrl("/");
   }
 
   public async removeAllProduct() {
@@ -240,9 +255,9 @@ export class Vendor extends AbstractBaseComponent {
         if(!this.inWishlist(productId)) {
           const payload: WishlistPayload = { productId: productId };
           const response: any = await this.sharedService.asyncCreateWishlist(payload);
-          this.loadWhishlist(true);
-          this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
+          this.eventService.fireGenericEvent({ name: 'wishlist-update' });
           this.alertService.sucessMessage("", "Product added to wishlist");
+          $(event.target).addClass('text-danger');
         }
       } else {
         this.alertService.warningMessage("", "Login Required", "Go to Login", "/auth");
@@ -259,8 +274,7 @@ export class Vendor extends AbstractBaseComponent {
       this.httpProcessStart();
       if (this.authenticationService.isAuthenticated()) {
         const response: any = await this.sharedService.asyncDeleteWishlist(id);
-        this.eventService.fireGenericEvent({ name: 'product-added-to-cart' });
-        this.loadWhishlist(true);
+        this.eventService.fireGenericEvent({ name: 'wishlist-update' });
         this.alertService.sucessMessage("", "Product deleted from wishlist");
       } else {
         this.alertService.errorMessage("", "Login Required");
@@ -290,7 +304,7 @@ export class Vendor extends AbstractBaseComponent {
     return false;
   }
 
-  public updateProductQuantityWithoutOrder(productId, isIncrement = false) {
+  public updateProductQuantityWithoutOrder(productId, isIncrement = false, event: any) {
     let value = Number($('#product-quantity-'+productId).val());
     if(isIncrement) {
       $('#product-quantity-'+productId).val(value+1)
@@ -298,6 +312,9 @@ export class Vendor extends AbstractBaseComponent {
       if(value > 1) {
         $('#product-quantity-'+productId).val(value-1)
       }
+    }
+    if(this.isItemInCart(productId)) {
+      this.updateProductQuantity(productId, isIncrement, event);
     }
   }
 
@@ -307,6 +324,25 @@ export class Vendor extends AbstractBaseComponent {
 
   public gotToGroup(group: Group) {
     this.router.navigate(['/categories'], {queryParams:{type: 'group', value: group.id, name: group.name}});
+  }
+
+  public getProductImage(uuid: string, extension: string) {
+    const url = `${environment.server}www/public/storage/files/${uuid}.${extension}`;
+    return url;
+  }
+
+  public getThumbnail(links: MediaLink[]) {
+    let thumb: MediaLink = null;
+    if(links.length > 0) {
+      thumb = links[0];
+      if(!thumb.uuid) {
+        thumb.uuid = links[0].value;
+        thumb.extension = links[0].key
+      }
+    } else {
+      thumb = { extension: "jpg", uuid: "default", fileName: "placeholder" };
+    }
+    return this.getProductImage(thumb.uuid, thumb.extension);
   }
 
 }

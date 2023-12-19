@@ -244,8 +244,8 @@ export class LandingHeaderComponent extends Vendor{
           break;
         case 'logout':
             this.localstorageService.clearItem('credentials');
+            this.localstorageService.clearItem('VENDOR_ORDER');
             this.modalRef.close();
-            location.href = "/";
             break;
       }
     });

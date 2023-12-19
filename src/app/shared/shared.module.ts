@@ -9,6 +9,7 @@ import { LoaderComponent } from './components/loader/loader.component';
 import { ProductComponent } from './components/product/product.component';
 import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.component';
 import { AutoFocusDirective } from './components/directives/auto-focus.directive';
+import { CookiesComponent } from './components/cookies/cookies.component';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { AutoFocusDirective } from './components/directives/auto-focus.directive
     LoaderComponent,
     ProductComponent,
     MobileMenuComponent,
-    AutoFocusDirective
+    AutoFocusDirective,
+    CookiesComponent
   ],
   imports: [
     CommonModule,
@@ -34,7 +36,8 @@ import { AutoFocusDirective } from './components/directives/auto-focus.directive
     LoaderComponent,
     ProductComponent,
     MobileMenuComponent,
-    AutoFocusDirective
+    AutoFocusDirective,
+    CookiesComponent
   ]
 })
 export class SharedModule { }

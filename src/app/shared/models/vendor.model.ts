@@ -326,6 +326,7 @@ export interface Product {
   productId: number;
   subTotal: number;
   total: number;
+  links: any[]
 }
 
 export interface Checkout {
@@ -697,3 +698,12 @@ export const COUNTRIES = [
   { name: "Zambia", code: "ZM" },
   { name: "Zimbabwe", code: "ZW" }
 ];
+
+export interface MediaLink {
+  mediaId?: number
+  extension?: string
+  fileName?: string
+  uuid?: string
+  value?: string
+  key?: string
+}
