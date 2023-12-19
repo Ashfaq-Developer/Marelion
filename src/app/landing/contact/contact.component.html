@@ -19,40 +19,40 @@
             <div class="row">
                 <div class="tg-contactus">
                     <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                        <div class="tg-sectionhead">
+                        <div class="tg-sectionhead p-0">
                             <h2><span>Say Hello!</span>Get In Touch With Us</h2>
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
                         <div id="tg-locationmap" class="tg-locationmap tg-map">
-                            <img src="assets/images/contact-cover.jpg" alt="contact cover image" class="w-100">
+                            <img src="assets/images/contact-us.jpg" alt="contact cover image" class="h-100 contact-cover">
                         </div>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
-                        <form class="tg-formtheme tg-formcontactus">
+                        <form class="tg-formtheme tg-formcontactus" *ngIf="ready" [formGroup]="contactForm">
                             <fieldset>
                                 <div class="form-group">
-                                    <input type="text" name="first-name" class="form-control" placeholder="First Name*">
+                                    <input type="text" name="first-name" class="form-control" placeholder="First Name*" formControlName="firstName">
                                 </div>
                                 <div class="form-group">
-                                    <input type="text" name="last-name" class="form-control" placeholder="Last Name*">
+                                    <input type="text" name="last-name" class="form-control" placeholder="Last Name*" formControlName="lastName">
                                 </div>
                                 <div class="form-group">
-                                    <input type="email" name="email" class="form-control" placeholder="Email*">
+                                    <input type="email" name="email" class="form-control" placeholder="Email*" formControlName="email">
                                 </div>
                                 <div class="form-group">
-                                    <input type="text" name="subject" class="form-control" placeholder="Subject (optional)">
+                                    <input type="text" name="subject" class="form-control" placeholder="Subject*" formControlName="subject">
                                 </div>
                                 <div class="form-group tg-hastextarea">
-                                    <textarea placeholder="Comment"></textarea>
+                                    <textarea placeholder="Message*" formControlName="message"></textarea>
                                 </div>
                                 <div class="form-group">
-                                    <button type="submit" class="tg-btn tg-active">Submit</button>
+                                    <button class="tg-btn tg-active" (click)="sendContactRequest()" [disabled]="httpProcess">{{httpProcess ? 'Sending...' : 'Send Request'}}</button>
                                 </div>
                             </fieldset>
                         </form>
                         <div class="tg-contactdetail">
-                            <div class="tg-sectionhead">
+                            <div class="tg-sectionhead p-0 pb-2">
                                 <h2>Get In Touch With Us</h2>
                             </div>
                             <ul class="tg-contactinfo">
@@ -77,13 +77,9 @@
                                     </span>
                                 </li>
                             </ul>
-                            <ul class="tg-socialicons">
+                            <!-- <ul class="tg-socialicons">
                                 <li class="tg-facebook"><a href="javascript:void(0);"><i class="fa fa-facebook"></i></a></li>
-                                <li class="tg-twitter"><a href="javascript:void(0);"><i class="fa fa-twitter"></i></a></li>
-                                <li class="tg-linkedin"><a href="javascript:void(0);"><i class="fa fa-linkedin"></i></a></li>
-                                <li class="tg-googleplus"><a href="javascript:void(0);"><i class="fa fa-google-plus"></i></a></li>
-                                <li class="tg-rss"><a href="javascript:void(0);"><i class="fa fa-rss"></i></a></li>
-                            </ul>
+                            </ul> -->
                         </div>
                     </div>
                 </div>

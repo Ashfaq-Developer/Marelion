@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CreateUpdateAddressComponent } from '../create-update-address/create-update-address.component';
 import { Vendor } from 'src/app/shared/Vendor';
@@ -36,7 +36,8 @@ export class CheckoutComponent extends Vendor {
     protected override sharedService: SharedService,
     protected override alertService: AlertService,
     protected authenticationSercvice: AuthenticationService,
-    private applicationData: ApplicationDataService
+    private applicationData: ApplicationDataService,
+    private cdr: ChangeDetectorRef
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationSercvice);
 
@@ -77,6 +78,7 @@ export class CheckoutComponent extends Vendor {
         this.defaultAddress = this.addressList.find(address => address.isDefaultAddress == true);
       }
       this.loadingFinished();
+      this.cdr.checkNoChanges();
     } catch (error) {
       this.loadingFinished();
     }
@@ -108,5 +110,5 @@ export class CheckoutComponent extends Vendor {
     }
     this.loadingFinished();
   }
- 
+
 }

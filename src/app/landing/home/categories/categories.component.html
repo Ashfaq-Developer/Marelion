@@ -1,18 +1,3 @@
-<div class="tg-innerbanner tg-haslayout tg-parallax tg-bginnerbanner" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background: url('assets/images/parallax/bgparallax-07.jpg');">
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                <div class="tg-innerbannercontent">
-                    <h1>Categories</h1>
-                    <ol class="tg-breadcrumb">
-                        <li><a href="javascript:void(0);">home</a></li>
-                        <li class="tg-active">Categories</li>
-                    </ol>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <div class="tg-sectionspace tg-haslayout">
     <div class="container">
         <div class="row">
@@ -32,7 +17,7 @@
                                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                                 </div>
                                 <div class="col-md-3 col-sm-6 my-1 mb-3" *ngFor="let cat of categories">
-                                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" 
+                                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end"
                                     (click)="categoryGotoPage(cat)"
                                     [style.background-image]="'url(' + cat.uri + ')'"
                                     style="background: linear-gradient(#00000066, #00000066)">

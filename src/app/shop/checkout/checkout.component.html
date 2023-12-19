@@ -7,7 +7,7 @@
                     Items ({{getOrderProducts().length}})
                 </h2>
             </div>
-            <div class="row">
+            <div class="row" *ngIf="!loading">
                 <div class="col-md-6">
                     <div class="header p-2 px-4 rounded mb-2 bg-dark d-flex justify-content-between">
                         <h4 class="m-0 text-white">Shipping</h4>
@@ -96,6 +96,9 @@
                         <button class="tg-btn" [disabled]="addressList.length == 0 || httpProcess" (click)="payForOrder('jcc')">{{httpProcess ? 'Please wait...' : 'Proceed to pay'}}</button>
                     </div>
                 </div>
+            </div>
+            <div class="text-center" *ngIf="loading">
+                <h3 class="my-5 py-5">Loading...</h3>
             </div>
         </div>
     </div>

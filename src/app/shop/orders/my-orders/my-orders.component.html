@@ -6,7 +6,7 @@
                     <div class="go-back-btn" style="margin-bottom: 10px;" (click)="goBack()">
                         <a href="javascript:;"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
                     </div>
-                    <div class="table-responsive">
+                    <div class="table-responsive order-table">
                         <table class="table">
                             <thead class="table-dark">
                                 <tr class="header">
@@ -14,8 +14,7 @@
                                     <th>Date</th>
                                     <th>Status</th>
                                     <th>Total</th>
-                                    <th class="manage">Payment Method</th>
-                                    <th class="text-end">Action</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -26,11 +25,10 @@
                                 </tr>
                                 <tr *ngFor="let order of recentOrders" class="order-list">
                                     <td class="text-start"><span>#</span>{{order?.orderNo}}</td>
-                                    <td>{{order?.invoiceDate | date: 'short'}}</td>
-                                    <td><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></td>
-                                    <td><span>{{order?.total | currency: "EUR" : "symbol"}}</span></td>
-                                    <td class="manage">{{order?.mode}}</td>
-                                    <td class="text-end d-flex justify-content-end">
+                                    <td class="text-center">{{order?.invoiceDate | date: 'short'}}</td>
+                                    <td class="text-center"><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></td>
+                                    <td class="text-center"><span>{{order?.total | currency: "EUR" : "symbol"}}</span></td>
+                                    <td class="text-end d-flex justify-content-end border-top-0">
                                         <button href="javascript:;" class="small-buttons me-2" [disabled]="httpProcess" (click)="downloadInvoice(order.invoice.id)"><i class="fa-solid fa-cloud-arrow-down"></i></button>
                                         <button href="javascript:;" class="small-buttons" [disabled]="httpProcess" (click)="viewInvoice(order.invoice.id)"><i class="fa-solid fa-eye"></i></button>
                                     </td>
