@@ -1,7 +1,7 @@
 <header id="tg-header" class="tg-header tg-headervtwo tg-haslayout">
     <div class="tg-middlecontainer p-0 my-4">
         <div class="container-fluid">
-            <div class="row row-gap-3 align-items-center">
+            <div class="row row-gap-3 align-items-center justify-content-between">
                 <div class="col-lg-2 col-12">
                     <div class="text-lg-start text-center">
                         <img src="assets/images/logo.png" alt="logo" [routerLink]="['/']" role="button">
@@ -22,76 +22,88 @@
                             </form>
                         </div>
 
-                        <div class="tg-wishlistandcart col-md-3 col-12 d-flex justify-content-end align-items-center">
-                            <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button" *ngIf="!isLogedIn" [routerLink]="['/auth']">
-                                <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light">
-                                    <i class="fa fa-user text-secondary me-1"></i>
-                                    <span>Hi! Log in or sign up</span>
+                        <div class="tg-wishlistandcart col-md-3 col-12 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="navbar-header">
+                                    <button type="button" class="navbar-toggle border-1" (click)="showMobileMenu()">
+                                        <span class="sr-only">Toggle navigation</span>
+                                        <span class="icon-bar bg-dark"></span>
+                                        <span class="icon-bar bg-dark"></span>
+                                        <span class="icon-bar bg-dark"></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end align-items-center">
+                                <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button" *ngIf="!isLogedIn" [routerLink]="['/auth']">
+                                    <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light">
+                                        <i class="fa fa-user text-secondary me-1"></i>
+                                        <span>Hi! Log in or sign up</span>
+                                    </a>
+                                </div>
+                                <div class="dropdown tg-themedropdown login-tab tg-currencydropdown" *ngIf="isLogedIn">
+                                    <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown d-flex align-items-center g-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa-regular fa-user text-secondary me-1"></i>
+                                        <span class="login-user">{{ ' ' +profile?.customerDetails?.firstName+' '+profile?.customerDetails?.lastName }}</span>
+                                    </a>
+                                    <ul class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-currenty">
+                                        <li [routerLink]="['/shop/profile']">
+                                            <a href="javascript:void(0);">
+                                                <i class="fa-solid fa-user"></i>
+                                                <span>My profile</span>
+                                            </a>
+                                        </li>
+                                        <li [routerLink]="['/shop/wishlist']">
+                                            <a href="javascript:void(0);">
+                                                <i class="fa-regular fa-heart"></i>
+                                                <span>My Wishlist</span>
+                                            </a>
+                                        </li>
+                                        <li [routerLink]="['/shop/my-addresses']">
+                                            <a href="javascript:void(0);">
+                                                <i class="fa-solid fa-address-book"></i>
+                                                <span>My Addresses</span>
+                                            </a>
+                                        </li>
+                                        <li [routerLink]="['/shop/my-orders']">
+                                            <a href="javascript:void(0);">
+                                                <i class="fa-solid fa-list"></i>
+                                                <span>Order History</span>
+                                            </a>
+                                        </li>
+                                        <li (click)="logout()">
+                                            <a href="javascript:void(0);" >
+                                                <i class="fa-solid fa-lock"></i>
+                                                <span >Log out</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <a class="dropdown tg-themedropdown" [routerLink]="['/shop/wishlist']" title="Wishlist">
+                                    <div href="javascript:;" id="tg-wishlisst" class="tg-btnthemedropdown bg-light"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <span class="tg-themebadge" *ngIf="wishlist && wishlist?.length > 0">{{wishlist.length}}</span>
+                                        <i class="fa-regular fa-heart text-secondary me-1"></i>
+                                    </div>
+                                </a>
+                                <a class="dropdown tg-themedropdown cart_bt" [routerLink]="['/shop/cart']" title="Cart">
+                                    <div href="javascript:;" id="tg-minicart" class="tg-btnthemedropdown bg-light"
+                                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <span class="tg-themebadge"
+                                            *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
+                                        <svg fill="#404040" width="20" height="20" version="1.1" id="lni_lni-shopping-basket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                            x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+                                        <g>
+                                            <path d="M56.4,19.6H54L47.5,3.2C47,2,45.7,1.5,44.6,1.9c-1.2,0.5-1.7,1.8-1.3,2.9l5.8,14.8H14.9l5.8-14.7c0.5-1.2-0.1-2.5-1.3-2.9
+                                                C18.3,1.5,17,2,16.5,3.2L10,19.6H7.6c-1.8,0-3.3,1.5-3.3,3.3V31c0,1.7,1.2,3,2.9,3.2L9.7,56c0.4,3.6,3.4,6.3,7,6.3h30.6
+                                                c3.6,0,6.6-2.7,7-6.3l2.5-21.8c1.6-0.2,2.9-1.6,2.9-3.2v-8.2C59.7,21,58.2,19.6,56.4,19.6z M8.8,24.1h46.4v5.7H8.8V24.1z
+                                                M47.3,57.8H16.7c-1.3,0-2.4-1-2.6-2.3l-2.4-21.2h40.6l-2.4,21.2C49.7,56.8,48.6,57.8,47.3,57.8z"/>
+                                            <path d="M21.8,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C24.1,39.8,23.1,38.8,21.8,38.8z"/>
+                                            <path d="M42.2,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C44.4,39.8,43.4,38.8,42.2,38.8z"/>
+                                        </g>
+                                        </svg>
+                                    </div>
                                 </a>
                             </div>
-                            <div class="dropdown tg-themedropdown login-tab tg-currencydropdown" *ngIf="isLogedIn">
-                                <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown d-flex align-items-center g-light" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <i class="fa-regular fa-user text-secondary me-1"></i>
-                                    <span class="login-user">{{ ' ' +profile?.customerDetails?.firstName+' '+profile?.customerDetails?.lastName }}</span>
-                                </a>
-								<ul class="dropdown-menu tg-themedropdownmenu" aria-labelledby="tg-currenty">
-									<li [routerLink]="['/shop/profile']">
-										<a href="javascript:void(0);">
-											<i class="fa-solid fa-user"></i>
-											<span>My profile</span>
-										</a>
-									</li>
-									<li [routerLink]="['/shop/wishlist']">
-										<a href="javascript:void(0);">
-											<i class="fa-regular fa-heart"></i>
-											<span>My Wishlist</span>
-										</a>
-									</li>
-									<li [routerLink]="['/shop/my-addresses']">
-										<a href="javascript:void(0);">
-											<i class="fa-solid fa-address-book"></i>
-											<span>My Addresses</span>
-										</a>
-									</li>
-                                    <li [routerLink]="['/shop/my-orders']">
-										<a href="javascript:void(0);">
-											<i class="fa-solid fa-list"></i>
-											<span>Order History</span>
-										</a>
-									</li>
-                                    <li>
-										<a href="javascript:void(0);">
-											<i class="fa-solid fa-lock"></i>
-											<span (click)="logout()">Log out</span>
-										</a>
-									</li>
-								</ul>
-							</div>
-                            <a class="dropdown tg-themedropdown" [routerLink]="['/shop/wishlist']" title="Wishlist">
-                                <div href="javascript:;" id="tg-wishlisst" class="tg-btnthemedropdown bg-light"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge" *ngIf="wishlist && wishlist?.length > 0">{{wishlist.length}}</span>
-                                    <i class="fa-regular fa-heart text-secondary me-1"></i>
-                                </div>
-                            </a>
-                            <a class="dropdown tg-themedropdown" [routerLink]="['/shop/cart']" title="Cart">
-                                <div href="javascript:;" id="tg-minicart" class="tg-btnthemedropdown bg-light"
-                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="tg-themebadge"
-                                        *ngIf="cartProducts.length > 0">{{cartProducts.length}}</span>
-                                    <svg fill="#404040" width="20" height="20" version="1.1" id="lni_lni-shopping-basket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                        x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
-                                    <g>
-                                        <path d="M56.4,19.6H54L47.5,3.2C47,2,45.7,1.5,44.6,1.9c-1.2,0.5-1.7,1.8-1.3,2.9l5.8,14.8H14.9l5.8-14.7c0.5-1.2-0.1-2.5-1.3-2.9
-                                            C18.3,1.5,17,2,16.5,3.2L10,19.6H7.6c-1.8,0-3.3,1.5-3.3,3.3V31c0,1.7,1.2,3,2.9,3.2L9.7,56c0.4,3.6,3.4,6.3,7,6.3h30.6
-                                            c3.6,0,6.6-2.7,7-6.3l2.5-21.8c1.6-0.2,2.9-1.6,2.9-3.2v-8.2C59.7,21,58.2,19.6,56.4,19.6z M8.8,24.1h46.4v5.7H8.8V24.1z
-                                            M47.3,57.8H16.7c-1.3,0-2.4-1-2.6-2.3l-2.4-21.2h40.6l-2.4,21.2C49.7,56.8,48.6,57.8,47.3,57.8z"/>
-                                        <path d="M21.8,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C24.1,39.8,23.1,38.8,21.8,38.8z"/>
-                                        <path d="M42.2,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C44.4,39.8,43.4,38.8,42.2,38.8z"/>
-                                    </g>
-                                    </svg>
-                                </div>
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -104,15 +116,7 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="tg-navigationholder">
                         <nav id="tg-nav" class="tg-nav">
-                            <div class="navbar-header" (click)="showMobileMenu()">
-                                <!-- <button type="button" class="navbar-toggle" data-toggle="collapse" aria-expanded="true" data-target="#tg-navigation"> -->
-                                    <button type="button" class="navbar-toggle">
-                                    <span class="sr-only">Toggle navigation</span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                            </div>
+
                             <div id="tg-navigation" class="collapse navbar-collapse tg-navigation" aria-expanded="true">
                                 <ul>
                                     <li class="menu-item-has-children menu-item-has-mega-menu">
@@ -191,9 +195,12 @@
                 </div>
             </div>
         </div>
-        <div class="layer"></div>
-        <div class="mobile-menu">
-            <app-mobile-menu (onChange)="onMobileMenuChange($event)"></app-mobile-menu>
-        </div>
+    </div>
+    <div class="layer"></div>
+    <div class="mobile-menu">
+        <app-mobile-menu (onChange)="onMobileMenuChange($event)"></app-mobile-menu>
     </div>
 </header>
+<div class="header-space">
+
+</div>

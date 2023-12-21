@@ -102,11 +102,13 @@ export class LandingHeaderComponent extends Vendor{
       case 'product-added-to-cart':
         this.loadOrder();
         this.getCart();
+        this.runAnimation();
         break;
 
       case 'payment-success-reset-order':
         this.loadOrder();
         this.getCart();
+        this.runAnimation();
         break;
 
       case 'wishlist-update':
@@ -217,6 +219,9 @@ export class LandingHeaderComponent extends Vendor{
   }
 
   public showMobileMenu() {
+    console.log('====================================');
+    console.log("i am calling");
+    console.log('====================================');
     this.eventService.fireGenericEvent({name: 'open-menu', payload: {groups: this.groups}});
     $('.layer').toggleClass('show');
     $('.mobile-menu').toggleClass('show');
@@ -228,6 +233,14 @@ export class LandingHeaderComponent extends Vendor{
         this.showMobileMenu();
         break;
     }
+  }
+
+  public runAnimation() {
+    $('.cart_bt').removeClass('bounce');
+    $('.cart_bt').addClass('bounce');
+    setTimeout(() => {
+      $('.cart_bt').removeClass('bounce');
+    }, 1000)
   }
 
   public logout() {

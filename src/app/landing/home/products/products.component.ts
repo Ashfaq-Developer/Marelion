@@ -120,7 +120,6 @@ export class ProductsComponent extends Vendor {
     } else {
       await this.updateProductQuantity(product.id, true, event);
     }
-    this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
   }
 
