@@ -26,7 +26,6 @@
 
 .tg-btn:hover {
     box-shadow: none;
-    /* border: 1px transparent; */
 }
 
 .login {
@@ -53,4 +52,145 @@
 .title {
     font-size: 3rem;
     font-weight: 600;
+}
+
+a{
+    color: #000 !important;
+}
+
+.content{
+    background-color: #f2f2f2;
+    padding: 2rem 5rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.wrapper{
+    height: 100vh;
+}
+
+input{
+    height: 50px !important;
+}
+
+.content .header .goback{
+    cursor: pointer;
+}
+
+.sub-content .title{
+    font-weight: 700;
+    line-height: 36px;
+    color: #000;
+    font-size: 32px;
+}
+
+.sub-content .text-color{
+    color: rgb(251, 217, 20);
+}
+
+.sub-content .description{
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 500;
+    color: #000;
+}
+
+.content .footer .policy{
+    color: #000;
+    font-size: 11px;
+}
+
+
+.sub-wrapper{
+    width: 50rem;
+    height: 100vh;
+    padding: 2rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.tg-btn {
+    font-size: 14px;
+    font-weight: 600;
+    color: white !important;
+    border-radius: 45px;
+    padding: 5px 0;
+}
+
+.get-icon{
+    position: relative;
+}
+
+.pass-icon{
+    position: absolute;
+    top: 36px;
+    right: 15px;
+}
+
+.tg-btn:hover {
+    box-shadow: none;
+}
+
+.tg-btns{
+    border: 1px solid;
+    border-radius: 45px;
+    padding: 7px 0px;
+}
+.tg-btns button{
+    background-color: transparent !important;
+}
+
+.create-account{
+    cursor: pointer;
+}
+
+@media (max-width: 767.98px) { 
+    .content{
+        height: 100% !important;
+        padding: 2rem 2rem;
+    }
+
+    .sub-content .title{
+        font-size: 22px;
+        line-height: 28px;
+    }
+
+    .sub-content .description{
+        font-size: 12px;
+    }
+
+    .sub-wrapper{
+        width: 100%;
+        padding: 2rem 1rem;
+    }
+}
+
+
+@media (max-width: 575.98px) { 
+
+    .content .header .logo{
+        width: 150px;
+    }
+    .content{
+        height: 100% !important;
+        padding: 2rem 2rem;
+    }
+
+    .sub-content .title{
+        font-size: 23px;
+    }
+
+    .sub-content .description{
+        font-size: 12px;
+    }
+
+    .sub-wrapper{
+        width: 100% !important;
+        height: 100%;
+        padding: 2rem 2rem;
+    }
 }

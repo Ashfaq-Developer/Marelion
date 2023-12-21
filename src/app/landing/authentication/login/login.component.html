@@ -1,8 +1,26 @@
-<div class="container-fluid container-wrap">
-    <div class="w-100 d-flex justify-content-center my-5 py-5">
-        <div class="card" style="padding: 2rem;">
-            <div class="card-body">
-                <h3 class="title text-center">Login</h3>
+<div class="wrapper">
+    <div class="row p-0 m-0">
+        <div class="col-lg-5 col-md-5 col-sm-6 p-0">
+            <div class="content">
+                <div class="header d-flex justify-content-between align-items-center">
+                    <img src="assets/images/arrow-left.png" class="goback" alt="" (click)="goBack()">
+                    <img src="assets/images/logo.png" class="logo" alt="">
+                    <div></div>
+                </div>
+
+                <div class="sub-content">
+                    <h1 class="title"><span class="text-color">Login</span> to your Marelion<br> account.</h1>
+                    <p class="description pt-3">Too many passwords?<br>You can now login with a one-time only code we will send on your email address, or verified mobile number saved on your Marelion account.<br> <br> Access your Marelion account using your email address to add<br> and verify your mobile number.</p>
+                    <!-- <p class="description">Access your Marelion account using your email address to add and verify your mobile number.</p> -->
+                </div>
+                <div class="footer">
+                    <p class="policy">Marelion UK - <a href="javascript:;">Cookie Policy</a> and <a href="javascript:;">Privacy Policy</a><br>
+                        © Inter Marelion Systems B.V. 1999-2023</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7 col-md-7 col-sm-6">
+            <div class="sub-wrapper">
                 <form [formGroup]="loginForm" *ngIf="ready" (ngSubmit)="login()">
                     <div class="alert alert-{{type}}" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
                     <div class="alert alert-danger" role="alert" *ngIf="isLoginFaild">Login failed.</div>
@@ -10,43 +28,39 @@
                     <div class="form-group mb-2">
                         <label class="mb-0" for="Email">Email <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'Email'" [control]="loginForm.controls['Email']">
-                            <input type="email" id="Email" class="form-control" formControlName="Email" inputAutoFocus>
+                            <input type="email" id="Email" class="form-control form-control-lg" formControlName="Email" inputAutoFocus>
                         </app-form-error-wrapper>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-2 get-icon">
                         <label class="mb-0" for="Password">Password <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'Password'" [control]="loginForm.controls['Password']">
-                            <input type="password" class="form-control" id="Password" formControlName="Password">
+                            <input [type]="getInputType(Field1)" class="form-control form-control-lg" id="Password" formControlName="Password">
+                            <a class="pass-icon" href="javascript:;" (click)="showPassword(Field1)">
+                                <i  [ngClass]="getIcon(Field1)"></i></a>
                         </app-form-error-wrapper>
                     </div>
-                <button type="submit" class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
+
+                    
+                    <button type="submit" class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
                     (click)="login()">{{httpProcess
                     ? 'Please wait...' :'Login'}}</button>
                 </form>
-
-                <p class="text-underline text-right"><u role="button" tabindex="0"
-                        [routerLink]="['/auth/signup']">Create Account</u></p>
-                <p class="text-center or">Or</p>
-                <div>
-                    <div class="d-flex justify-content-center">
-                        <div class="g_id_signin"
-                            id="google-button"
-                            data-type="standard"
-                            data-shape="rectangular"
-                            data-theme="filled_blue"
-                            data-text="continue_with"
-                            data-size="large"
-                            data-logo_alignment="left">
-                        </div>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <button class="tg-btn my-1 fb" [disabled]="httpProcess" (click)="loginWithFacebook()">
-                            <i class="fa-brands fa-facebook fa-lg" style="color: #ffffff;"></i>
-                            &nbsp;
-                            Login With Facebook
-                        </button>
-                    </div>
+                <p>Do not have an Marelion account yet? <span class="create-account" [routerLink]="['/auth/signup']">Create Account now:</span></p>
+                
+                <div class="d-flex justify-content-center">
+                    <div class="g_id_signin"
+                    id="google-button"
+                    data-type="standard"
+                    data-shape="rectangular"
+                    data-theme="filled_blue"
+                    data-text="continue_with"
+                    data-size="large"
+                    data-logo_alignment="left">
                 </div>
+            </div>
+            <div id="recaptcha" class="d-flex d-md-inline-flex justify-content-center mt-4">
+                <app-recaptcha (resolver)="recaptchaConfirmed($event)"></app-recaptcha>
+            </div>
             </div>
         </div>
     </div>

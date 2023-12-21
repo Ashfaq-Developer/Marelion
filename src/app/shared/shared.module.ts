@@ -10,6 +10,7 @@ import { ProductComponent } from './components/product/product.component';
 import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.component';
 import { AutoFocusDirective } from './components/directives/auto-focus.directive';
 import { CookiesComponent } from './components/cookies/cookies.component';
+import { EmptyRouterComponentComponent } from './components/empty-router-component/empty-router-component.component';
 
 
 @NgModule({
@@ -22,7 +23,8 @@ import { CookiesComponent } from './components/cookies/cookies.component';
     ProductComponent,
     MobileMenuComponent,
     AutoFocusDirective,
-    CookiesComponent
+    CookiesComponent,
+    EmptyRouterComponentComponent
   ],
   imports: [
     CommonModule,
@@ -37,7 +39,8 @@ import { CookiesComponent } from './components/cookies/cookies.component';
     ProductComponent,
     MobileMenuComponent,
     AutoFocusDirective,
-    CookiesComponent
+    CookiesComponent,
+    EmptyRouterComponentComponent
   ]
 })
 export class SharedModule { }

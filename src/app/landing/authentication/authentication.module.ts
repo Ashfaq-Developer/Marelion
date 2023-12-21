@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login/login.component';
 import { RouterModule } from '@angular/router';
@@ -9,6 +9,8 @@ import { AuthenticationGuard } from 'src/app/core/service/authentication.guard';
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { EmailAutoVerificationComponent } from './email-auto-verification/email-auto-verification.component';
 import { HomeComponent } from '../home/home/home.component';
+import { RecaptchaComponent } from './recaptcha/recaptcha.component';
+import { NgxCaptchaModule } from 'ngx-captcha';
 
 
 
@@ -18,11 +20,13 @@ import { HomeComponent } from '../home/home/home.component';
     ProfileComponent,
     SignUpComponent,
     EmailAutoVerificationComponent,
+    RecaptchaComponent,
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     SharedModule,
+    NgxCaptchaModule,
     RouterModule.forChild([
       {
         path: '',
@@ -46,6 +50,7 @@ import { HomeComponent } from '../home/home/home.component';
         component: HomeComponent
       }
     ])
-  ]
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AuthenticationModule { }

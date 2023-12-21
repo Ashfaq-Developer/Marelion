@@ -4,8 +4,7 @@ import { LandingWrapperComponent } from "./landing/landing-wrapper/landing-wrapp
 export const routes: Routes = [
     {
         path: '',
-        loadChildren: () => import('./landing/landing.module').then(m => m.LandingModule),
-        component: LandingWrapperComponent
+        loadChildren: () => import('./landing/landing.module').then(m => m.LandingModule)
     },
     {
         path: 'shop',
