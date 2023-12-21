@@ -245,6 +245,7 @@ export class LandingHeaderComponent extends Vendor{
         case 'logout':
             this.localstorageService.clearItem('credentials');
             this.localstorageService.clearItem('VENDOR_ORDER');
+            location.reload();
             this.modalRef.close();
             break;
       }
