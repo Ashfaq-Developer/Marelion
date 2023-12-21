@@ -52,7 +52,8 @@ export class PaymentComponent extends Vendor {
       }
       this.loadingFinished();
     } catch (error) {
-      this.loadingFinished();
+      this.alertService.errorMessage("Payment Failed!", "Payment transaction failed. Try again!");
+      this.router.navigate(['/shop/checkout']);
     }
   }
 

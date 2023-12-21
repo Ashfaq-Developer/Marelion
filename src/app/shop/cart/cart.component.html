@@ -43,7 +43,7 @@
                                                         <button type="button"(click)="updateProductQuantity(orderProduct?.product?.id, true, $event)"><i class="fa-solid fa-plus"></i></button>
                                                     </div>
                                                 </td>
-                                                <td class="text-center"><h4>{{orderProduct.subTotal | currency: "EUR" : "symbol"}}</h4></td>
+                                                <td class="text-center"><h4>{{orderProduct.total | currency: "EUR" : "symbol"}}</h4></td>
                                                 <td class="text-right">
                                                     <a href="javascript:;" (click)="removeItem(orderProduct?.orderId, orderProduct?.productId)">
                                                         <i class="fa-solid fa-x"></i>
