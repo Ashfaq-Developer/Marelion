@@ -11,6 +11,7 @@ import { AlertService } from 'src/app/shared/services/alert.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { Profile } from 'src/app/shared/models/user.modal';
+import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
 
 @Component({
   selector: 'app-checkout',
@@ -27,8 +28,7 @@ export class CheckoutComponent extends Vendor {
   public defaultAddress: CustomerAddress = null;
   public postages: any[] = [];
   public postageEnum = PostageEnum;
-
-
+  private readonly VENDOR_ORDER: string = "VENDOR_ORDER";
 
   constructor(
     private modalService: NgbModal,
@@ -39,7 +39,8 @@ export class CheckoutComponent extends Vendor {
     protected override alertService: AlertService,
     protected authenticationSercvice: AuthenticationService,
     private applicationData: ApplicationDataService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private localStorageService: LocalStorageService
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationSercvice);
 
@@ -99,13 +100,24 @@ export class CheckoutComponent extends Vendor {
     try {
       this.httpProcessStart();
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
-      if(response?.link != null){
-        window.location.href = response.link;
+      if(this.viewMode != 'cod') {
+        if(response?.link != null){
+          window.location.href = response.link;
+        }
+      } else {
+        this.clearOrder();
+        this.alertService.sucessMessage("Order Placed!", `your order ${this.currentOrder.uuid} has been placeed`);
+        this.router.navigate(['/shop/my-orders']);
       }
       this.httpProcessEnd();
     } catch (error) {
       this.httpProcessEnd();
     }
+  }
+
+  private clearOrder() {
+    this.localStorageService.clearItem(this.VENDOR_ORDER);
+    this.eventService.fireGenericEvent({ name: 'payment-success-reset-order' });
   }
 
   private async getCart() {
