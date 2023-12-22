@@ -49,15 +49,17 @@
                     </div>
                     <div class="my-3 px-4">
                         <div class="row">
-                            <div class="col-12">
-                                <label for="">
-                                <input type="radio" value="13" name="postage" checked (click)="changePostage(13)">
-                                DELIVERY TO YOUR DOOR</label>
+                            <div class="col-12" *ngIf="secondLoading">
+                                <h4 class="text-center my-5 py-5">Loadding... </h4>
                             </div>
-                            <div class="col-12">
-                                <label for="">
-                                <input type="radio" value="14" name="postage" (click)="changePostage(14)">
-                                EXPRESS BRANCH</label>
+                            <div class="col-12" *ngIf="!secondLoading && postages.length == 0">
+                                <h4 class="text-center my-5 py-5">Address not selected.</h4>
+                            </div>
+                            <div class="col-12" *ngFor="let postage of postages">
+                                <label for="postage-{{postage.id}}" class="custom-radio">
+                                    <input type="radio" id="postage-{{postage.id}}" value="{{postage.id}}" name="postage" [defaultChecked]="postage.id == this.postageEnum.DELIVERY_TO_YOUR_DOOR" (change)="changePostage(postage.id)">
+                                    {{postage.name}}
+                                </label>
                             </div>
                         </div>
                     </div>

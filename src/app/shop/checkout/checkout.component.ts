@@ -25,6 +25,8 @@ export class CheckoutComponent extends Vendor {
   public profile: Profile = null;
   public addressList: CustomerAddress[];
   public defaultAddress: CustomerAddress = null;
+  public postages: any[] = [];
+  public postageEnum = PostageEnum;
 
 
 
@@ -78,6 +80,9 @@ export class CheckoutComponent extends Vendor {
       if (this.addressList != null) {
         this.defaultAddress = this.addressList.find(address => address.isDefaultAddress == true);
       }
+      if(this.addressList.length > 0) {
+        this.getPostage(this.defaultAddress.country);
+      }
       this.loadingFinished();
       this.cdr.checkNoChanges();
     } catch (error) {
@@ -87,6 +92,7 @@ export class CheckoutComponent extends Vendor {
 
   selectedAddress(address) {
     this.defaultAddress = address;
+    this.getPostage(this.defaultAddress.country);
   }
 
   public async payForOrder(paymentType: string) {
@@ -119,10 +125,22 @@ export class CheckoutComponent extends Vendor {
   }
 
   public changePostage(postageId: number) {
-    this.secondLoadingStart();
+    if(this.secondLoading) {
+      return;
+    }
     this.calculateShippingCost(postageId);
-    this.secondLoadingFinished();
     this.loadOrder();
+  }
+
+  private async getPostage(countryCode: string) {
+    try {
+      this.secondLoadingStart();
+      const response: any = await this.vendorServce.recalculateOrderPostage(countryCode, 'any');
+      this.postages = response.postages;
+      this.secondLoadingFinished();
+    } catch (error) {
+
+    }
   }
 
 }
