@@ -19,7 +19,7 @@ import { LocalStorageService } from 'src/app/landing/authentication/local-storag
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent extends Vendor {
-  public viewMode = 'cod';
+  public viewMode = 'jcc';
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
@@ -106,7 +106,7 @@ export class CheckoutComponent extends Vendor {
         }
       } else {
         this.clearOrder();
-        this.alertService.sucessMessage("Order Placed!", `your order ${this.currentOrder.uuid} has been placeed`);
+        this.alertService.sucessMessage("Order Placed!", `Your order ${this.currentOrder.uuid} has completed`);
         this.router.navigate(['/shop/my-orders']);
       }
       this.httpProcessEnd();
