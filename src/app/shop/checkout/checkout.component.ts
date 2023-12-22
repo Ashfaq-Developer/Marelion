@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { CreateUpdateAddressComponent } from '../create-update-address/create-update-address.component';
-import { Vendor } from 'src/app/shared/Vendor';
+import { PostageEnum, Vendor } from 'src/app/shared/Vendor';
 import { Router } from '@angular/router';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
@@ -45,6 +45,7 @@ export class CheckoutComponent extends Vendor {
 
   ngOnInit() {
     this.getCart();
+    this.getShipingCost();
     this.getCustomerWithAddress();
   }
 
@@ -109,6 +110,19 @@ export class CheckoutComponent extends Vendor {
       this.router.navigate(['/home']);
     }
     this.loadingFinished();
+  }
+
+  private getShipingCost() {
+    if(this.productsCount() > 0) {
+      this.calculateShippingCost(PostageEnum.DELIVERY_TO_YOUR_DOOR);
+    }
+  }
+
+  public changePostage(postageId: number) {
+    this.secondLoadingStart();
+    this.calculateShippingCost(postageId);
+    this.secondLoadingFinished();
+    this.loadOrder();
   }
 
 }

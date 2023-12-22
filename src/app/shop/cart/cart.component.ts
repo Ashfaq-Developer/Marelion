@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
+import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
-import { Vendor } from 'src/app/shared/Vendor';
+import { PostageEnum, Vendor } from 'src/app/shared/Vendor';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
 import { Product } from 'src/app/shared/models/vendor.model';
 import { AlertService } from 'src/app/shared/services/alert.service';
@@ -25,6 +26,7 @@ export class CartComponent extends Vendor {
   public total: number = 0;
   public grandTotal: number = 0;
   public tax: number = 0;
+  public customerHasAddress = null;
 
 
   constructor(
@@ -35,14 +37,18 @@ export class CartComponent extends Vendor {
     protected vendorServce: VendorService,
     protected applicationEventService: ApplicationEventService,
     protected override sharedService: SharedService,
-    protected override alertService: AlertService
+    protected override alertService: AlertService,
+    private applicationDataService: ApplicationDataService
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationService);
   }
 
   ngOnInit() {
     this.applicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
-    this.calculation();
+    this.getProfileAddress();
+    setTimeout(() => {
+      this.getShipingCost();
+    }, 1000)
   }
 
 
@@ -50,7 +56,7 @@ export class CartComponent extends Vendor {
   private eventHandler(event: GenericEvent) {
     switch (event.name) {
       case 'product-added-to-cart':
-        this.calculation();
+        this.getShipingCost();
         break;
 
       default:
@@ -60,12 +66,12 @@ export class CartComponent extends Vendor {
 
   public async increaseQuanity(product_: Product, event: any) {
     await this.updateProductQuantity(product_.id, true, event);
-    this.calculation();
+    this.getShipingCost();
   }
 
   public async decreaseQuanity(product_: Product, event: any) {
     await this.updateProductQuantity(product_.id, false, event);
-    this.calculation();
+    this.getShipingCost();
   }
 
   public onChangeQuanity(product_: Product, event: any) {
@@ -84,12 +90,13 @@ export class CartComponent extends Vendor {
       });
     }
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
-    this.calculation();
+    this.getShipingCost();
   }
 
-  private calculation() {
-    this.total = 0;
-
+  private getShipingCost() {
+    if(this.productsCount() > 0) {
+      this.calculateShippingCost(PostageEnum.DELIVERY_TO_YOUR_DOOR);
+    }
   }
 
   public removeProduct(product_: Product) {
@@ -99,7 +106,7 @@ export class CartComponent extends Vendor {
       }
     });
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
-    this.calculation();
+    this.getShipingCost();
   }
 
   public goToCheckout() {
@@ -109,6 +116,12 @@ export class CartComponent extends Vendor {
       this.router.navigate(['/shop/checkout']);
     }
   }
+
+  private async getProfileAddress() {
+    let user = await this.applicationDataService.getUser();
+    this.customerHasAddress = user.customerDetails.addresses.length > 0;
+  }
+
   public goBack() {
     history.back();
   }
