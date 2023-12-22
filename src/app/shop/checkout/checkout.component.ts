@@ -18,7 +18,7 @@ import { Profile } from 'src/app/shared/models/user.modal';
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent extends Vendor {
-  public viewMode = 'jcc';
+  public viewMode = 'cod';
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
