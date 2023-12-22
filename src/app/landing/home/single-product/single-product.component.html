@@ -60,19 +60,19 @@
                                         <div class="tg-booktitle">
                                             <h4>{{product.name}}</h4>
                                         </div>
-                                        <span class="tg-bookwriter">By: <a href="javascript:;">{{product.supplier.name}}</a></span>
+                                        <span class="tg-bookwriter">By: {{product.supplier.name}}</span>
                                         <div class="tg-description">
                                             <p [innerHTML]="product.description"></p>
                                         </div>
                                         <div class="tg-postbookcontent mt-0">
                                             <span class="tg-bookprice mb-2">
-                                                <ins>
-                                                    <div class="badge badge-dark bg-dark"><h3 class="text-white m-0 fw-bold">{{product.retailPrice | currency: 'EUR' : 'symbol'}}</h3></div>
-                                                </ins>
+                                                <div class="d-flex">
+                                                    <div class="badge badge-dark bg-dark">
+                                                        <h3 class="text-white m-0 fw-bold">{{product.retailPrice | currency: 'EUR' : 'symbol'}}</h3>
+                                                    </div>
+                                                </div>
                                             </span>
-                                            <ul class="tg-delevrystock w-100 px-0">
-                                                <li class="d-flex"><span>Status: <em>In Stock</em></span></li>
-                                            </ul>
+                                            <p *ngIf="availableStock > 0">{{availableStock}} units available</p>
                                             <p>For more quantity please contact the seller.</p>
                                             <div class="w-100 d-flex justify-content-start align-items-center">
                                                 <div class="d-flex quantity-wrapper justify-content-center">

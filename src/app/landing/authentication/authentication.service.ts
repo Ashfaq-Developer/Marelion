@@ -10,7 +10,7 @@ import { environment } from '@env/environment';
 @Injectable({
   providedIn: 'root',
 })
-export class AuthenticationService{
+export class AuthenticationService {
   protected _credentials: Credentials | null;
   protected authType = 'User';
   protected credentialsKey = 'credentials';
@@ -22,7 +22,6 @@ export class AuthenticationService{
   private readonly URL_SIGNUP: string = 'auth/register';
   private baseUrl: string;
   public onAuthenticationChange = new EventEmitter<AuthenticationEvent>();
-  // private readonly URL_UPDATE_PASSWORD: string = 'auth/user/password-update';
 
   constructor(
     protected httpClient: HttpClient,
