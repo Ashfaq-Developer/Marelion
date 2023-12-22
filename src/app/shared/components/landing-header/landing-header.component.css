@@ -133,6 +133,30 @@ ul li {
     min-height: 65px !important;
 }
 
+.tg-header {
+    position: fixed;
+    background-color: #fff;
+}
+
+.header-space {
+    height: 136px;
+}
+
+.navbar-toggle {
+    margin: 0 !important;
+    margin-left: 10px !important;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+.bounce {
+    animation: bounce 0.5s;
+}
+
 @media (max-width: 480px) {
     .tg-headervtwo .tg-formsearch fieldset button {
         width: 6rem !important;
@@ -154,6 +178,15 @@ ul li {
 
     .tg-navigation {
         height: 50vh;
+    }
+    .header-space {
+        height: 220px;
+    }
+    .navbar-toggle  {
+        display: block !important;
+    }
+    .tg-navigationarea {
+        display: none !important;
     }
 }
 
@@ -194,6 +227,15 @@ ul li {
 @media only screen and (max-width: 576px){
     .mobile-menu {
         width: 100%;
+    }
+}
+
+@media (min-width: 991px) {
+    .navbar-toggle  {
+        display: none !important;
+    }
+    .tg-navigationarea {
+        display: block !important;
     }
 }
 

@@ -1,3 +1,6 @@
 .tg-middlecontainer .tg-logo{
     width: 150px;
 }
+.contact-cover {
+    object-fit: cover;
+}

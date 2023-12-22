@@ -10,8 +10,8 @@
 }
 
 .order-list{
-    border-bottom: 1px solid;
-    margin: 20px 0px;
+    /* border-bottom: 1px solid;
+    margin: 20px 0px; */
 }
 
 .table-header p{
@@ -33,19 +33,7 @@
     vertical-align: top;
     padding-bottom: 10px;
 } */
-table > thead > tr > th,
-table > tbody > tr > th,
-table > tfoot > tr > th,
-table > thead > tr > td,
-table > tbody > tr > td,
-table > tfoot > tr > td {
-	/* border-top: 1px solid #dbdbdb; */
-	border-bottom: 1px solid #dbdbdb !important;
-	line-height: 2.5;
-	padding: 5px 10px;
-	text-align: center;
-	vertical-align: top;
-}
+
 
 .tg-sectionspace{
     padding: 0px !important;

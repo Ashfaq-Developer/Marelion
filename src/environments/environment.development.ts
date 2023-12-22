@@ -3,5 +3,6 @@ export const environment = {
     production: false,
     serverUrl: 'http://localhost:5100/api/',
     server: "https://localhost:5100/",
-    companyId: 1
+    companyId: 1,
+    storeId: 1
 };

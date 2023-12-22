@@ -30,6 +30,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_GET_CURRENT_USER_WISHLIST: string = 'wishlist/list-by-user';
   private readonly URL_ADD_PRODUCT_IN_WISHLIST: string = 'wishlist/create';
   private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';
+  private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
 
 
   constructor(
@@ -78,6 +79,10 @@ export class SharedService extends BaseAPIClass {
 
    public async asyncCreateWishlist(payload: WishlistPayload) {
     return firstValueFrom(this.postAsync<Response>(this.URL_ADD_PRODUCT_IN_WISHLIST, payload, {}, false));
+   }
+
+   public async asyncMessageRequestToStoreManager(payload: any) {
+    return firstValueFrom(this.postAsync<Response>(this.URL_MESSAGE_REQUEST_TO_STORE_MANAGER, payload, {}, true));
    }
 
    public async asyncDeleteWishlist(id: number) {

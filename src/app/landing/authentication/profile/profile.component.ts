@@ -101,7 +101,7 @@ export class ProfileComponent extends Vendor {
     } catch (error) {
       this.httpProcessPassword = false;
       if (error?.error?.errors != null && error.error.errors.length) {
-        this.alertService.errorMessage(null, error.error.errors[0]?.message);
+        this.alertService.errorMessage('', error.error.errors[0]?.message);
       }
     }
   }

@@ -7,7 +7,7 @@
                     Items ({{getOrderProducts().length}})
                 </h2>
             </div>
-            <div class="row">
+            <div class="row" *ngIf="!loading">
                 <div class="col-md-6">
                     <div class="header p-2 px-4 rounded mb-2 bg-dark d-flex justify-content-between">
                         <h4 class="m-0 text-white">Shipping</h4>
@@ -39,6 +39,26 @@
                                 </div>
                             </div>
 
+                        </div>
+                    </div>
+
+                    <div class="header p-2 px-4 rounded mb-2 bg-dark d-flex justify-content-between">
+                        <h4 class="m-0 text-white">Shipping Method</h4>
+                        <div>
+                        </div>
+                    </div>
+                    <div class="my-3 px-4">
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="">
+                                <input type="radio" value="13" name="postage" checked (click)="changePostage(13)">
+                                DELIVERY TO YOUR DOOR</label>
+                            </div>
+                            <div class="col-12">
+                                <label for="">
+                                <input type="radio" value="14" name="postage" (click)="changePostage(14)">
+                                EXPRESS BRANCH</label>
+                            </div>
                         </div>
                     </div>
 
@@ -87,15 +107,22 @@
                             <h4 class="mb-0 my-2 mb-2">Tax ({{taxPercentage}}%)</h4>
                             <h4 class="mb-0 my-2 mb-2">{{getVatAmount() | currency: "EUR" : "symbol"}}</h4>
                         </div>
+                        <div class="d-flex justify-content-between">
+                            <h4 class="mb-0 my-2 mb-2">Shipping Cost</h4>
+                            <h4 class="mb-0 my-2 mb-2">{{currentOrder.shippingCost| currency: "EUR" : "symbol"}}</h4>
+                        </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h3 class="mb-0">Total</h3>
-                            <h3 class="mb-0">{{getTotalWithVat() | currency: "EUR" : "symbol"}}</h3>
+                            <h3 class="mb-0 fw-bold">Total</h3>
+                            <h3 class="mb-0 fw-bold">{{getTotalWithVat() | currency: "EUR" : "symbol"}}</h3>
                         </div>
                     </div>
                     <div>
                         <button class="tg-btn" [disabled]="addressList.length == 0 || httpProcess" (click)="payForOrder('jcc')">{{httpProcess ? 'Please wait...' : 'Proceed to pay'}}</button>
                     </div>
                 </div>
+            </div>
+            <div class="text-center" *ngIf="loading">
+                <h3 class="my-5 py-5">Loading...</h3>
             </div>
         </div>
     </div>

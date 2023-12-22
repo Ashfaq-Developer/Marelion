@@ -115,7 +115,8 @@ export abstract class BaseAPIClass {
       'no-redirect': 'true',
       'auth-type': this.authService.getAuthType(),
       'Authorization': token ? this.getAuthorizationHeader(token) : '',
-      'Company-Id': String(environment.companyId)
+      'Company-Id': String(environment.companyId),
+      'Store': String(environment.storeId)
     };
     return headers;
   }

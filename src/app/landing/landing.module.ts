@@ -10,6 +10,7 @@ import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { SecurityComponent } from './security/security.component';
 import { EmptyRouterComponentComponent } from '../shared/components/empty-router-component/empty-router-component.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -18,6 +19,7 @@ import { EmptyRouterComponentComponent } from '../shared/components/empty-router
   imports: [
     CommonModule,
     SharedModule,
+    ReactiveFormsModule,
     RouterModule.forChild([
       {
         path: '',

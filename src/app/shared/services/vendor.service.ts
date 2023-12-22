@@ -35,7 +35,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_REMOVE_ALL_PRODUCT_FROM_ORDER: string = 'order/remove-all-products';
   private readonly URL_GET_FEATURED_CATEGORIES: string  = 'open/category/featured';
   private readonly URL_GET_FEATURED_GROUPS: string  = 'open/groups/featured';
-  private readonly URL_GET_PENDING_ORDER: string = 'order/pending';
+  private readonly URL_GET_PENDING_ORDER: string = 'order/get-by-cutomer/{customerId}';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -78,8 +78,8 @@ export class VendorService extends BaseAPIClass {
     return await firstValueFrom(this.getAsync<any>(url, {}, {}, false));
   }
 
-  public async getCustomerPendingOrder() {
-    return await firstValueFrom(this.getAsync<any>(this.URL_GET_PENDING_ORDER, {}, {}, false));
+  public async getCustomerPendingOrder(customerId: number) {
+    return await firstValueFrom(this.getAsync<any>(this.URL_GET_PENDING_ORDER.replace('{customerId}', customerId.toString()), {}, {}, false));
   }
 
   public async getPendingOrder(orderID: number) {

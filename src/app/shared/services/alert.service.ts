@@ -27,9 +27,10 @@ export class AlertService {
             title,
             text: message,
             icon,
-            // timer,
+            timer,
             showConfirmButton: false,
-            footer: `<a href="${redirectLink}">${linkText}</a>`
+            footer: linkText!=null ? `<a href="${redirectLink}">${linkText}</a>` : null,
+
           });
     }
 

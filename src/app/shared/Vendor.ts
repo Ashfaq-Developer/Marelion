@@ -1,6 +1,6 @@
 import { Router } from "@angular/router";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { MediaLink, Order, OrderProduct, OrderResponse } from "./models/vendor.model";
+import { MediaLink, Order, OrderProduct, OrderResponse, OrderResponseData } from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -345,4 +345,20 @@ export class Vendor extends AbstractBaseComponent {
     return this.getProductImage(thumb.uuid, thumb.extension);
   }
 
+  public async calculateShippingCost(postageId: number) {
+    try {
+      const response:OrderResponseData = await this.vendorService.recalculateOrderPostageRate(postageId, this.currentOrder.id);
+      this.currentOrder = response.order;
+      this.vendorService.saveCurrentOrder(this.currentOrder);
+    } catch (error) {
+      this.alertService.errorMessage('Shipping calculation order', error);
+      this.loadOrder();
+    }
+  }
+
+}
+
+export enum PostageEnum {
+  DELIVERY_TO_YOUR_DOOR = 13,
+  EXPRESS_BRANCH = 14
 }
