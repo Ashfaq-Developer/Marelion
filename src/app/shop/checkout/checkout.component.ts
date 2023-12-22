@@ -11,6 +11,7 @@ import { AlertService } from 'src/app/shared/services/alert.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { Profile } from 'src/app/shared/models/user.modal';
+import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
 
 @Component({
   selector: 'app-checkout',
@@ -18,15 +19,16 @@ import { Profile } from 'src/app/shared/models/user.modal';
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent extends Vendor {
-  public viewMode = 'jcc';
+  public viewMode = 'cod';
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
   public profile: Profile = null;
   public addressList: CustomerAddress[];
   public defaultAddress: CustomerAddress = null;
-
-
+  public postages: any[] = [];
+  public postageEnum = PostageEnum;
+  private readonly VENDOR_ORDER: string = "VENDOR_ORDER";
 
   constructor(
     private modalService: NgbModal,
@@ -37,7 +39,8 @@ export class CheckoutComponent extends Vendor {
     protected override alertService: AlertService,
     protected authenticationSercvice: AuthenticationService,
     private applicationData: ApplicationDataService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private localStorageService: LocalStorageService
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationSercvice);
 
@@ -78,6 +81,9 @@ export class CheckoutComponent extends Vendor {
       if (this.addressList != null) {
         this.defaultAddress = this.addressList.find(address => address.isDefaultAddress == true);
       }
+      if(this.addressList.length > 0) {
+        this.getPostage(this.defaultAddress.country);
+      }
       this.loadingFinished();
       this.cdr.checkNoChanges();
     } catch (error) {
@@ -87,19 +93,31 @@ export class CheckoutComponent extends Vendor {
 
   selectedAddress(address) {
     this.defaultAddress = address;
+    this.getPostage(this.defaultAddress.country);
   }
 
   public async payForOrder(paymentType: string) {
     try {
       this.httpProcessStart();
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
-      if(response?.link != null){
-        window.location.href = response.link;
+      if(this.viewMode != 'cod') {
+        if(response?.link != null){
+          window.location.href = response.link;
+        }
+      } else {
+        this.clearOrder();
+        this.alertService.sucessMessage("Order Placed!", `your order ${this.currentOrder.uuid} has been placeed`);
+        this.router.navigate(['/shop/my-orders']);
       }
       this.httpProcessEnd();
     } catch (error) {
       this.httpProcessEnd();
     }
+  }
+
+  private clearOrder() {
+    this.localStorageService.clearItem(this.VENDOR_ORDER);
+    this.eventService.fireGenericEvent({ name: 'payment-success-reset-order' });
   }
 
   private async getCart() {
@@ -119,10 +137,22 @@ export class CheckoutComponent extends Vendor {
   }
 
   public changePostage(postageId: number) {
-    this.secondLoadingStart();
+    if(this.secondLoading) {
+      return;
+    }
     this.calculateShippingCost(postageId);
-    this.secondLoadingFinished();
     this.loadOrder();
+  }
+
+  private async getPostage(countryCode: string) {
+    try {
+      this.secondLoadingStart();
+      const response: any = await this.vendorServce.recalculateOrderPostage(countryCode, 'any');
+      this.postages = response.postages;
+      this.secondLoadingFinished();
+    } catch (error) {
+
+    }
   }
 
 }
