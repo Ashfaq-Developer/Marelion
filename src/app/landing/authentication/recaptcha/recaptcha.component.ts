@@ -14,7 +14,6 @@ export class RecaptchaComponent {
   }
 
   public handleSuccess(event: any) {
-    console.log('recaptcha status resolved', event);
-
+    this.resolver.emit({status: 'resolve'});
   }
 }

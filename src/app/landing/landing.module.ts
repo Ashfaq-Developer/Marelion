@@ -31,32 +31,10 @@ import { ReactiveFormsModule } from '@angular/forms';
         loadChildren: () => import('./authentication/authentication.module').then(m => m.AuthenticationModule),
         component: EmptyRouterComponentComponent
       },
-      {
-        path: 'contact',
-        component: ContactComponent
-      },
-      {
-        path: 'about-us',
-        component: AboutComponent
-      },
-      {
-        path: 'cookies',
-        component: CookiesComponent
-      },
-      {
-        path: 'terms-of-use',
-        component: TermsOfUseComponent
-      },
-      {
-        path: 'privacy-and-personal-data-protection',
-        component: PrivacyPolicyComponent
-      },
-      {
-        path: 'transaction-security',
-        component: SecurityComponent
-      }
+
     ])
   ],
+  exports: [ContactComponent, AboutComponent, CookiesComponent, TermsOfUseComponent, PrivacyPolicyComponent, SecurityComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class LandingModule { }

@@ -1,5 +1,5 @@
 <div class="wrapper">
-    <div class="row">
+    <div class="row custon-row">
         <div class="col-lg-5 col-md-5 col-sm-6">
             <div class="content">
                 <div class="header d-flex justify-content-between align-items-center">
@@ -8,22 +8,21 @@
                     <div></div>
                 </div>
 
-                <div class="sub-content">
-                    <h1 class="title"><span class="text-color">Login</span> to your Marelion<br> account.</h1>
-                    <p class="description pt-3">Too many passwords?<br>You can now login with a one-time only code we will send on your email address, or verified mobile number saved on your IKEA account.</p>
-                    <p class="description">Access your Marelion account using your email address to add and verify your mobile number.</p>
+                <div class="sub-content m-auto">
+                    <h1 class="title"><span class="text-color">Create</span> your {{store?.name}}<br> account.</h1>
+                    <p class="description">Access your {{store?.name}} account using your email address to add and verify your mobile number.</p>
                 </div>
                 <div class="footer">
-                    <p class="policy">Marelion UK - <a href="javascript:;">Cookie Policy</a> and <a href="javascript:;">Privacy Policy</a><br>
-                        © Inter IKEA Systems B.V. 1999-2023</p>
+                    <p class="policy">{{store?.name}} - <a href="javascript:;" [routerLink]="['/cookies']">Cookie Policy</a> and <a href="javascript:;" [routerLink]="['/privacy-and-personal-data-protection']">Privacy Policy</a><br>
+                        © Designed & Powered By <a href="https://digibitstech.com">Digibits Technologies </a></p>
                 </div>
             </div>
         </div>
         <div class="col-lg-7 col-md-7 col-sm-6">
-            <div class="sub-wrapper">
-                <div class="alert alert-danger" role="alert" *ngIf="isUserExists">Email already exists.</div>
-                <div class="alert alert-danger" role="alert" *ngIf="isSignupFailed">Signup failed.</div>
-                <div class="alert alert-success" role="alert" *ngIf="isSignSuccess">
+            <div class="sub-wrapper m-auto">
+                <div class="alert alert-danger w-100" role="alert" *ngIf="isUserExists">Email already exists.</div>
+                <div class="alert alert-danger w-100" role="alert" *ngIf="isSignupFailed">Signup failed.</div>
+                <div class="alert alert-success w-100" role="alert" *ngIf="isSignSuccess">
                     <h4 class="alert-heading">Account Created!</h4>
                     <p>A verification email has been sent to your email address. Please check your inbox and follow
                         the instructions to complete the verification process</p>
@@ -57,17 +56,18 @@
                     <div class="form-group mb-2">
                         <label class="mb-0">Confirm Password <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'ConfirmationPassword'"
-                            [control]="signupForm.controls['ConfirmationPassword']">
-                            <input type="password" class="form-control" formControlName="ConfirmationPassword">
-                        </app-form-error-wrapper>
+                        [control]="signupForm.controls['ConfirmationPassword']">
+                        <input type="password" class="form-control" formControlName="ConfirmationPassword">
+                    </app-form-error-wrapper>
+                    <div class="d-flex justify-content-center mt-3">
+                        <app-recaptcha (resolver)="recaptchaConfirmed($event)"></app-recaptcha>
                     </div>
-                    <button type="submit" class="tg-btn signup w-100 my-2" [disabled]="!signupForm.valid|| httpProcess"
-                        >{{httpProcess
-                        ? 'Please wait...' : 'Signup'}}</button>
+                </div>
+                    <button type="submit" class="tg-btn w-100 my-2" [disabled]="!signupForm.valid|| httpProcess || !recaptchaStatus"
+                        >{{httpProcess ? 'Please wait...' : 'Signup'}}</button>
                 </form>
-                <p class="text-underline text-right"><u role="button" tabindex="0" [routerLink]="['/auth']">Already have
-                    an account? Login</u></p>
-
+                <p class="text-underline text-right">Already have
+                    an account? <a role="button" tabindex="0" [routerLink]="['/auth']">Login</a></p>
                 <div class="d-flex justify-content-center">
                     <div class="g_id_signin"
                         id="google-button"
@@ -78,9 +78,6 @@
                         data-size="large"
                         data-logo_alignment="left">
                     </div>
-                </div>
-                <div id="recaptcha" class="d-flex d-md-inline-flex justify-content-center mt-4">
-                    <app-recaptcha (resolver)="recaptchaConfirmed($event)"></app-recaptcha>
                 </div>
             </div>
         </div>

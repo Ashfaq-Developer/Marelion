@@ -9,6 +9,12 @@ import { CategoriesComponent } from './categories/categories.component';
 import { PaymentComponent } from './payment/payment-component.component';
 import { ProductSearchComponent } from './product-search/product-search.component';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { ContactComponent } from '../contact/contact.component';
+import { AboutComponent } from '../authentication/about/about.component';
+import { CookiesComponent } from '../cookies/cookies.component';
+import { TermsOfUseComponent } from '../terms-of-use/terms-of-use.component';
+import { PrivacyPolicyComponent } from '../privacy-policy/privacy-policy.component';
+import { SecurityComponent } from '../security/security.component';
 
 
 
@@ -54,6 +60,30 @@ import { NgxPaginationModule } from 'ngx-pagination';
       {
         path: 'payment/check/:uuid/:type',
         component: PaymentComponent
+      },
+      {
+        path: 'contact',
+        component: ContactComponent
+      },
+      {
+        path: 'about-us',
+        component: AboutComponent
+      },
+      {
+        path: 'cookies',
+        component: CookiesComponent
+      },
+      {
+        path: 'terms-of-use',
+        component: TermsOfUseComponent
+      },
+      {
+        path: 'privacy-and-personal-data-protection',
+        component: PrivacyPolicyComponent
+      },
+      {
+        path: 'transaction-security',
+        component: SecurityComponent
       }
     ])
   ]

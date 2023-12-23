@@ -8,18 +8,17 @@
                     <div></div>
                 </div>
 
-                <div class="sub-content">
-                    <h1 class="title"><span class="text-color">Login</span> to your Marelion<br> account.</h1>
-                    <p class="description pt-3">Too many passwords?<br>You can now login with a one-time only code we will send on your email address, or verified mobile number saved on your Marelion account.<br> <br> Access your Marelion account using your email address to add<br> and verify your mobile number.</p>
-                    <!-- <p class="description">Access your Marelion account using your email address to add and verify your mobile number.</p> -->
+                <div class="sub-content m-auto">
+                    <h1 class="title"><span class="text-color">Login</span> to your {{store?.name}}<br> account.</h1>
+                    <p class="description pt-3">Access your {{store?.name}} account using your email address.</p>
                 </div>
                 <div class="footer">
-                    <p class="policy">Marelion UK - <a href="javascript:;">Cookie Policy</a> and <a href="javascript:;">Privacy Policy</a><br>
-                        © Inter Marelion Systems B.V. 1999-2023</p>
+                    <p class="policy">{{store?.name}} - <a href="javascript:;" [routerLink]="['/cookies']">Cookie Policy</a> and <a href="javascript:;" [routerLink]="['/privacy-and-personal-data-protection']">Privacy Policy</a><br>
+                        © Designed & Powered By <a href="https://digibitstech.com">Digibits Technologies </a></p>
                 </div>
             </div>
         </div>
-        <div class="col-lg-7 col-md-7 col-sm-6">
+        <div class="col-lg-7 col-md-7 col-sm-6 d-flex justify-content-center">
             <div class="sub-wrapper">
                 <form [formGroup]="loginForm" *ngIf="ready" (ngSubmit)="login()">
                     <div class="alert alert-{{type}}" role="alert" *ngIf="routeMessage">{{routeMessage}}</div>
@@ -39,14 +38,16 @@
                                 <i  [ngClass]="getIcon(Field1)"></i></a>
                         </app-form-error-wrapper>
                     </div>
+                    <div class="form-group mb-2 mt-3 d-flex justify-content-center">
+                        <app-recaptcha (resolver)="recaptchaConfirmed($event)"></app-recaptcha>
+                    </div>
 
-                    
-                    <button type="submit" class="tg-btn login w-100 my-2" [disabled]="!loginForm.valid || httpProcess"
+                    <button type="submit" class="tg-btn w-100 my-2" [disabled]="!loginForm.valid || httpProcess || !recaptchaStatus"
                     (click)="login()">{{httpProcess
                     ? 'Please wait...' :'Login'}}</button>
                 </form>
-                <p>Do not have an Marelion account yet? <span class="create-account" [routerLink]="['/auth/signup']">Create Account now:</span></p>
-                
+                <p>Do not have an Marelion account yet? <a href="javascript:;" class="create-account" [routerLink]="['/auth/signup']">Create Account</a></p>
+
                 <div class="d-flex justify-content-center">
                     <div class="g_id_signin"
                     id="google-button"
@@ -58,9 +59,7 @@
                     data-logo_alignment="left">
                 </div>
             </div>
-            <div id="recaptcha" class="d-flex d-md-inline-flex justify-content-center mt-4">
-                <app-recaptcha (resolver)="recaptchaConfirmed($event)"></app-recaptcha>
-            </div>
+
             </div>
         </div>
     </div>
