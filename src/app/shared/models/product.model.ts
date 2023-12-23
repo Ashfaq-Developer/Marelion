@@ -70,7 +70,19 @@ export interface ProductPaginate {
     productId: number,
     productImage: Blob,
     links: Link[];
-    media?: any
+    media?: any;
+    storeStocks?: StoreStock[]
+  }
+
+  export interface StoreStock {
+    id: number
+    productId: number
+    storeId: number
+    available: number
+    expired: number
+    faulty: number
+    createdAt: string
+    updatedAt: string
   }
 
   export interface Supplier {

@@ -4,18 +4,17 @@ import { Product, ProductPaginate } from 'src/app/shared/models/product.model';
 import { SharedService } from 'src/app/shared/shared.service';
 import { LocalStorageService } from '../../authentication/local-storage.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
-import { PaginationFilter } from 'src/app/shared/models/pagination.model';
-import { Category, CategoryPaginate } from 'src/app/shared/models/catgory.model';
+import { Category } from 'src/app/shared/models/catgory.model';
 import { Vendor } from 'src/app/shared/Vendor';
 import { AlertService } from 'src/app/shared/services/alert.service';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ApplicationEventService } from 'src/app/shared/services/applcation-event.service';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { environment } from '@env/environment';
 declare const jQuery: any;
 declare const $: any;
 declare const Splide: any;
-declare const baguetteBox: any;
 
 @Component({
   selector: 'app-single-product',
@@ -26,12 +25,12 @@ export class SingleProductComponent extends Vendor {
 
   public product: Product;
   public products: Product[] = [];
+  public availableStock: number = 0;
   public categories: Category[] = [];
 
   constructor(
     protected override sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
-    private localStorageService: LocalStorageService,
     private applicationEvent: ApplicationEvent,
     protected override alertService: AlertService,
     protected override vendorService: VendorService,
@@ -54,16 +53,15 @@ export class SingleProductComponent extends Vendor {
       this.loadingStart();
       const response: ProductPaginate = await this.sharedService.asyncGetSingleProductById(id);
       this.product = response.data[0];
+      this.availableStock = this.getAvailableStock();
       this.loadingFinished();
       setTimeout(() => {
         this.loadImages();
       }, 100);
       this.getyRelatedProduct(this.product.categoryId);
+
     } catch (error) {
       this.loadingFinished();
-      console.log('====================================');
-      console.log(error);
-      console.log('====================================');
     }
   }
 
@@ -183,6 +181,19 @@ export class SingleProductComponent extends Vendor {
     $("#image-viewer .close").click(function(){
       $('#image-viewer').hide();
     });
+  }
+
+  public getAvailableStock() {
+    const storeId = environment.storeId;
+    if(storeId == null) {
+      return 0;
+    }
+    const storeStocks = this.product.storeStocks;
+    if(storeStocks.length == 0) {
+      return 0
+    }
+    const storeStock = storeStocks.find(storeStock=> storeStock.storeId == storeId);
+    return storeStock == null? 0: storeStock.available;
   }
 
 

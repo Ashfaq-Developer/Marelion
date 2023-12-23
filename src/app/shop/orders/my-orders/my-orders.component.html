@@ -10,22 +10,22 @@
                         <table class="table">
                             <thead class="table-dark">
                                 <tr class="header">
-                                    <th class="text-start">Order #</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                    <th>Total</th>
-                                    <th></th>
+                                    <th class="text-start" width="150">Order #</th>
+                                    <th class="text-start">Date</th>
+                                    <th width="100">Status</th>
+                                    <th width="100">Total</th>
+                                    <th width="100"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td colspan="6" *ngIf="loading">
+                                    <td colspan="5" *ngIf="loading">
                                         <h3 class="text-center text-muted">Loading...</h3>
                                     </td>
                                 </tr>
                                 <tr *ngFor="let order of recentOrders" class="order-list">
                                     <td class="text-start"><span>#</span>{{order?.orderNo}}</td>
-                                    <td class="text-center">{{order?.invoiceDate | date: 'short'}}</td>
+                                    <td class="text-start">{{order?.createdAt | date: 'd-M-Y H:m'}}</td>
                                     <td class="text-center"><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></td>
                                     <td class="text-center"><span>{{order?.total | currency: "EUR" : "symbol"}}</span></td>
                                     <td class="text-end d-flex justify-content-end border-top-0">
