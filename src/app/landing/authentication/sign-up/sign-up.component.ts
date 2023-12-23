@@ -21,6 +21,7 @@ export class SignUpComponent extends AbstractBaseComponent {
   public isSignupFailed: boolean = false;
   public isSignSuccess: boolean = false;
   public registerEmail: string = '';
+  public recaptchaStatus = false
 
   constructor (
     private formBuilder: FormBuilder,
@@ -49,6 +50,9 @@ export class SignUpComponent extends AbstractBaseComponent {
 
   public async signup() {
     try {
+      if (this.recaptchaStatus) {
+        return this.errorsList = ['Please Verify reCaptcha'];
+      }
       this.httpProcessStart();
       this.isSignupFailed = false;
       this.isUserExists = false;
@@ -98,6 +102,16 @@ export class SignUpComponent extends AbstractBaseComponent {
       this.httpProcessEnd();
     } catch (error) {
       this.httpProcessEnd();
+    }
+  }
+
+  public goBack() {
+    history.back();
+  }
+
+  public recaptchaConfirmed(event: any) {
+    if (event.name == 'resolved' && event.payload != null) {
+      this.recaptchaStatus = false;
     }
   }
 

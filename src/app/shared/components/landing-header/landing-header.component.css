@@ -32,6 +32,10 @@
     padding: 0px;
 }
 
+.mega-menu  a {
+    font-family: "Sora-Light";
+}
+
 
 .suggestion-wrapper {
     display: none;

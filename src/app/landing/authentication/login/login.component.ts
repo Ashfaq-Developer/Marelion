@@ -28,6 +28,13 @@ export class LoginComponent extends AbstractBaseComponent{
   public loggedIn: boolean;
   private readonly FACEBOOK_APP_ID: string = '692921015698151';
   private readonly FACEBOOK_SECRET: string = '297706b4711c0bd75688dd842de6b91b';
+  public recaptchaStatus = false;
+  public passwordFieldState: any = {
+    visibleField1: false,
+    visibleField2: false,
+    visibleField3: false,
+  };
+  public readonly Field1 = 'visibleField1';
 
 
   constructor (
@@ -73,6 +80,9 @@ export class LoginComponent extends AbstractBaseComponent{
 
   public async login() {
     try {
+      if (this.recaptchaStatus) {
+        return this.errorsList = ['Please Verify reCaptcha'];
+      }
       this.httpProcessStart();
       this.isDetailWrong = false;
       this.message = '';
@@ -100,6 +110,12 @@ export class LoginComponent extends AbstractBaseComponent{
     } catch (error) {
       this.httpProcessEnd();
       this.isLoginFaild = true;
+    }
+  }
+
+  public recaptchaConfirmed(event: any) {
+    if (event.name == 'resolved' && event.payload != null) {
+      this.recaptchaStatus = false;
     }
   }
 
@@ -136,6 +152,30 @@ export class LoginComponent extends AbstractBaseComponent{
     } catch (error) {
       this.httpProcessEnd();
       this.isLoginFaild = true;
+    }
+  }
+
+  public goBack() {
+    history.back();
+  }
+
+  public getInputType(key: string) {
+    if (this.passwordFieldState.hasOwnProperty(key) && !!this.passwordFieldState[key]) {
+      return 'text';
+    } else {
+      return 'password';
+    }
+  }
+
+  public showPassword(key: any) {
+    this.passwordFieldState[key] = !this.passwordFieldState[key];
+  }
+
+  public getIcon(key: string) {
+    if (this.passwordFieldState.hasOwnProperty(key) && !!this.passwordFieldState[key]) {
+      return 'fa fa-eye-slash';
+    } else {
+      return 'fa fa-eye';
     }
   }
 

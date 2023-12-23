@@ -9,6 +9,7 @@ import { CookiesComponent } from './cookies/cookies.component';
 import { TermsOfUseComponent } from './terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { SecurityComponent } from './security/security.component';
+import { EmptyRouterComponentComponent } from '../shared/components/empty-router-component/empty-router-component.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
 
@@ -23,10 +24,12 @@ import { ReactiveFormsModule } from '@angular/forms';
       {
         path: '',
         loadChildren: () => import('./home/home.module').then(m => m.HomeModule),
+        component: LandingWrapperComponent
       },
       {
         path: 'auth',
-        loadChildren: () => import('./authentication/authentication.module').then(m => m.AuthenticationModule)
+        loadChildren: () => import('./authentication/authentication.module').then(m => m.AuthenticationModule),
+        component: EmptyRouterComponentComponent
       },
       {
         path: 'contact',
