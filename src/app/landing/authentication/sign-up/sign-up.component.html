@@ -28,32 +28,32 @@
                         the instructions to complete the verification process</p>
                 </div>
                 <form [formGroup]="signupForm" *ngIf="ready" (ngSubmit)="signup()">
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label class="mb-0">First Name <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'First Name'"
                             [control]="signupForm.controls['FirstName']">
                             <input type="text" class="form-control" formControlName="FirstName" autocomplete="off" inputAutoFocus>
                         </app-form-error-wrapper>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label class="mb-0">Last Name <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'LastName'" [control]="signupForm.controls['LastName']">
                             <input type="text" class="form-control" formControlName="LastName">
                         </app-form-error-wrapper>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label class="mb-0">Email <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'Email'" [control]="signupForm.controls['Email']">
                             <input type="email" class="form-control" formControlName="Email">
                         </app-form-error-wrapper>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label class="mb-0">Password <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'Password'" [control]="signupForm.controls['Password']">
                             <input type="password" class="form-control" formControlName="Password">
                         </app-form-error-wrapper>
                     </div>
-                    <div class="form-group mb-2">
+                    <div class="form-group mb-3">
                         <label class="mb-0">Confirm Password <span class="text-danger">*</span></label>
                         <app-form-error-wrapper [controlName]="'ConfirmationPassword'"
                         [control]="signupForm.controls['ConfirmationPassword']">
