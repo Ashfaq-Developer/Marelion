@@ -28,7 +28,6 @@ export class LoginComponent extends AbstractBaseComponent{
   public loggedIn: boolean;
   private readonly FACEBOOK_APP_ID: string = '692921015698151';
   private readonly FACEBOOK_SECRET: string = '297706b4711c0bd75688dd842de6b91b';
-  public recaptchaStatus = false;
   public passwordFieldState: any = {
     visibleField1: false,
     visibleField2: false,
@@ -83,11 +82,6 @@ export class LoginComponent extends AbstractBaseComponent{
   public async login() {
     try {
       this.httpProcessStart();
-      if (this.recaptchaStatus == false) {
-        this.errorsList = ['Please Verify reCaptcha'];
-        this.httpProcessEnd();
-        return;
-      }
       this.isDetailWrong = false;
       this.message = '';
       const credentials: any = this.loginForm.value;
@@ -117,11 +111,6 @@ export class LoginComponent extends AbstractBaseComponent{
     }
   }
 
-  public recaptchaConfirmed(event: any) {
-    if (event.status == "resolve") {
-      this.recaptchaStatus = true;
-    }
-  }
 
   private initForm() {
     this.loginForm = this.formBuilder.group({
