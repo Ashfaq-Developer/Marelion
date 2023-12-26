@@ -15,7 +15,7 @@
 				</button>
 			</div>
 		</div>
-		<div class="col-md-12">
+		<div class="col-md-6">
 			<div class="mb-3">
 				<label for="lastName" class="form-label">Address</label>
 				<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['street']">
@@ -25,20 +25,40 @@
 		</div>
 		<div class="col-md-6">
 			<div class="mb-3">
-				<label for="building" class="form-label">Province</label>
-				<app-form-error-wrapper [controlName]="'Province'" [control]="addressForm.controls['building']">
-				<input type="text" class="form-control" id="building" formControlName="building">
+				<label for="lastName" class="form-label">Number</label>
+				<app-form-error-wrapper [controlName]="'Number'" [control]="addressForm.controls['building']">
+				  <input type="text" class="form-control" id="building" formControlName="building">
 				</app-form-error-wrapper>
 			</div>
 		</div>
 		<div class="col-md-6">
+			<div class="mb-3">
+				<label for="name"  class="form-label">Country</label>
+				<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
+				<select class="form-control"  id="country" formControlName="country" (change)="onChangeCountry($event)">
+					<option *ngFor="let country of getCountry" value="{{country.iso2}}">{{country.name}}</option>
+				  </select>
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="mb-3">
+				<label for="name"  class="form-label">city</label>
+				<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
+				<select class="form-control"  id="city" formControlName="city">
+					<option *ngFor="let city of cityByCountry" value="{{city.name}}">{{city.name}}</option>
+				  </select>
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<!-- <div class="col-md-6">
 			<div class="mb-3">
 				<label for="name" class="form-label">City</label>
 				<app-form-error-wrapper [controlName]="'City'" [control]="addressForm.controls['city']">
 				<input type="text" class="form-control" id="city" formControlName="city">
 				</app-form-error-wrapper>
 			</div>
-		</div>
+		</div> -->
 		<div class="col-md-6">
 			<div class="mb-3">
 				<label for="name" class="form-label">Area</label>
@@ -52,16 +72,6 @@
 				<label for="name" class="form-label">Post Code</label>
 				<app-form-error-wrapper [controlName]="'Post Code'" [control]="addressForm.controls['postCode']">
 				<input type="text" class="form-control" id="postCode" formControlName="postCode">
-				</app-form-error-wrapper>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<div class="mb-3">
-				<label for="name" class="form-label">Country</label>
-				<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
-				<select class="form-control"  id="country" formControlName="country">
-					<option *ngFor="let country of countries" value="{{country.code}}">{{country.name}}</option>
-				  </select>
 				</app-form-error-wrapper>
 			</div>
 		</div>
