@@ -83,6 +83,7 @@ export class ProductsComponent extends Vendor {
         if(String(this.params.value).length >= 3) {
           const response: ProductPaginate = await this.sharedService.asyncProductSearchAsync({value: this.params.value});
           this.products = response.data;
+          console.log(this.products)
           if(this.products.length == 0) {
             this.message = 'Item not found';
           }
