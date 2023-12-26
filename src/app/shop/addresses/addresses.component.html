@@ -20,16 +20,31 @@
                 </div>
                 <div class="wrapper">
                     <div class="row row-gap-3">
-                        <div class="col-lg-6 col-md-6 col-sm-12 " *ngFor="let address of customerAddress">
+                        <div class="col-lg-6 col-md-6 col-sm-12 " *ngFor="let address of getDefaultAddresses" >
                             <div class="card">
                                 <div class="card1">
+                                    <span class="badge badge-secondary mx-1" *ngIf="address.isDefaultAddress">Default Shippping address</span>
                                     <div class="cardsec1 d-flex justify-content-between">
                                         <div>{{profile.customerDetails.firstName}} {{profile.customerDetails.lastName}}</div>
                                         <a href="javascript:;" class="edit"  (click)="CreateUpdateAddress(address)"><i class="icon_pencil"></i> EDIT</a>
                                     </div>
                                     <p class="mb-0" *ngIf="profile.customerDetails.mobile">{{profile.customerDetails.mobile}}</p>
                                     <div class="mb-0">{{address.street}}, <br> {{address.city}}, {{address.postCode}}</div>
+                                    <span class="badge bg-danger mx-1" *ngIf="address.isBillingAddress">Default billing address</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-12 " *ngFor="let address of getFilterAddresses" >
+                            <div class="card">
+                                <div class="card1">
                                     <span class="badge bg-primary mx-1" *ngIf="address.isDefaultAddress">Default Shippping address</span>
+                                    <div class="cardsec1 d-flex justify-content-between">
+                                        <div>{{profile.customerDetails.firstName}} {{profile.customerDetails.lastName}}</div>
+                                        <a href="javascript:;" class="edit"  (click)="CreateUpdateAddress(address)"><i class="icon_pencil"></i> EDIT</a>
+                                    </div>
+                                    <p class="mb-0" *ngIf="profile.customerDetails.mobile">{{profile.customerDetails.mobile}}</p>
+                                    <div class="mb-0">{{address.street}}, <br> {{address.city}}, {{address.postCode}}</div>
                                     <span class="badge bg-danger mx-1" *ngIf="address.isBillingAddress">Default billing address</span>
                                 </div>
                             </div>

@@ -51,8 +51,9 @@ export class AddressesComponent extends Vendor{
       keyboard: false,
       size: 'lg',
     });
-    this.modalRef.componentInstance.setData(address, this.profile.customerDetails.id);
-    this.modalRef.componentInstance.emitData.subscribe((event: any) => {
+    const component = this.modalRef.componentInstance;
+    component.setData(address, this.profile.customerDetails.id);
+    component.emitData.subscribe((event: any) => {
       switch(event.name) {
         case 'close':
           this.modalRef.close();
@@ -91,5 +92,13 @@ export class AddressesComponent extends Vendor{
   }
   public goBack() {
     history.back();
+  }
+
+  get getFilterAddresses(){
+    return this.customerAddress.filter(address => !address.isDefaultAddress)
+  }
+
+  get getDefaultAddresses(){
+    return this.customerAddress.filter(address => address.isDefaultAddress)
   }
 }

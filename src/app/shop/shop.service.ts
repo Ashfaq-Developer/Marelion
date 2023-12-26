@@ -13,6 +13,8 @@ export class ShopService extends BaseAPIClass {
   private readonly URL_CREATE_UPDATE_ADDRESS: string = 'customers-address/update-or-create';
   private readonly URL_GET_CUSTOMER: string = 'customers-by-user-id/{id}/show';
   private readonly URL_GET_CUSTOMER_ADDRESS: string = 'customer-address/{id}/show';
+  private readonly URL_GET_CITIES_BY_COUNTRY: string = 'get-cities-by-country/{countryCode}';
+  private readonly URL_GET_COUNTRIES: string = 'get-countries'
 
   constructor(
     protected override httpClient: HttpClient,
@@ -32,5 +34,15 @@ export class ShopService extends BaseAPIClass {
 
   public async getCustomerAddressAsync(customerId: number) {
     return firstValueFrom(this.getAsync<Address[]>(this.URL_GET_CUSTOMER_ADDRESS.replace('{id}', String(customerId)), {}, {}, false));
+  }
+
+  public async getCitiesByCountry(countryCode: string) {
+    console.log(countryCode);
+    
+    return firstValueFrom(this.getAsync<Response>(this.URL_GET_CITIES_BY_COUNTRY.replace('{countryCode}', countryCode), {},{}, false));
+  }
+
+  public async getCountry() {
+    return firstValueFrom(this.getAsync<Response>(this.URL_GET_COUNTRIES));
   }
 }
