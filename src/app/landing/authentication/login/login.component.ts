@@ -35,6 +35,7 @@ export class LoginComponent extends AbstractBaseComponent{
     visibleField3: false,
   };
   public readonly Field1 = 'visibleField1';
+  public store: any = null;
 
 
   constructor (
@@ -71,7 +72,8 @@ export class LoginComponent extends AbstractBaseComponent{
           this.type = '';
           break;
       }
-    })
+    });
+    this.getStore();
     this.initForm();
     setTimeout(()=> {
       this.socialAuthService.initGoogleAuthButton();
@@ -80,10 +82,12 @@ export class LoginComponent extends AbstractBaseComponent{
 
   public async login() {
     try {
-      if (this.recaptchaStatus) {
-        return this.errorsList = ['Please Verify reCaptcha'];
-      }
       this.httpProcessStart();
+      if (this.recaptchaStatus == false) {
+        this.errorsList = ['Please Verify reCaptcha'];
+        this.httpProcessEnd();
+        return;
+      }
       this.isDetailWrong = false;
       this.message = '';
       const credentials: any = this.loginForm.value;
@@ -114,8 +118,8 @@ export class LoginComponent extends AbstractBaseComponent{
   }
 
   public recaptchaConfirmed(event: any) {
-    if (event.name == 'resolved' && event.payload != null) {
-      this.recaptchaStatus = false;
+    if (event.status == "resolve") {
+      this.recaptchaStatus = true;
     }
   }
 
@@ -177,6 +181,10 @@ export class LoginComponent extends AbstractBaseComponent{
     } else {
       return 'fa fa-eye';
     }
+  }
+
+  private async getStore() {
+    this.store = await this.appDataService.getUserStore();
   }
 
 

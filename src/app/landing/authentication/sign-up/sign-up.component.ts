@@ -7,6 +7,8 @@ import { SocialAuthService } from '../social-auth.service';
 import { LoginSignupWithFacebookPayload } from '../authentication.model';
 import { firstValueFrom } from 'rxjs';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
+import { Router } from '@angular/router';
+import { AlertService } from 'src/app/shared/services/alert.service';
 declare const FB: any;
 
 @Component({
@@ -21,7 +23,8 @@ export class SignUpComponent extends AbstractBaseComponent {
   public isSignupFailed: boolean = false;
   public isSignSuccess: boolean = false;
   public registerEmail: string = '';
-  public recaptchaStatus = false
+  public recaptchaStatus = false;
+  public store: any = null;
 
   constructor (
     private formBuilder: FormBuilder,
@@ -29,9 +32,12 @@ export class SignUpComponent extends AbstractBaseComponent {
     private socialAuthService: SocialAuthService,
     private httpClient: HttpClient,
     private appDataService: ApplicationDataService,
+    private router: Router,
+    private alertService: AlertService
   ) {super();}
 
   ngOnInit () {
+    this.getStore();
     this.initForm();
     this.socialAuthService.initGoogleAuthButton();
   }
@@ -50,10 +56,12 @@ export class SignUpComponent extends AbstractBaseComponent {
 
   public async signup() {
     try {
-      if (this.recaptchaStatus) {
-        return this.errorsList = ['Please Verify reCaptcha'];
-      }
       this.httpProcessStart();
+      if (this.recaptchaStatus == false) {
+        this.errorsList = ['Please Verify reCaptcha'];
+        this.httpProcessEnd();
+        return;
+      }
       this.isSignupFailed = false;
       this.isUserExists = false;
       this.isSignSuccess = false;
@@ -64,6 +72,8 @@ export class SignUpComponent extends AbstractBaseComponent {
           next: async () => {
             this.isSignSuccess = true;
             this.registerEmail = payload.Email;
+            this.alertService.sucessMessage("Account Created!", "A verification email has been sent to your email address. Please check your inbox and follow the instructions to complete the verification process")
+            this.router.navigate(['/auth']);
             this.httpProcessEnd();
           },
           error: async (error: HttpErrorResponse ) => {
@@ -110,9 +120,13 @@ export class SignUpComponent extends AbstractBaseComponent {
   }
 
   public recaptchaConfirmed(event: any) {
-    if (event.name == 'resolved' && event.payload != null) {
-      this.recaptchaStatus = false;
+    if (event.status == "resolve") {
+      this.recaptchaStatus = true;
     }
+  }
+
+  private async getStore() {
+    this.store = await this.appDataService.getUserStore();
   }
 
 }
