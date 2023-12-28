@@ -29,6 +29,7 @@ export class CheckoutComponent extends Vendor {
   public postages: any[] = [];
   public postageEnum = PostageEnum;
   private readonly VENDOR_ORDER: string = "VENDOR_ORDER";
+  public isSelctPostage = false;
 
   constructor(
     private modalService: NgbModal,
@@ -48,7 +49,6 @@ export class CheckoutComponent extends Vendor {
 
   ngOnInit() {
     this.getCart();
-    this.getShipingCost();
     this.getCustomerWithAddress();
   }
 
@@ -78,12 +78,6 @@ export class CheckoutComponent extends Vendor {
       this.profile = await this.applicationData.getUser();
       const response = await this.vendorService.getCustomerWithAddressAsync(this.profile.customerDetails.id);
       this.addressList = response.data[0].addresses;
-      if (this.addressList != null) {
-        this.defaultAddress = this.addressList.find(address => address.isDefaultAddress == true);
-      }
-      if(this.addressList.length > 0) {
-        this.getPostage(this.defaultAddress.country);
-      }
       this.loadingFinished();
       this.cdr.checkNoChanges();
     } catch (error) {
@@ -98,6 +92,14 @@ export class CheckoutComponent extends Vendor {
 
   public async payForOrder(paymentType: string) {
     try {
+      if(this.defaultAddress == null) {
+        this.alertService.warningMessage("Address Required!", "Please select your shipping address.");
+        return ;
+      }
+      if(!this.isSelctPostage) {
+        this.alertService.warningMessage("Address Method Required!", "Please select your shipping method.");
+        return ;
+      }
       this.httpProcessStart();
       const response = await this.vendorServce.proceedOrderToCheckoutAsync(this.currentOrder.id, paymentType);
       if(this.viewMode != 'cod') {
@@ -137,11 +139,9 @@ export class CheckoutComponent extends Vendor {
   }
 
   public changePostage(postageId: number) {
-    if(this.secondLoading) {
-      return;
-    }
     this.calculateShippingCost(postageId);
     this.loadOrder();
+    this.isSelctPostage = true;
   }
 
   private async getPostage(countryCode: string) {

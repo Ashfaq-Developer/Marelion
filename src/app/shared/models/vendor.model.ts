@@ -41,7 +41,8 @@ export interface Order {
   invoice: any
   reservationTable: any
   reservation: any;
-  shippingCost: number
+  shippingCost: number;
+  notes: string
 }
 
 export interface Medias {

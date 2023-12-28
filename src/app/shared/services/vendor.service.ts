@@ -36,6 +36,8 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_GET_FEATURED_CATEGORIES: string  = 'open/category/featured';
   private readonly URL_GET_FEATURED_GROUPS: string  = 'open/groups/featured';
   private readonly URL_GET_PENDING_ORDER: string = 'order/get-by-cutomer/{customerId}';
+  private readonly URL_POST_ADD_ORDER_PRODUCT_NOTE: string = 'order-product/add-note';
+  private readonly URL_POST_ADD_ORDER_NOTE: string = 'order/add-note';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -215,6 +217,14 @@ export class VendorService extends BaseAPIClass {
 
   public async getFeatureGroups() {
     return await firstValueFrom(this.getAsync<any>(this.URL_GET_FEATURED_GROUPS, {}, {}, true));
+  }
+
+  public async postAddOrderProductNoteAsync(payload: any) {
+    return await firstValueFrom(this.postAsync<any>(this.URL_POST_ADD_ORDER_PRODUCT_NOTE, payload, {}, false));
+  }
+
+  public async postAddOrderNoteAsync(payload: any) {
+    return await firstValueFrom(this.postAsync<any>(this.URL_POST_ADD_ORDER_NOTE, payload, {}, false));
   }
 }
 export interface VendorUser {

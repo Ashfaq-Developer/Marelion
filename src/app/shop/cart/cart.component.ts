@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { AbstractBaseComponent } from 'src/app/core/class/abstract.base.component';
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { ApplicationEvent } from 'src/app/core/service/application-event.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
 import { PostageEnum, Vendor } from 'src/app/shared/Vendor';
+import { AddOrderProductNoteComponent } from 'src/app/shared/components/add-order-product-note/add-order-product-note.component';
 import { GenericEvent } from 'src/app/shared/models/generic-event.model';
 import { Product } from 'src/app/shared/models/vendor.model';
 import { AlertService } from 'src/app/shared/services/alert.service';
@@ -27,6 +30,8 @@ export class CartComponent extends Vendor {
   public grandTotal: number = 0;
   public tax: number = 0;
   public customerHasAddress = null;
+  public modalRef: NgbModalRef = null;
+  public noteForm: FormGroup = null;
 
 
   constructor(
@@ -38,7 +43,9 @@ export class CartComponent extends Vendor {
     protected applicationEventService: ApplicationEventService,
     protected override sharedService: SharedService,
     protected override alertService: AlertService,
-    private applicationDataService: ApplicationDataService
+    private applicationDataService: ApplicationDataService,
+    private modalService: NgbModal,
+    private formBuilder: FormBuilder
   ) {
     super(vendorServce, router, applicationEventService, sharedService, alertService, authenticationService);
   }
@@ -48,7 +55,8 @@ export class CartComponent extends Vendor {
     this.getProfileAddress();
     setTimeout(() => {
       this.getShipingCost();
-    }, 1000)
+      this.initForm();
+    }, 500)
   }
 
 
@@ -124,6 +132,61 @@ export class CartComponent extends Vendor {
 
   public goBack() {
     history.back();
+  }
+
+  public addNoteModal(productId: number) {
+    let note = null
+    this.currentOrder.products.forEach((product) => {
+      if(product.product.id == productId) {
+        if(product.notes != null || product.notes != '') {
+          note = product.notes;
+          return;
+        }
+      }
+    });
+    this.modalRef = this.modalService.open(AddOrderProductNoteComponent, {
+      backdrop: 'static',
+      keyboard: false,
+      size: 'md',
+      fullscreen: 'md',
+    });
+    const componentInstance = this.modalRef.componentInstance;
+    componentInstance.setData(productId, note);
+    componentInstance.emitData.subscribe((event: any) => {
+      switch(event.name) {
+        case 'close':
+          this.modalRef.close();
+          break;
+        case 'note-updated':
+          this.loadOrder();
+          this.modalRef.close();
+          break;
+      }
+    })
+  }
+
+  private initForm() {
+    this.noteForm = this.formBuilder.group({
+      Note: [this.currentOrder.notes, [Validators.required]],
+      OrderId: [this.currentOrder.id, [Validators.required]]
+    });
+    this.ready = true;
+  }
+
+  public async addNote() {
+    try {
+      this.httpProcessStart();
+      const response = await this.vendorServce.postAddOrderNoteAsync(this.noteForm.value);
+      this.currentOrder.notes = this.noteForm.value.Note;
+      this.vendorServce.saveCurrentOrder(this.currentOrder);
+      this.httpProcessEnd();
+    } catch (error) {
+      this.httpProcessEnd();
+      this.alertService.errorMessage("", error);
+    }
+    console.log('====================================');
+    console.log(this.noteForm.value);
+    console.log('====================================');
   }
 
 }

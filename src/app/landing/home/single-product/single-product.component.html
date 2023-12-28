@@ -78,10 +78,10 @@
                                                 <div class="d-flex quantity-wrapper justify-content-center">
                                                     <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false, $event)"><i class="fa-solid fa-minus"></i></button>
                                                     <input class="text-center" id="product-quantity-{{product.id}}" type="number" value="{{getProductQuantity(product.id) == 0 ? 1 : getProductQuantity(product.id)}}">
-                                                    <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true, $event)"><i class="fa-solid fa-plus"></i></button>
+                                                    <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true, $event)" ><i class="fa-solid fa-plus"></i></button>
                                                 </div>
                                                 <div class="pl-2 ms-2">
-                                                    <a class="tg-btn tg-btnstyletwo m-0 small-cart-button px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)">
+                                                    <button class="tg-btn tg-btnstyletwo m-0 small-cart-button px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)" [disabled]="availableStock <= 0 || isItemInCart(product.id)">
                                                         <svg fill="#fff" width="20" height="20" version="1.1" id="lni_lni-shopping-basket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                                         x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
                                                         <g>
@@ -93,7 +93,7 @@
                                                             <path d="M42.2,38.8c-1.2,0-2.3,1-2.3,2.3v7.5c0,1.2,1,2.3,2.3,2.3s2.3-1,2.3-2.3V41C44.4,39.8,43.4,38.8,42.2,38.8z"/>
                                                         </g>
                                                         </svg>
-                                                    </a>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>

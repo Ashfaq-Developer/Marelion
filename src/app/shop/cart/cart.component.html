@@ -33,7 +33,15 @@
                                                     <img src="https://placehold.co/150x150" class="product-cart-image" alt="">
                                                 </td>
                                                  <td class="text-left">
+
                                                     <h4 class="mb-0"><a href="javascript:;" [routerLink]="['/single-product/'+orderProduct.product.id]">{{orderProduct.productName}}</a></h4>
+                                                    <p *ngIf="orderProduct.note != null || orderProduct.notes != ''">
+                                                        <span class="fw-bold">Note: </span>{{orderProduct.notes}}
+                                                        <a href="javascript:;" class="custom-a-tag" (click)="addNoteModal(orderProduct?.product?.id)"> <i class="fa-solid fa-pencil"></i>Edit</a>
+                                                    </p>
+                                                    <a href="javascript:;" class="custom-a-tag" title="Add Note" (click)="addNoteModal(orderProduct?.product?.id)" *ngIf="orderProduct.notes == null || orderProduct.notes == ''">
+                                                        <i class="fa-regular fa-note-sticky"></i> Add Note
+                                                    </a>
                                                 </td>
                                                 <td class="text-center"><h4>{{orderProduct.unitPrice | currency: "EUR" : "symbol"}}</h4></td>
                                                 <td class="d-felx justify-content-center">
@@ -62,7 +70,19 @@
                                     </div>
                                 </div>
                                 <div class="row" *ngIf="getOrderProducts().length > 0">
-                                    <div class="col-sm-6"></div>
+                                    <div class="col-sm-6">
+                                        <form [formGroup]="noteForm" *ngIf="ready">
+                                            <div class="form-group mb-2">
+                                                <app-form-error-wrapper [control]="noteForm.controls['Note']" [controlName]="'Note'">
+                                                    <label for="note" class="mb-1">Note:</label>
+                                                    <textarea name="note" id="note" formControlName="Note" class="w-100 h-100"></textarea>
+                                                </app-form-error-wrapper>
+                                            </div>
+                                            <div class="text-end">
+                                                <button  class="btn_1 custom-btn small bg-dark" (click)="addNote()" [disabled]="!noteForm.valid || httpProcess">{{httpProcess ? 'Please wait' : 'Save'}}</button>
+                                            </div>
+                                        </form>
+                                    </div>
                                     <div class="col-sm-6">
                                         <div class="border-bottom d-flex justify-content-between">
                                             <h4 class="mb-0 my-2 mb-2">Subtotal</h4>

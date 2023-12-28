@@ -11,6 +11,8 @@ import { MobileMenuComponent } from './components/mobile-menu/mobile-menu.compon
 import { AutoFocusDirective } from './components/directives/auto-focus.directive';
 import { CookiesComponent } from './components/cookies/cookies.component';
 import { EmptyRouterComponentComponent } from './components/empty-router-component/empty-router-component.component';
+import { AddOrderProductNoteComponent } from './components/add-order-product-note/add-order-product-note.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -24,11 +26,13 @@ import { EmptyRouterComponentComponent } from './components/empty-router-compone
     MobileMenuComponent,
     AutoFocusDirective,
     CookiesComponent,
-    EmptyRouterComponentComponent
+    EmptyRouterComponentComponent,
+    AddOrderProductNoteComponent
   ],
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    ReactiveFormsModule
   ],
   exports: [
     LandingHeaderComponent,
@@ -40,7 +44,8 @@ import { EmptyRouterComponentComponent } from './components/empty-router-compone
     MobileMenuComponent,
     AutoFocusDirective,
     CookiesComponent,
-    EmptyRouterComponentComponent
+    EmptyRouterComponentComponent,
+    AddOrderProductNoteComponent
   ]
 })
 export class SharedModule { }

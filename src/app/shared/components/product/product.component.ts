@@ -7,6 +7,7 @@ import { VendorService } from '../../services/vendor.service';
 import { Router } from '@angular/router';
 import { ApplicationEventService } from '../../services/applcation-event.service';
 import { AuthenticationService } from 'src/app/landing/authentication/authentication.service';
+import { environment } from '@env/environment';
 declare const $: any;
 @Component({
   selector: 'app-product',
@@ -16,6 +17,7 @@ declare const $: any;
 export class ProductComponent extends Vendor {
 
   public isDisabled = false;
+  public availableStock: number = 0;
 
   constructor (
     protected override sharedService: SharedService,
@@ -36,6 +38,7 @@ export class ProductComponent extends Vendor {
 
   ngOnInit() {
     this.loadOrder();
+    this.getAvailableStock();
   }
 
   public addToCart(product: Product, event: any) {
@@ -52,7 +55,18 @@ export class ProductComponent extends Vendor {
     this.onDeleteItemFromWishlist.emit(itemId);
   }
 
-
+  public getAvailableStock() {
+    const storeId = environment.storeId;
+    if(storeId == null) {
+      return 0;
+    }
+    const storeStocks = this.product.storeStocks;
+    if(storeStocks.length == 0) {
+      return 0
+    }
+    const storeStock = storeStocks.find(storeStock=> storeStock.storeId == storeId);
+    return storeStock == null? 0: storeStock.available;
+  }
 
 
 }

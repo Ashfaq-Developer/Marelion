@@ -12,7 +12,7 @@
                     <div class="header p-2 px-4 rounded mb-2 bg-dark d-flex justify-content-between">
                         <h4 class="m-0 text-white">Shipping</h4>
                         <div>
-                            <a href="javascript:;" class="text-white" (click)="showAddressModal()"><u> <i class="fa-solid fa-plus"></i> Add new adrress </u></a>
+                            <a href="javascript:;" class="text-white" (click)="showAddressModal()"><u> <i class="fa-solid fa-plus"></i> Add new addrress </u></a>
                         </div>
                     </div>
                     <div class="my-3 px-4">
@@ -24,8 +24,11 @@
                                 <h3 class="text-center">Please add your shipping address</h3>
                                 <button class="tg-btn tg-active text-center" (click)="showAddressModal()"><i class="fa-solid fa-plus"></i> Add new adrress</button>
                             </div>
+                            <div class="alert alert-danger" role="alert" *ngIf="defaultAddress == null">
+                                Please select your shipping address.
+                              </div>
                             <div class="col-sm-6 my-2" *ngFor="let address of addressList">
-                                <div class="card p-3 {{(address.id == defaultAddress.id) ? 'border-dark' : ''}} cursor-pointer" (click)="selectedAddress(address)">
+                                <div class="card p-3 {{(address.id == defaultAddress?.id) ? 'border-dark' : ''}} cursor-pointer" (click)="selectedAddress(address)">
                                     <div class="d-flex {{(address.name == '') ? 'justify-content-end' : 'justify-content-between'}}  mb-3">
                                         <div>
                                             <span class="badge {{address.name == 'home' ? 'bg-danger' : 'bg-success'}} mb-0 w-auto text-capitalize me-2" *ngIf="address.name != ''">{{address.name}}</span>
@@ -57,7 +60,7 @@
                             </div>
                             <div class="col-12" *ngFor="let postage of postages">
                                 <label for="postage-{{postage.id}}" class="custom-radio">
-                                    <input type="radio" id="postage-{{postage.id}}" value="{{postage.id}}" name="postage" [defaultChecked]="postage.id == this.postageEnum.DELIVERY_TO_YOUR_DOOR" (change)="changePostage(postage.id)">
+                                    <input type="radio" id="postage-{{postage.id}}" value="{{postage.id}}" name="postage" (change)="changePostage(postage.id)">
                                     {{postage.name}}
                                 </label>
                             </div>
@@ -118,7 +121,7 @@
                             <h4 class="mb-0 my-2 mb-2">Tax ({{taxPercentage}}%)</h4>
                             <h4 class="mb-0 my-2 mb-2">{{getVatAmount() | currency: "EUR" : "symbol"}}</h4>
                         </div>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between" *ngIf="defaultAddress != null && isSelctPostage">
                             <h4 class="mb-0 my-2 mb-2">Shipping Cost</h4>
                             <h4 class="mb-0 my-2 mb-2">{{currentOrder.shippingCost| currency: "EUR" : "symbol"}}</h4>
                         </div>
