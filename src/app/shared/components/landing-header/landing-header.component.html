@@ -14,7 +14,7 @@
                             <form class="tg-formtheme tg-formsearch" action="javascript:;">
                                 <fieldset class="m-0">
                                     <input type="text" name="search" id="product-search-input"
-                                        class="typeahead form-control" placeholder="Search Produts..."
+                                        class="typeahead form-control" placeholder="Type to search..."
                                         (keydown.enter)="searchProduct()">
                                     <button type="button" style="background: transparent;width: 6rem;"
                                         (click)="searchProduct()"><i class="fa-solid fa-magnifying-glass text-secondary"></i></button>
@@ -37,7 +37,6 @@
                                 <div class="dropdown tg-themedropdown tg-wishlistdropdown" role="button" *ngIf="!isLogedIn" [routerLink]="['/auth']">
                                     <a href="javascript:void(0);" id="tg-minicart" class="tg-btnthemedropdown bg-light">
                                         <i class="fa fa-user text-secondary me-1"></i>
-                                        <span>Hi! Log in or sign up</span>
                                     </a>
                                 </div>
                                 <div class="dropdown tg-themedropdown login-tab tg-currencydropdown" *ngIf="isLogedIn">
