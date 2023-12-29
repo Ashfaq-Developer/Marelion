@@ -22,6 +22,14 @@
                                 }; let i = index">
                                     <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
                                 </div>
+                                <div class="col-12 d-flex justify-content-center">
+                                    <pagination-controls
+                                    previousLabel="Prev"
+                                    nextLabel="Next"
+                                    (pageChange)="onChange($event)"
+                                  >
+                                  </pagination-controls>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -59,7 +59,9 @@ export class CategoriesComponent extends Vendor {
       filter.groupId = this.params.value;
       const response: CategoryPaginate = await this.sharedService.asyncCategoriesAsync(filter);
       this.categories = response.data;
-      
+      this.pageSize = response.pageSize;
+      this.pageNumber = response.pageNumber;
+      this.totalRecords = response.total;
       this.categories = response.data.map((category: Category) => {
         category.uri = environment.serverUrl + "media/serve/7/" + category.id;
         return category;
@@ -80,6 +82,11 @@ export class CategoriesComponent extends Vendor {
     } else {
       this.filter.pageSize = 10000;
     }
+    this.getCategories();
+  }
+
+  onChange(event: any) {
+    this.filter.pageNumber = event;
     this.getCategories();
   }
 }

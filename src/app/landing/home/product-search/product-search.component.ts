@@ -20,7 +20,7 @@ declare const $: any;
 export class ProductSearchComponent extends Vendor{
 
   public filter: PaginationFilter = {
-    pageSize: 28,
+    pageSize: 30,
     pageNumber: 1
   }
   public products: Product[] = [];
@@ -65,6 +65,9 @@ export class ProductSearchComponent extends Vendor{
         this.filter.query = this.params.value;
         const response: ProductPaginate = await this.sharedService.getProductsAsync(this.filter);
         this.products = response.data;
+        this.pageSize = response.pageSize;
+        this.pageNumber = response.pageNumber;
+        this.totalRecords = response.total;
         if(this.products.length == 0) {
           this.message = 'Item not found';
         }
