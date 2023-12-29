@@ -10,10 +10,10 @@
                             </div>
                             <div class="tg-productgrid">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">
-                                    <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
+                                    <div class="text-center my-5"><img src="./assets/images/loader.svg" /></div>
                                 </div>
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
-                                    <h2 class="my-5 py-5 text-center text-muted">{{message}}</h2>
+                                    <p class="my-5 py-5 text-center text-muted">{{message}}</p>
                                 </div>
                                 <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3" *ngFor="let product of products | paginate: {
                                     itemsPerPage: pageSize,

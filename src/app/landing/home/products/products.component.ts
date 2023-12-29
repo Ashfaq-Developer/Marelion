@@ -76,7 +76,7 @@ export class ProductsComponent extends Vendor {
     try {
       this.loadingStart();
       this.products = [];
-      this.message = 'No Item';
+      this.message = 'No records';
       let filter = this.filter;
       if(this.params && this.params.type == 'search') {
         this.products = [];

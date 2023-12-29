@@ -26,7 +26,7 @@ export class ProductSearchComponent extends Vendor{
   public products: Product[] = [];
   public pageTitle: string = '<span class="pb-0">All</span>Items';
   public params: any = {};
-  public message: string = 'No Item';
+  public message: string = 'No records';
 
   constructor (
     protected override sharedService: SharedService,
@@ -69,7 +69,7 @@ export class ProductSearchComponent extends Vendor{
         this.pageNumber = response.pageNumber;
         this.totalRecords = response.total;
         if(this.products.length == 0) {
-          this.message = 'Item not found';
+          this.message = 'No records';
         }
       } else {
         this.message = 'Search terms must contain at least 3 characters';
