@@ -31,7 +31,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_ADD_PRODUCT_IN_WISHLIST: string = 'wishlist/create';
   private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';
   private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
-  private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50';
+  private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50&moduleId=8';
 
 
   constructor(
