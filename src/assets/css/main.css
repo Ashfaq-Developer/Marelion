@@ -1396,7 +1396,7 @@ li.menu-item-has-mega-menu { position: static; }
 .tg-headervtwo .tg-themedropdown.tg-currencydropdown{margin:0;}
 .tg-headervtwo .tg-themedropdown{
 	border:0;
-	padding:15px;
+	padding: 7px;
 	background: rgba(0, 0, 0, 0.05);
 }
 .tg-headervtwo .tg-btnthemedropdown i{
