@@ -81,7 +81,7 @@
                                                     <button type="button"(click)="updateProductQuantityWithoutOrder(product?.id, true, $event)" ><i class="fa-solid fa-plus"></i></button>
                                                 </div>
                                                 <div class="pl-2 ms-2">
-                                                    <button class="tg-btn tg-btnstyletwo m-0 small-cart-button px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)" [disabled]="availableStock <= 0 || isItemInCart(product.id)">
+                                                    <button class="tg-btn tg-btnstyletwo m-0 small-cart-button px-4" id="product-{{product.id}}" href="javascript:;" (click)="addToCart(product, $event)" [disabled]="availableStock <= 0">
                                                         <svg fill="#fff" width="20" height="20" version="1.1" id="lni_lni-shopping-basket" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                                         x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
                                                         <g>
