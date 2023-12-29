@@ -8,17 +8,25 @@
                     </div>
                 </div>
                 <div class="col-lg-10 col-12">
+                    <div class="backdrop-layer" (click)="hideSuggestion()" id="suggestion-backdrop"></div>
                     <div class="d-flex flex-wrap justify-content-between align-items-center">
                         <div class="col-md-1 col-12"></div>
                         <div class="col-md-7 col-12">
-                            <form class="tg-formtheme tg-formsearch" action="javascript:;">
-                                <fieldset class="m-0">
+                            <form class="tg-formtheme tg-formsearch position-realtive" action="javascript:;" autocomplete="off">
+                                <fieldset class="m-0 " id="search-field" >
                                     <input type="text" name="search" id="product-search-input"
                                         class="typeahead form-control" placeholder="Search Produts..."
-                                        (keydown.enter)="searchProduct()">
+                                        (keydown.enter)="searchProduct()" (keyup)="searchRecords($event)" (focus)="showSuggestion()"  autocomplete="off">
                                     <button type="button" style="background: transparent;width: 6rem;"
                                         (click)="searchProduct()"><i class="fa-solid fa-magnifying-glass text-secondary"></i></button>
                                 </fieldset>
+                                <div class="suggestion-box" id="suggestion-box" *ngIf="secondLoading || suggestProduct.length > 0">
+                                    <ul>
+                                        <li *ngIf="secondLoading">Loading</li>
+                                        <li *ngIf="!secondLoading && suggestProduct.length == 0" >No matches</li>
+                                        <li *ngFor="let product of suggestProduct" (click)="gotToProductView(product.id)">{{product.name}}</li>
+                                    </ul>
+                                </div>
                             </form>
                         </div>
 

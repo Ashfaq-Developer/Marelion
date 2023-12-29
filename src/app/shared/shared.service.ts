@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BaseAPIClass } from '../core/class/baseAPI.class';
 import { AuthenticationService } from '../landing/authentication/authentication.service';
 import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
+import { first, firstValueFrom } from 'rxjs';
 import { GroupPaginate } from './models/group.model';
 import { ProductPaginate } from './models/product.model';
 import { PaginationFilter } from './models/pagination.model';
@@ -31,6 +31,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_ADD_PRODUCT_IN_WISHLIST: string = 'wishlist/create';
   private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';
   private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
+  private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50';
 
 
   constructor(
@@ -99,5 +100,9 @@ export class SharedService extends BaseAPIClass {
 
    public async asyncGetCategoryHierarchy(categoryId: number) {
     return await firstValueFrom(this.getAsync<any>((this.URL_GET_CATEGORIES_HIERACHY.replace('{id}', String(categoryId))), {}, {}, true));
+   }
+
+   public async getSearchSuggestionAsync(query: string) {
+    return await firstValueFrom(this.getAsync<any>(this.URL_SEARCH_SUGGESTION.replace('{query}', query), {}, {}, true));
    }
 }

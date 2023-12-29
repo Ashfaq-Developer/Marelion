@@ -38,6 +38,8 @@ export class LandingHeaderComponent extends Vendor{
   public isLogedIn = false;
   @Output() onAddToCart = new EventEmitter();
   public isLoogedIn = true;
+  public searchTimeOut = null;
+  public suggestProduct: Product[] = [];
 
 
   constructor(
@@ -63,6 +65,7 @@ export class LandingHeaderComponent extends Vendor{
     this.isLoogedIn = this.authenticationService.isAuthenticated();
     this.ApplicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.applicationEventService.genericEvent.subscribe(this.eventHandler.bind(this));
+    this.hideSuggestion();
     this.getProfile();
     this.getFeatureGroups();
     this.getGroups();
@@ -272,5 +275,45 @@ export class LandingHeaderComponent extends Vendor{
     } else {
       this.isLogedIn = false;
     }
+  }
+
+  public showSuggestion() {
+    $('#suggestion-backdrop').show();
+    $('#suggestion-box').show();
+    $('#search-field').addClass('search-input');
+  }
+
+  public hideSuggestion() {
+    this.suggestProduct = [];
+    $('#suggestion-backdrop').hide();
+    $('#suggestion-box').hide();
+    $('#search-field').removeClass('search-input');
+  }
+
+  public searchRecords(event:any) {
+    if(this.searchTimeOut != null) {
+      clearTimeout(this.searchTimeOut);
+    }
+    this.searchTimeOut = setTimeout(() => {
+      this.searchProductSuggestion(event.target.value);
+    },700)
+  }
+
+  public async searchProductSuggestion(query:string) {
+    try {
+      this.suggestProduct = [];
+      this.secondLoadingStart();
+      const response: any = await this.sharedService.getSearchSuggestionAsync(query);
+      this.suggestProduct = response.data.products;
+      this.secondLoadingFinished();
+    } catch (error) {
+      this.secondLoadingFinished();
+      this.alertService.errorMessage("", error);
+    }
+  }
+
+  public gotToProductView(productId: number) {
+    this.router.navigate(['/single-product/'+productId]);
+    this.hideSuggestion();
   }
 }
