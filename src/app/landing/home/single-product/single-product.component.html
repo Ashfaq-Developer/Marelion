@@ -74,7 +74,7 @@
                                             </span>
                                             <p *ngIf="availableStock > 0">{{availableStock}} units available</p>
                                             <p *ngIf="availableStock <= 0" class="text-danger">OUT OF STOCK</p>
-                                            <p *ngIf="availableStock > 0">For more quantity please contact the seller.</p>
+                                            <p *ngIf="availableStock > 0" class="text-success">For more quantity please contact the seller.</p>
                                             <div class="w-100 d-flex justify-content-start align-items-center">
                                                 <div class="d-flex quantity-wrapper justify-content-center">
                                                     <button type="button" (click)="updateProductQuantityWithoutOrder(product?.id, false, $event)"><i class="fa-solid fa-minus"></i></button>
