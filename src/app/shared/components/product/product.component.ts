@@ -38,7 +38,7 @@ export class ProductComponent extends Vendor {
 
   ngOnInit() {
     this.loadOrder();
-    this.getAvailableStock();
+    this.availableStock = this.getAvailableStock();
   }
 
   public addToCart(product: Product, event: any) {
