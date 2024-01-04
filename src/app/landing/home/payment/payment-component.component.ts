@@ -42,13 +42,13 @@ export class PaymentComponent extends Vendor {
   public async initiatePayment(uuid: string, status: string) {
     try {
       this.loadingStart();
-      await this.vendorService.processPaymentAsync(uuid, status);
-      this.clearOrder();
-      if(status == "success") {
+      const response:any = await this.vendorService.processPaymentAsync(uuid, status);
+      if(response.success == true) {
         this.paymentProcessed = true;
+        this.clearOrder();
       } else {
-        this.alertService.errorMessage("Payment Failed!", "Payment transaction failed. Try again!");
-        this.router.navigate(['/home']);
+        this.alertService.errorMessage("Payment Failed!", response?.actualResponse?.message);
+        this.router.navigate(['/shop/checkout']);
       }
       this.loadingFinished();
     } catch (error) {
