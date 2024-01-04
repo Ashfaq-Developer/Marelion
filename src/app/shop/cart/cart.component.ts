@@ -51,35 +51,19 @@ export class CartComponent extends Vendor {
   }
 
   ngOnInit() {
-    this.applicationEvent.onGenericEvent.subscribe(this.eventHandler.bind(this));
     this.getProfileAddress();
     setTimeout(() => {
-      this.getShipingCost();
       this.initForm();
     }, 500)
   }
 
 
-
-  private eventHandler(event: GenericEvent) {
-    switch (event.name) {
-      case 'product-added-to-cart':
-        this.getShipingCost();
-        break;
-
-      default:
-        break;
-    }
-  }
-
   public async increaseQuanity(product_: Product, event: any) {
     await this.updateProductQuantity(product_.id, true, event);
-    this.getShipingCost();
   }
 
   public async decreaseQuanity(product_: Product, event: any) {
     await this.updateProductQuantity(product_.id, false, event);
-    this.getShipingCost();
   }
 
   public onChangeQuanity(product_: Product, event: any) {
@@ -98,13 +82,6 @@ export class CartComponent extends Vendor {
       });
     }
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
-    this.getShipingCost();
-  }
-
-  private getShipingCost() {
-    if(this.productsCount() > 0) {
-      this.calculateShippingCost(PostageEnum.DELIVERY_TO_YOUR_DOOR);
-    }
   }
 
   public removeProduct(product_: Product) {
@@ -114,7 +91,6 @@ export class CartComponent extends Vendor {
       }
     });
     this.localStorageServce.setItem('cart', JSON.stringify(this.cartProducts));
-    this.getShipingCost();
   }
 
   public goToCheckout() {
@@ -184,9 +160,6 @@ export class CartComponent extends Vendor {
       this.httpProcessEnd();
       this.alertService.errorMessage("", error);
     }
-    console.log('====================================');
-    console.log(this.noteForm.value);
-    console.log('====================================');
   }
 
 }

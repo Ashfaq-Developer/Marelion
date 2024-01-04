@@ -64,7 +64,7 @@ export class CheckoutComponent extends Vendor {
         case 'close':
           this.modalRef.close();
           break;
-        case 'changes-save':
+        case 'address-update':
           this.modalRef.close();
           this.getCustomerWithAddress();
           break;
@@ -130,12 +130,6 @@ export class CheckoutComponent extends Vendor {
       this.router.navigate(['/home']);
     }
     this.loadingFinished();
-  }
-
-  private getShipingCost() {
-    if(this.productsCount() > 0) {
-      this.calculateShippingCost(PostageEnum.DELIVERY_TO_YOUR_DOOR);
-    }
   }
 
   public changePostage(postageId: number) {
