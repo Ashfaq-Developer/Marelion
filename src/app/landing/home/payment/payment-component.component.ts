@@ -17,6 +17,7 @@ export class PaymentComponent extends Vendor {
   private readonly VENDOR_ORDER: string = "VENDOR_ORDER";
   public paymentProcessed: boolean = false;
   public uuid: string;
+  public orderResponse: any = null;
 
   constructor(
     protected override sharedService: SharedService,
@@ -43,17 +44,17 @@ export class PaymentComponent extends Vendor {
     try {
       this.loadingStart();
       const response:any = await this.vendorService.processPaymentAsync(uuid, status);
+      this.orderResponse = response;
       if(response.success == true) {
         this.paymentProcessed = true;
         this.clearOrder();
       } else {
-        this.alertService.errorMessage("Payment Failed!", response?.actualResponse?.message);
-        this.router.navigate(['/shop/checkout']);
+        this.paymentProcessed = false;
       }
       this.loadingFinished();
     } catch (error) {
-      this.alertService.errorMessage("Payment Failed!", "Payment transaction failed. Try again!");
-      this.router.navigate(['/shop/checkout']);
+      this.paymentProcessed = false;
+      this.loadingFinished();
     }
   }
 
