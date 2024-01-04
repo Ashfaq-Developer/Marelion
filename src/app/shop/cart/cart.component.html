@@ -92,7 +92,7 @@
                                             <h4 class="mb-0 my-2 mb-2">Tax ({{taxPercentage}}%)</h4>
                                             <h4 class="mb-0 my-2 mb-2">{{getVatAmount() | currency: "EUR" : "symbol"}}</h4>
                                         </div>
-                                        <div class="border-bottom d-flex justify-content-between" *ngIf="customerHasAddress == true">
+                                        <div class="border-bottom d-flex justify-content-between" *ngIf="customerHasAddress == true && currentOrder.shippingCost > 0">
                                             <h4 class="mb-0 my-2 mb-2">Shipping Cost</h4>
                                             <h4 class="mb-0 my-2 mb-2">{{currentOrder.shippingCost | currency: "EUR" : "symbol"}}</h4>
                                         </div>
