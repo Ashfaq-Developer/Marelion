@@ -97,7 +97,7 @@ export class CheckoutComponent extends Vendor {
         return ;
       }
       if(!this.isSelctPostage) {
-        this.alertService.warningMessage("Address Method Required!", "Please select your shipping method.");
+        this.alertService.warningMessage("Shipping Method Required!", "Please select your shipping method.");
         return ;
       }
       this.httpProcessStart();
