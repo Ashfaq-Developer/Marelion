@@ -174,6 +174,9 @@ export class Vendor extends AbstractBaseComponent {
     return Number(this.currentOrder.total);
   }
 
+  public getShippingCost() {
+    return Number(this.currentOrder.shippingCost);
+  }
 
   public getVatAmount() {
     return Number(this.currentOrder.vatTotal);
