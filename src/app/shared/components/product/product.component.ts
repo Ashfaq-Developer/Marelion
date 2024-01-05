@@ -49,7 +49,7 @@ export class ProductComponent extends Vendor {
     }
     let quantity = Number($('#product-quantity-'+product.id).val());
     if(quantity > this.availableStock) {
-      this.alertService.errorMessage("Error", `Maximum quantity ${this.availableStock} available.`);
+      this.alertService.errorMessage("Error", `Sorry we do not have enough quantity available at the moment please check again later.`);
       return;
     }
     this.isDisabled = true;
