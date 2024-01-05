@@ -79,6 +79,7 @@ export class Vendor extends AbstractBaseComponent {
         this.vendorService.saveCurrentOrder(response.data.currentOrder);
       }
     } catch (error) {
+      this.alertService.errorMessage("Error", error.error.errors[0].message);
     }
   }
 

@@ -115,6 +115,11 @@ export class SingleProductComponent extends Vendor {
       this.router.navigate(['/auth']);
       return;
     }
+    let quantity = Number($('#product-quantity-'+product.id).val());
+    if(quantity > this.availableStock) {
+      this.alertService.errorMessage("Error", `Maximum quantity ${this.availableStock} available.`);
+      return;
+    }
     if(!this.isItemInCart(product.id)) {
       await this.addProductToOrder(product.id, event, true);
     } else {
