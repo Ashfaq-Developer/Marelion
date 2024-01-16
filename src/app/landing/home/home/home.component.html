@@ -1,5 +1,5 @@
 <div id="tg-homeslider" class="tg-homeslider tg-homeslidervtwo tg-haslayout owl-carousel">
-    <div class="item banner"  style="background-image: url('assets/images/SchoolPosca.jpg');">
+    <div class="item banner banner-small"  style="background-image: url('assets/images/SchoolPosca.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1" >
@@ -8,7 +8,7 @@
             </div>
         </div>
     </div>
-    <div class="item banner"  style="background-image: url('assets/images/products-banner.jpg');">
+    <div class="item banner banner-small"  style="background-image: url('assets/images/stock-loading.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1" >
@@ -17,7 +17,7 @@
             </div>
         </div>
     </div>
-    <div class="item banner" style="background-image: url('assets/images/schoolbag2.jpg');">
+    <div class="item banner banner-small" style="background-image: url('assets/images/schoolbag2.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1" >
@@ -26,7 +26,7 @@
             </div>
         </div>
     </div>
-    <div class="item banner"  style="background-image: url('assets/images/stock.jpg');">
+    <div class="item banner banner-small"  style="background-image: url('assets/images/stock-loading.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1" >
@@ -35,7 +35,7 @@
             </div>
         </div>
     </div>
-    <div class="item banner"  style="background-image: url('assets/images/SchoolStationary.jpg');">
+    <div class="item banner banner-small"  style="background-image: url('assets/images/SchoolStationary.jpg');">
         <div class="container">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-10 col-md-push-1 col-lg-10 col-lg-push-1" >
@@ -57,7 +57,7 @@
                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                 </div>
                 <div class="col-md-3 col-sm-6 my-1" *ngFor="let cat of featureCats | slice:0:4">
-                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end" 
+                    <div class="bg-light feature-categories custom-select-box p-4 d-flex justify-content-start align-items-end"
                     (click)="categoryGotoPage(cat)"
                     [style.background-image]="'url(' + cat.uri + ')'"
                     [ngClass]="{'active': cat.id == selectedCatId }" style="background: linear-gradient(#00000066, #00000066)">

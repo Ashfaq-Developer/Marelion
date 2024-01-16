@@ -19,11 +19,17 @@
     background-repeat: no-repeat;
     background-size: cover;
     max-height: 60vh;
-    background-position: left center;
+    background-position: center;
 }
 
 .feature-categories {
     height: 230px;
     background-size: cover !important;
 	background-position: center !important;
+}
+
+@media only screen and (max-width: 850px) {
+    .banner-small {
+        max-height: 25vh !important;
+    }
 }
