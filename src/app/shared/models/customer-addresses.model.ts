@@ -21,4 +21,5 @@ export interface Address {
     isBillingAddress: boolean
     state: string
     contry: string
+    mobile: string
 }

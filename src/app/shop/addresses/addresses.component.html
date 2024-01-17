@@ -28,8 +28,8 @@
                                         <div>{{profile.customerDetails.firstName}} {{profile.customerDetails.lastName}}</div>
                                         <a href="javascript:;" class="edit"  (click)="CreateUpdateAddress(address)"><i class="icon_pencil"></i> EDIT</a>
                                     </div>
-                                    <p class="mb-0" *ngIf="profile.customerDetails.mobile">{{profile.customerDetails.mobile}}</p>
-                                    <div class="mb-0">{{address.street}}, <br> {{address.city}}, {{address.postCode}}</div>
+                                    <p class="mb-0" *ngIf="address.mobile">{{address.mobile}}</p>
+                                    <div class="mb-0">{{address.address_2}}, <br> {{address.city}}, {{address.postCode}}</div>
                                     <span class="badge bg-danger mx-1" *ngIf="address.isBillingAddress">Default billing address</span>
                                 </div>
                             </div>
@@ -43,8 +43,8 @@
                                         <div>{{profile.customerDetails.firstName}} {{profile.customerDetails.lastName}}</div>
                                         <a href="javascript:;" class="edit"  (click)="CreateUpdateAddress(address)"><i class="icon_pencil"></i> EDIT</a>
                                     </div>
-                                    <p class="mb-0" *ngIf="profile.customerDetails.mobile">{{profile.customerDetails.mobile}}</p>
-                                    <div class="mb-0">{{address.street}}, <br> {{address.city}}, {{address.postCode}}</div>
+                                    <p class="mb-0" *ngIf="address.mobile">{{address.mobile}}</p>
+                                    <div class="mb-0">{{address.address_2}}, <br> {{address.city}}, {{address.postCode}}</div>
                                     <span class="badge bg-danger mx-1" *ngIf="address.isBillingAddress">Default billing address</span>
                                 </div>
                             </div>
@@ -59,4 +59,4 @@
             </div>
         </div>
     </div>
-</main> 
+</main>

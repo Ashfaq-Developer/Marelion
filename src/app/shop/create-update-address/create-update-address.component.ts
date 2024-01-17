@@ -5,6 +5,8 @@ import { RecordState } from 'src/app/shared/models/record-state';
 import { COUNTRIES, CustomerAddress } from 'src/app/shared/models/vendor.model';
 import { VendorService } from 'src/app/shared/services/vendor.service';
 import { ShopService } from '../shop.service';
+import { ApplicationDataService } from 'src/app/core/service/application-data.service';
+import { Customer } from 'src/app/shared/models/authentication.model';
 
 @Component({
   selector: 'app-create-update-address',
@@ -20,11 +22,13 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
   public countries = COUNTRIES;
   public cityByCountry: any[];
   public getCountry: any[];
+  public customer: Customer = null;
 
   constructor(
     private vendorService: VendorService,
     private formBuidler: FormBuilder,
-    private shopService: ShopService
+    private shopService: ShopService,
+    private applicationData: ApplicationDataService
   ) {super();}
 
   ngOnInit() {
@@ -37,33 +41,32 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
       customerId: [customerId_, [Validators.required]],
       name: [this.getValue(model, 'name', 'home'), [Validators.required]],
       // building: [this.getValue(model, 'building', ''), []],
-      street: [this.getValue(model, 'street', ''), [ Validators.required]],
+      address_2: [this.getValue(model, 'address_2', ''), [ Validators.required]],
       postCode: [this.getValue(model, 'postCode', ''), [Validators.required]],
       city: [this.getValue(model, 'city', ''), [Validators.required]],
       building: [this.getValue(model, 'building', ''), [Validators.required]],
       area: [this.getValue(model, 'area', ''), [Validators.required]],
       country: [this.getValue(model, 'country', ''), [Validators.required]],
       flat: [this.getValue(model, 'flat', ''), []],
-      isDefaultAddress: [this.getValue(model, 'isDefaultAddress', true), []],
-      
+      mobile: [this.getValue(model, 'mobile', this.customer?.mobile), [Validators.required]],
+      isDefaultAddress: [this.getValue(model, 'isDefaultAddress', true), []]
     });
     this.changeAddressName(this.getValue(model, 'name', 'home'));
     this.ready = true;
   }
 
   public setData(address: CustomerAddress = null, customerId: number) {
+    this.getCustomerDetails();
     this.initForm(address, customerId);
     if(address != null) {
       this.recordState = RecordState.Update;
       this.data = address;
-        this.getCitiesByCountry(this.data.country);
+      this.getCitiesByCountry(this.data.country);
       this.addressForm.addControl('id', new FormControl(address.id, Validators.required))
     }
   }
 
   public close() {
-    console.log("calling");
-    
     this.emitData.emit({ name: 'close' });
   }
 
@@ -100,5 +103,9 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
     const response: any = await this.shopService.getCountry();
     this.getCountry = response.countriesOnly;
 
+  }
+
+  private async getCustomerDetails() {
+    this.customer = (await this.applicationData.getUser())?.customerDetails;
   }
 }

@@ -8,6 +8,7 @@ import { ApplicationEventService } from './shared/services/applcation-event.serv
 import { GenericEvent } from './shared/models/generic-event.model';
 import { VendorService } from './shared/services/vendor.service';
 import { OrderResponse } from './shared/models/vendor.model';
+import { AlertService } from './shared/services/alert.service';
 
 @Component({
   selector: 'app-root',
@@ -24,7 +25,8 @@ export class AppComponent extends AbstractBaseComponent{
     private socailAuthService: SocialAuthService,
     private applicationEvent: ApplicationEventService,
     private vendorService: VendorService,
-    private sharedService: SharedService
+    private sharedService: SharedService,
+    private alertService: AlertService
     ) {
     super();
   }
@@ -37,18 +39,26 @@ export class AppComponent extends AbstractBaseComponent{
   }
 
   private async getApplicationData() {
-    this.loadingStart();
-    await this.applicationDataService.fetchAppDataAsync();
-    if(this.authneticationService.isAuthenticated()) {
-      let profile = await this.applicationDataService.getUser();
-      const orderResponse: OrderResponse = await this.vendorService.getCustomerPendingOrder(profile.customerDetails.id);
-      if(orderResponse.data.order != null) {
-        this.vendorService.saveCurrentOrder(orderResponse.data.order);
+    try {
+      this.loadingStart();
+      await this.applicationDataService.fetchAppDataAsync();
+      if(this.authneticationService.isAuthenticated()) {
+        let profile = await this.applicationDataService.getUser();
+        const orderResponse: OrderResponse = await this.vendorService.getCustomerPendingOrder(profile?.customerDetails?.id || null);
+        if(orderResponse.data.order != null) {
+          this.vendorService.saveCurrentOrder(orderResponse.data.order);
+        }
+        await this.sharedService.getWishlist();
+        this.isShowGoogleLogin = true;
       }
-      await this.sharedService.getWishlist();
-      this.isShowGoogleLogin = true;
+      this.loadingFinished();
+    } catch (error) {
+      console.log('====================================');
+      console.log(error);
+      console.log('====================================');
+      this.alertService.errorMessage("Server Error", JSON.stringify(error));
+      this.loadingFinished();
     }
-    this.loadingFinished();
   }
 
   private handleEvent(event: GenericEvent) {

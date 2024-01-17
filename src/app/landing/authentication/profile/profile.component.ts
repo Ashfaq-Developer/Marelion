@@ -72,7 +72,7 @@ export class ProfileComponent extends Vendor {
       FirstName: [this.profile.customerDetails.firstName, [Validators.required]],
       LastName: [this.profile.customerDetails.lastName, [Validators.required]],
       Email: [this.profile.customerDetails.email, [Validators.required]],
-      Mobile: [this.profile.customerDetails.mobile, []],
+      Mobile: [this.profile.customerDetails.mobile, [Validators.required]],
       Birthday: [this.profile.customerDetails.birthday ? this.profile.customerDetails.birthday.split('T')[0]: '', []],
       genderId: [this.profile.customerDetails.genderId, []],
 

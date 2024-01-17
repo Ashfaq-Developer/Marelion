@@ -37,8 +37,8 @@
 
                                         <button type="button" class="btn-edit" (click)="showAddressModal(address)">EDIT</button>
                                     </div>
-                                    <p class="Address">{{address?.street || '--' }}</p>
-                                    <p class="Address">{{address?.city || '--' }}, {{address.country}}</p>
+                                    <p class="Address" *ngIf="address.mobile">{{address.mobile}}</p>
+                                    <div class="Address">{{address.address_2}}, <br> {{address.city}}, {{address.postCode}}, {{address.country}}</div>
                                 </div>
                             </div>
 

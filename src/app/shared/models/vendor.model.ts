@@ -449,7 +449,9 @@ export interface CustomerAddress {
   note: string
   isDefaultAddress: boolean
   createdAt: string
-  updatedAt: string
+  updatedAt: string,
+  mobile: string,
+  address_2: string
 }
 
 export interface RemoveAllProductPaload {

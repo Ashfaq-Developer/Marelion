@@ -18,8 +18,8 @@
 		<div class="col-md-6">
 			<div class="mb-3">
 				<label for="lastName" class="form-label">Address</label>
-				<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['street']">
-				  <input type="text" class="form-control" id="street" formControlName="street">
+				<app-form-error-wrapper [controlName]="'Address'" [control]="addressForm.controls['address_2']">
+				  <input type="text" class="form-control" id="address_2" formControlName="address_2">
 				</app-form-error-wrapper>
 			</div>
 		</div>
@@ -28,6 +28,14 @@
 				<label for="lastName" class="form-label">Number</label>
 				<app-form-error-wrapper [controlName]="'Number'" [control]="addressForm.controls['building']">
 				  <input type="text" class="form-control" id="building" formControlName="building">
+				</app-form-error-wrapper>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="mb-3">
+				<label for="lastName" class="form-label">Mobile</label>
+				<app-form-error-wrapper [controlName]="'Mobile'" [control]="addressForm.controls['mobile']">
+				  <input type="text" class="form-control" id="mobile" formControlName="mobile">
 				</app-form-error-wrapper>
 			</div>
 		</div>

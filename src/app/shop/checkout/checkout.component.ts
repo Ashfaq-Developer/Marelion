@@ -96,6 +96,10 @@ export class CheckoutComponent extends Vendor {
         this.alertService.warningMessage("Address Required!", "Please select your shipping address.");
         return ;
       }
+      if(this.defaultAddress.mobile == null || this.defaultAddress.mobile == '') {
+        this.alertService.warningMessage("Mobile Required!", "Please add your mobile details in selected shipping address.");
+        return ;
+      }
       if(!this.isSelctPostage) {
         this.alertService.warningMessage("Shipping Method Required!", "Please select your shipping method.");
         return ;
