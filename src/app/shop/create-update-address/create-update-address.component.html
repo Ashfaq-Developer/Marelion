@@ -41,7 +41,7 @@
 		</div>
 		<div class="col-md-6">
 			<div class="mb-3">
-				<label for="name" class="form-label">Area</label>
+				<label for="name" class="form-label">Area/Village</label>
 				<app-form-error-wrapper [controlName]="'Area'" [control]="addressForm.controls['area']">
 				<input type="text" class="form-control" id="area" formControlName="area">
 				</app-form-error-wrapper>
@@ -52,16 +52,6 @@
 				<label for="name" class="form-label">Post Code</label>
 				<app-form-error-wrapper [controlName]="'Post Code'" [control]="addressForm.controls['postCode']">
 				<input type="text" class="form-control" id="postCode" formControlName="postCode">
-				</app-form-error-wrapper>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<div class="mb-3">
-				<label for="name"  class="form-label">Country</label>
-				<app-form-error-wrapper [controlName]="'Country'" [control]="addressForm.controls['country']">
-				<select class="form-control"  id="country" formControlName="country" (change)="onChangeCountry($event)">
-					<option *ngFor="let country of getCountry" value="{{country.iso2}}">{{country.name}}</option>
-				  </select>
 				</app-form-error-wrapper>
 			</div>
 		</div>

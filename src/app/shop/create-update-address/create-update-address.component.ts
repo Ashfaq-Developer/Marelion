@@ -46,7 +46,7 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
       city: [this.getValue(model, 'city', ''), [Validators.required]],
       building: [this.getValue(model, 'building', ''), [Validators.required]],
       area: [this.getValue(model, 'area', ''), [Validators.required]],
-      country: [this.getValue(model, 'country', ''), [Validators.required]],
+      country:  ['CY', [Validators.required]],
       flat: [this.getValue(model, 'flat', ''), []],
       mobile: [this.getValue(model, 'mobile', this.customer?.mobile), [Validators.required]],
       isDefaultAddress: [this.getValue(model, 'isDefaultAddress', true), []]
@@ -56,12 +56,12 @@ export class CreateUpdateAddressComponent extends AbstractBaseComponent {
   }
 
   public setData(address: CustomerAddress = null, customerId: number) {
+    this.getCitiesByCountry('cy');
     this.getCustomerDetails();
     this.initForm(address, customerId);
     if(address != null) {
       this.recordState = RecordState.Update;
       this.data = address;
-      this.getCitiesByCountry(this.data.country);
       this.addressForm.addControl('id', new FormControl(address.id, Validators.required))
     }
   }
