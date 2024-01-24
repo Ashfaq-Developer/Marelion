@@ -74,7 +74,7 @@ export class SingleProductComponent extends Vendor {
         pageNumber: 1,
         categoryId: categoryId
       }
-      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      const response: ProductPaginate = await this.sharedService.getSimilarProducts(this.product.id);
       this.products = response.data;
       this.secondLoadingFinished();
       setTimeout(() => {

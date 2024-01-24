@@ -32,6 +32,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_DELETE_PRODUCT_IN_WISHLIST: string = 'wishlist/delete/{id}';
   private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
   private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50&moduleId=8';
+  private readonly URL_SIMILAR_PRODUCTS: string = 'open/product/{id}/similar';
 
 
   constructor(
@@ -52,6 +53,11 @@ export class SharedService extends BaseAPIClass {
 
    public async getProductsAsync(filter: PaginationFilter) {
     return await firstValueFrom(this.getAsync<ProductPaginate>(this.URL_GET_PRODUCTS, filter, {}, true));
+   }
+
+   public async getSimilarProducts(productId: number) {
+    const url = this.URL_SIMILAR_PRODUCTS.replace("{id}", productId.toString());
+    return await firstValueFrom(this.getAsync<ProductPaginate>(url, null, {}, true));
    }
 
    public async asyncProductSearchAsync(filter: {value: string}) {
