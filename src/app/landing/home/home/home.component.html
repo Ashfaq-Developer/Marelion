@@ -82,9 +82,6 @@
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading && products.length == 0">
                     <h2 class="my-5 py-5 text-center text-muted">Loading....</h2>
                 </div>
-                <!-- <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="!loading && products.length == 0">
-                    <h2 class="text-center text-muted">No Items</h2>
-                </div> -->
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
                         <div class="item" *ngFor="let product of products; let i = index">
@@ -95,51 +92,42 @@
             </div>
         </div>
     </section>
-<!--
-    <section class="tg-parallax tg-bgcollectioncount tg-haslayout" data-z-index="-100" data-appear-top-offset="600" data-parallax="scroll" style="background-image: url('assets/images/parallax/bgparallax-04.jpg');">
-        <div class="tg-sectionspace tg-collectioncount tg-haslayout">
-            <div class="container">
-                <div class="row">
-                    <div id="tg-collectioncounters" class="tg-collectioncounters">
-                        <div class="tg-collectioncounter tg-drama">
-                            <div class="tg-collectioncountericon">
-                                <i class="fa-solid fa-comment"></i>
-                            </div>
-                            <div class="tg-titlepluscounter">
-                                <h2>Drama</h2>
-                                <h3 data-from="0" data-to="6179213" data-speed="8000" data-refresh-interval="50">6,179,213</h3>
-                            </div>
-                        </div>
-                        <div class="tg-collectioncounter tg-horror">
-                            <div class="tg-collectioncountericon">
-                                <i class="fa-solid fa-heart-pulse"></i>
-                            </div>
-                            <div class="tg-titlepluscounter">
-                                <h2>Horror</h2>
-                                <h3 data-from="0" data-to="3121242" data-speed="8000" data-refresh-interval="50">3,121,242</h3>
-                            </div>
-                        </div>
-                        <div class="tg-collectioncounter tg-romance">
-                            <div class="tg-collectioncountericon">
-                                <i class="fa-solid fa-heart"></i>
-                            </div>
-                            <div class="tg-titlepluscounter">
-                                <h2>Romance</h2>
-                                <h3 data-from="0" data-to="2101012" data-speed="8000" data-refresh-interval="50">2,101,012</h3>
-                            </div>
-                        </div>
-                        <div class="tg-collectioncounter tg-fashion">
-                            <div class="tg-collectioncountericon">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
-                            <div class="tg-titlepluscounter">
-                                <h2>Fashion</h2>
-                                <h3 data-from="0" data-to="1158245" data-speed="8000" data-refresh-interval="50">1,158,245</h3>
-                            </div>
+
+    <section class="tg-haslayout mt-5" *ngIf="purchasedProducts.length > 0">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                        <h2>Recent Purchasing</h2>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                        <div class="item" *ngFor="let product of purchasedProducts; let i = index">
+                            <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section> -->
+    </section>
+
+    <section class="tg-haslayout mt-5" *ngIf="wishlistProducts.length > 0">
+        <div class="container">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                        <h2>Wishlist</h2>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                        <div class="item" *ngFor="let product of wishlistProducts; let i = index">
+                            <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>

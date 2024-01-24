@@ -28,6 +28,8 @@ export class HomeComponent extends Vendor{
   public featureCats: Category[] = [];
   public selectedCatId: number = null;
   public bookSlide: any;
+  public wishlistProducts: Product[] = [];
+  public purchasedProducts: Product[] = [];
 
   constructor (
     protected override sharedService: SharedService,
@@ -43,11 +45,12 @@ export class HomeComponent extends Vendor{
 
   ngOnInit() {
     this.eventService.genericEvent.subscribe(this.eventHander.bind(this));
-    this.getProducts();
     this.getFeatureCategories();
+    this.getWholeList();
     setTimeout ( () => {
       this.initHomeSlider();
     }, 200)
+
   }
 
   private initHomeSlider() {
@@ -72,8 +75,7 @@ export class HomeComponent extends Vendor{
   private booksSlider() {
 
     // Best Book Slider
-    this.bookSlide = jQuery('#tg-bestsellingbooksslider');
-	  this.bookSlide.owlCarousel({
+	  jQuery('.tg-bestsellingbooksslider').owlCarousel({
       nav: false,
       loop: false,
       margin: 30,
@@ -95,158 +97,6 @@ export class HomeComponent extends Vendor{
       }
     });
 
-    /*--------------------------------------
-			RELATED PRODUCT SLIDER
-    --------------------------------------*/
-    var _tg_relatedproductslider = jQuery('#tg-relatedproductslider');
-    _tg_relatedproductslider.owlCarousel({
-      nav: true,
-      loop: true,
-      margin: 30,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        568: { items:2 },
-        768: { items:2 },
-        992: { items:3 },
-        1200: { items:4 },
-      }
-    });
-    /*--------------------------------------
-        PICKED BY AUTHOR SLIDER
-    --------------------------------------*/
-    var _tg_pickedbyauthorslider = jQuery('#tg-pickedbyauthorslider');
-    _tg_pickedbyauthorslider.owlCarousel({
-      nav: true,
-      loop: true,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        768: { items:2 },
-        992: { items:3 },
-      }
-    });
-    /*--------------------------------------
-        TESTIMONIALS SLIDER
-    --------------------------------------*/
-    var _tg_testimonialsslider = jQuery('#tg-testimonialsslider');
-    _tg_testimonialsslider.owlCarousel({
-      items:1,
-      nav: true,
-      loop: true,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-    });
-    /*--------------------------------------
-        PICKED BY AUTHOR SLIDER
-    --------------------------------------*/
-    var _tg_authorsslider = jQuery('#tg-authorsslider');
-    _tg_authorsslider.owlCarousel({
-      nav: true,
-      loop: true,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        600: { items:4 },
-        1000: { items:5 },
-        1200: { items:6 },
-      }
-    });
-    /*--------------------------------------
-        TEAMS SLIDER
-    --------------------------------------*/
-    var _tg_teamsslider = jQuery('#tg-teamsslider');
-    _tg_teamsslider.owlCarousel({
-      nav: true,
-      loop: true,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        600: { items:3 },
-        1000: { items:4 },
-      }
-    });
-    /*--------------------------------------
-        NEWS AND ARTICLE SLIDER
-    --------------------------------------*/
-    var _tg_postslider = jQuery('#tg-postslider');
-    _tg_postslider.owlCarousel({
-      nav: false,
-      loop: true,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        600: { items:2 },
-        992: { items:3 },
-        1200: { items:4 },
-      }
-    });
-    /*--------------------------------------
-        HOME SLIDER
-    --------------------------------------*/
-    var _tg_successslider = jQuery('#tg-successslider');
-    _tg_successslider.owlCarousel({
-      items: 1,
-      nav: true,
-      loop: true,
-      dots: true,
-      autoplay:false,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-    });
     /* -------------------------------------
         Google Map
     -------------------------------------- */
@@ -297,9 +147,6 @@ export class HomeComponent extends Vendor{
       const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
       this.products = response.data;
       this.loadingFinished();
-      setTimeout ( () => {
-        this.booksSlider();
-      }, 200)
     } catch (error) {
       this.loadingFinished();
       console.log('====================================');
@@ -356,6 +203,49 @@ export class HomeComponent extends Vendor{
         this.loadOrder();
         break;
     }
+  }
+
+  private async getRecentPurchases() {
+    try {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 15,
+        filter: 'recent-purchases'
+      }
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.purchasedProducts = response.data;
+    } catch (error) {
+
+    }
+  }
+
+  private async getWishlistProduct() {
+    try {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 15,
+        filter: 'wishlist'
+      }
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.wishlistProducts = response.data;
+    } catch (error) {
+
+    }
+  }
+
+  private async getWholeList() {
+    await this.getProducts();
+    setTimeout(() => {
+      this.booksSlider();
+    }, 200);
+    if(this.authenticationSercvice.isAuthenticated()) {
+      await this.getWishlistProduct();
+      await this.getRecentPurchases();
+      setTimeout(() => {
+        this.booksSlider();
+      }, 200);
+    }
+
   }
 
 }

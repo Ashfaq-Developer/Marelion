@@ -30,7 +30,6 @@ export class AppComponent extends AbstractBaseComponent{
     ) {
     super();
   }
-  title = 'marelion';
 
   ngOnInit() {
     this.applicationEvent.genericEvent.subscribe(this.handleEvent.bind(this));
