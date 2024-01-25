@@ -126,10 +126,10 @@
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="w-100" *ngIf="secondLoading && products.length == 0">
-                        <h2 class="text-center text-muted">Loading...</h2>
+                        <p class="text-center text-muted">Loading...</p>
                     </div>
                     <div class="w-100" *ngIf="!secondLoading && products.length == 0">
-                        <h2 class="text-center text-muted">No Items</h2>
+                        <p class="text-center text-muted my-5 py-5">No Items</p>
                     </div>
                     <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel" *ngIf="!secondLoading && products.length > 0">
                         <div class="item" *ngFor="let product of products">

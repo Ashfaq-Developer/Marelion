@@ -21,8 +21,9 @@ declare const $: any;
 export class ProductsComponent extends Vendor {
 
   public filter: PaginationFilter = {
-    pageSize: 28,
-    pageNumber: 1
+    pageSize: 48,
+    pageNumber: 1,
+    sortBy: 'SortOrder'
   }
   public products: Product[] = [];
   public pageTitle: string = '<span class="pb-0">All</span>Items';
