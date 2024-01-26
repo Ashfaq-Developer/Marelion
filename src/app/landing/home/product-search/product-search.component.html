@@ -5,8 +5,22 @@
                 <div class="col-12">
                     <div id="tg-content" class="tg-content">
                         <div class="tg-products">
-                            <div class="tg-sectionhead pb-0 mb-0">
+                            <div class="tg-sectionhead pb-0 mb-0  d-flex justify-content-between align-items-end">
                                 <h2 [innerHTML]="pageTitle"></h2>
+                                <form class="tg-formtheme tg-formsortshoitems pb-3">
+                                    <fieldset>
+                                        <div class="form-group">
+                                            <label>Price:</label>
+                                            <span class="tg-select">
+                                                <select (change)="onChangePriceOption($event)">
+                                                    <option value="" selected>Select option</option>
+                                                    <option value="asc" >Low to High</option>
+                                                    <option value="desc">High to Low</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                    </fieldset>
+                                </form>
                             </div>
                             <div class="tg-productgrid">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" *ngIf="loading">

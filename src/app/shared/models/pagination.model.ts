@@ -14,4 +14,5 @@ export interface PaginationFilter {
     supplierId?: number;
     groupId?: number;
     filter?: string;
+    sortOrder?: string;
 }

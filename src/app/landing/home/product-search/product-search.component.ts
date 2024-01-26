@@ -104,4 +104,16 @@ export class ProductSearchComponent extends Vendor{
     $('#product-search-input').val(this.params.value);
   }
 
+  onChangePriceOption(event: any) {
+    if(event.target.value == '') {
+      this.filter.sortBy = 'retailPrice';
+      this.filter.sortOrder = event.target.value;
+      this.getProducts();
+    } else {
+      this.filter.sortBy = 'SortOrder';
+      this.filter.sortOrder = null;
+      this.getProducts();
+    }
+  }
+
 }

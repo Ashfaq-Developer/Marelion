@@ -161,4 +161,16 @@ export class ProductsComponent extends Vendor {
     this.getProducts();
   }
 
+  onChangePriceOption(event: any) {
+    if(event.target.value == '') {
+      this.filter.sortBy = 'retailPrice';
+      this.filter.sortOrder = event.target.value;
+      this.getProducts();
+    } else {
+      this.filter.sortBy = 'SortOrder';
+      this.filter.sortOrder = null;
+      this.getProducts();
+    }
+  }
+
 }
