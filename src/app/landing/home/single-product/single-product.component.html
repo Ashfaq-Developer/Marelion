@@ -117,7 +117,7 @@
                 </div>
             </div>
         </div>
-        <div class="w-100">
+        <div class="w-100" id="related-products"  *ngIf="!secondLoading && products.length > 0">
             <div class="tg-relatedproducts pt-5">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <div class="tg-sectionhead mb-1 pe-0">
@@ -125,13 +125,7 @@
                     </div>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                    <div class="w-100" *ngIf="secondLoading && products.length == 0">
-                        <p class="text-center text-muted">Loading...</p>
-                    </div>
-                    <div class="w-100" *ngIf="!secondLoading && products.length == 0">
-                        <p class="text-center text-muted my-5 py-5">No Items</p>
-                    </div>
-                    <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel" *ngIf="!secondLoading && products.length > 0">
+                    <div id="tg-relatedproductslider" class="tg-relatedproductslider tg-relatedbooks owl-carousel">
                         <div class="item" *ngFor="let product of products">
                             <app-product [product]="product" (onAddToCart)="addToWithEvent($event)"></app-product>
                         </div>
