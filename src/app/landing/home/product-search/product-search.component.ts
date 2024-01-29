@@ -51,6 +51,7 @@ export class ProductSearchComponent extends Vendor{
       }
       this.filter.pageNumber = 1;
       this.getProducts();
+      this.getRecentOrderWishlistProducts();
     })
 
   }

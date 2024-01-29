@@ -1,6 +1,6 @@
 import { Router } from "@angular/router";
 import { ApplicationEventService } from "./services/applcation-event.service";
-import { MediaLink, Order, OrderProduct, OrderResponse, OrderResponseData } from "./models/vendor.model";
+import { MediaLink, Order, OrderProduct, OrderResponse, OrderResponseData} from "./models/vendor.model";
 import { VendorService } from "./services/vendor.service";
 import { AbstractBaseComponent } from "../core/class/abstract.base.component";
 import { SharedService } from "./shared.service";
@@ -11,13 +11,19 @@ import { Category } from "./models/catgory.model";
 import { Group } from "./models/group.model";
 import { DomSanitizer } from "@angular/platform-browser";
 import { environment } from "@env/environment";
+import { PaginationFilter } from "./models/pagination.model";
+import { Product, ProductPaginate } from "./models/product.model";
 declare const $:any;
 
 export class Vendor extends AbstractBaseComponent {
   public currentOrder: Order = null;
   public wishlist: any[] = null;
   public cartProductsList: OrderProduct[] = [];
-  public addresses: any[] = [];
+  public addresses: any[] = []
+
+  public wishlistProducts: Product[] = [];
+  public purchasedProducts: Product[] = [];
+
   constructor(
     protected vendorService: VendorService,
     protected router: Router,
@@ -323,7 +329,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public categoryGotoPage(category: Category) {
-    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name, groupId: category.groupId}})
+    this.router.navigate(['/products'], {queryParams: {type: 'category', value: category.id, name: category.name, groupId: category.groupId, pageNumber: 1}})
   }
 
   public gotToGroup(group: Group) {
@@ -357,6 +363,83 @@ export class Vendor extends AbstractBaseComponent {
     } catch (error) {
       this.alertService.errorMessage('Shipping calculation order', error);
       this.loadOrder();
+    }
+  }
+
+  public booksSlider() {
+
+    // Best Book Slider
+	  $('.tg-bestsellingbooksslider').owlCarousel({
+      nav: true,
+      loop: false,
+      margin: 30,
+      dots: true,
+      navText: [
+            '<i class="fa-solid fa-arrow-left"></i>',
+            '<i class="fa-solid fa-arrow-right"></i>'
+          ],
+      navClass: [
+            'owl-prev tg-btnround tg-btnprev',
+            'owl-next tg-btnround tg-btnnext'
+          ],
+      responsive: {
+        0: { items:1 },
+        480: { items:2 },
+        600: { items:3 },
+        1000: { items:5 },
+        1200: { items:6 },
+      }
+    });
+
+
+    /*------------------------------------------
+        PRODUCT INCREASE
+    ------------------------------------------*/
+    $('em.minus').on('click', function () {
+      $('#quantity1').val(parseInt($('#quantity1').val(), 10) - 1);
+    });
+    $('em.plus').on('click', function () {
+      $('#quantity1').val(parseInt($('#quantity1').val(), 10) + 1);
+    });
+  }
+
+  private async getRecentPurchases() {
+    try {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 15,
+        filter: 'recent-purchases'
+      }
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.purchasedProducts = response.data;
+    } catch (error) {
+
+    }
+  }
+
+  private async getWishlistProduct() {
+    try {
+      const filter: PaginationFilter = {
+        pageNumber: 1,
+        pageSize: 15,
+        filter: 'wishlist'
+      }
+      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
+      this.wishlistProducts = response.data;
+    } catch (error) {
+
+    }
+  }
+
+  public async getRecentOrderWishlistProducts() {
+    if(this.authenticationService.isAuthenticated()) {
+      this.purchasedProducts = [];
+      this.wishlistProducts = [];
+      await this.getWishlistProduct();
+      await this.getRecentPurchases();
+      setTimeout(() => {
+        this.booksSlider();
+      }, 200);
     }
   }
 

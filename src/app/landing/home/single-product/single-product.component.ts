@@ -12,6 +12,7 @@ import { ApplicationEventService } from 'src/app/shared/services/applcation-even
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from '@env/environment';
+import { RouteTypeEnum } from 'src/app/shared/models/route-type.enum';
 declare const jQuery: any;
 declare const $: any;
 declare const Splide: any;
@@ -27,6 +28,7 @@ export class SingleProductComponent extends Vendor {
   public products: Product[] = [];
   public availableStock: number = 0;
   public categories: Category[] = [];
+  public ROUTE_TYPE_ENUM = RouteTypeEnum;
 
   constructor(
     protected override sharedService: SharedService,
@@ -45,6 +47,7 @@ export class SingleProductComponent extends Vendor {
   ngOnInit() {
     this.activatedRoute.params.subscribe((params: any) => {
       this.getProduct(params.id);
+      this.getRecentOrderWishlistProducts();
     });
   }
 
@@ -87,10 +90,13 @@ export class SingleProductComponent extends Vendor {
 
   initRelatiedProductSlider() {
     jQuery('#tg-relatedproductslider').owlCarousel({
-		nav: false,
+		nav: true,
 		loop: false,
 		margin: 30,
 		dots: true,
+    autoplay:true,
+    autoplayTimeout:3000,
+    autoplayHoverPause:true,
 		navText: [
 					'<i class="fa-solid fa-arrow-left"></i>',
 					'<i class="fa-solid fa-arrow-right"></i>'
@@ -199,6 +205,18 @@ export class SingleProductComponent extends Vendor {
     }
     const storeStock = storeStocks.find(storeStock=> storeStock.storeId == storeId);
     return storeStock == null? 0: storeStock.available;
+  }
+
+  public async addToCartProductList(e: any) {
+    const product = e.product;
+    const event = e.event;
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event, true);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
+    }
+    this.alertService.sucessMessage('', 'Product added to cart.');
+    this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
   }
 
 

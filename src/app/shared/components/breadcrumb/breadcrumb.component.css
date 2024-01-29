@@ -1,0 +1,46 @@
+.cd-breadcrumb, .cd-multi-steps {
+  padding: 0.5em 1em;
+}
+.cd-breadcrumb::after, .cd-multi-steps::after {
+  clear: both;
+  content: "";
+  display: table;
+}
+.cd-breadcrumb li, .cd-multi-steps li {
+  display: inline-block;
+  float: left;
+  margin: 0.5em 0;
+}
+.cd-breadcrumb li::after, .cd-multi-steps li::after {
+  display: inline-block;
+  content: '\00bb';
+  margin: 0 .3em;
+  color: #959fa5;
+}
+.cd-breadcrumb li:last-of-type::after, .cd-multi-steps li:last-of-type::after {
+  display: none;
+}
+.cd-breadcrumb li > *, .cd-multi-steps li > * {
+  display: inline-block;
+  font-size: 1.6rem;
+  color: #000;
+}
+.cd-breadcrumb li.current > *, .cd-multi-steps li.current > * {
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  color: #000;
+  font-weight: 600 !important;
+}
+.cd-breadcrumb.custom-separator li::after, .cd-multi-steps.custom-separator li::after {
+  content: '';
+  height: 16px;
+  width: 16px;
+  background: url(https://codyhouse.co/demo/breadcrumbs-multi-steps-indicator/img/cd-custom-separator.svg) no-repeat center center;
+  vertical-align: middle;
+}
+ol li {
+	width: auto !important;
+}

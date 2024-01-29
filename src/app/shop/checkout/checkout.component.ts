@@ -50,6 +50,7 @@ export class CheckoutComponent extends Vendor {
   ngOnInit() {
     this.getCart();
     this.getCustomerWithAddress();
+    this.getRecentOrderWishlistProducts();
   }
 
   public showAddressModal(address: CustomerAddress = null) {
@@ -151,6 +152,18 @@ export class CheckoutComponent extends Vendor {
     } catch (error) {
 
     }
+  }
+
+  public async addToCart(e: any) {
+    const product = e.product;
+    const event = e.event;
+    if(!this.isItemInCart(product.id)) {
+      await this.addProductToOrder(product.id, event, true);
+    } else {
+      await this.updateProductQuantity(product.id, true, event);
+    }
+    this.alertService.sucessMessage('', 'Product added to cart.');
+    this.applicationEventService.fireGenericEvent({name: 'product-added-to-cart'});
   }
 
 }

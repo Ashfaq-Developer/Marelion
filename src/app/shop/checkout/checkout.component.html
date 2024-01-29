@@ -138,5 +138,43 @@
             <div class="text-center" *ngIf="loading">
                 <h3 class="my-5 py-5">Loading...</h3>
             </div>
+
+            <section class="tg-haslayout mt-5" *ngIf="purchasedProducts.length > 0">
+                <div class="container">
+                    <div class="row position-relative">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                                <h2>Recently Purchased</h2>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                                <div class="item" *ngFor="let product of purchasedProducts; let i = index">
+                                    <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tg-haslayout mt-5" *ngIf="wishlistProducts.length > 0">
+                <div class="container">
+                    <div class="row position-relative">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                                <h2>Wishlist</h2>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                                <div class="item" *ngFor="let product of wishlistProducts; let i = index">
+                                    <app-product (onAddToCart)="addToCart($event)" [product]="product"></app-product>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>

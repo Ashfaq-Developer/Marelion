@@ -28,8 +28,6 @@ export class HomeComponent extends Vendor{
   public featureCats: Category[] = [];
   public selectedCatId: number = null;
   public bookSlide: any;
-  public wishlistProducts: Product[] = [];
-  public purchasedProducts: Product[] = [];
 
   constructor (
     protected override sharedService: SharedService,
@@ -69,60 +67,6 @@ export class HomeComponent extends Vendor{
             'owl-prev tg-btnround tg-btnprev',
             'owl-next tg-btnround tg-btnnext'
           ],
-    });
-  }
-
-  private booksSlider() {
-
-    // Best Book Slider
-	  jQuery('.tg-bestsellingbooksslider').owlCarousel({
-      nav: false,
-      loop: false,
-      margin: 30,
-      dots: true,
-      navText: [
-            '<i class="fa-solid fa-arrow-left"></i>',
-            '<i class="fa-solid fa-arrow-right"></i>'
-          ],
-      navClass: [
-            'owl-prev tg-btnround tg-btnprev',
-            'owl-next tg-btnround tg-btnnext'
-          ],
-      responsive: {
-        0: { items:1 },
-        480: { items:2 },
-        600: { items:3 },
-        1000: { items:5 },
-        1200: { items:6 },
-      }
-    });
-
-    /* -------------------------------------
-        Google Map
-    -------------------------------------- */
-    jQuery("#tg-locationmap").gmap3({
-      marker: {
-        address: "1600 Elizabeth St, Melbourne, Victoria, Australia",
-        options: {
-          title: "Books Library",
-        }
-      },
-      map: {
-        options: {
-          zoom: 16,
-          scrollwheel: false,
-          disableDoubleClickZoom: true,
-        }
-      }
-    });
-    /*------------------------------------------
-        PRODUCT INCREASE
-    ------------------------------------------*/
-    jQuery('em.minus').on('click', function () {
-      jQuery('#quantity1').val(parseInt(jQuery('#quantity1').val(), 10) - 1);
-    });
-    jQuery('em.plus').on('click', function () {
-      jQuery('#quantity1').val(parseInt(jQuery('#quantity1').val(), 10) + 1);
     });
   }
 
@@ -205,47 +149,12 @@ export class HomeComponent extends Vendor{
     }
   }
 
-  private async getRecentPurchases() {
-    try {
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 15,
-        filter: 'recent-purchases'
-      }
-      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
-      this.purchasedProducts = response.data;
-    } catch (error) {
-
-    }
-  }
-
-  private async getWishlistProduct() {
-    try {
-      const filter: PaginationFilter = {
-        pageNumber: 1,
-        pageSize: 15,
-        filter: 'wishlist'
-      }
-      const response: ProductPaginate = await this.sharedService.getProductsAsync(filter);
-      this.wishlistProducts = response.data;
-    } catch (error) {
-
-    }
-  }
-
   private async getWholeList() {
     await this.getProducts();
     setTimeout(() => {
       this.booksSlider();
     }, 200);
-    if(this.authenticationSercvice.isAuthenticated()) {
-      await this.getWishlistProduct();
-      await this.getRecentPurchases();
-      setTimeout(() => {
-        this.booksSlider();
-      }, 200);
-    }
-
+    await this.getRecentOrderWishlistProducts();
   }
 
 }

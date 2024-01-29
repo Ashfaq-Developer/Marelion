@@ -1,0 +1,10 @@
+<nav>
+    <ol class="cd-breadcrumb custom-separator custom-icons">
+        <li><a href="javascript:;"[routerLink]="['/']">Home</a></li>
+        <li *ngFor="let breadcrumb of breadcrumbList; let i = index">
+            <a href="javascript:;" *ngIf="i == 0" (click)="gotToGroup(breadcrumb)">{{breadcrumb.name}}</a>
+            <a href="javascript:;" *ngIf="i > 0" (click)="categoryGotoPage(breadcrumb)">{{breadcrumb.name}}</a>
+        </li>
+        <li class="current"><em>{{currentPageName}}</em></li>
+    </ol>
+</nav>

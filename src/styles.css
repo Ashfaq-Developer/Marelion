@@ -86,3 +86,39 @@ input {
 .cursor-pointer {
   cursor: pointer !important;
 }
+
+.owl-nav {
+  top: 40% !important;
+  width: 100% !important;
+  position: static !important;
+}
+
+.tg-btnround {
+  color: #666;
+	width: 40px;
+	height: 40px;
+	float: left;
+	overflow: hidden;
+	line-height: 38px;
+	text-align: center;
+	border-radius: 50%;
+	margin: 0 0 0 10px;
+	border: 1px solid #dcdcdc;
+	box-shadow: 0px 0px 3px #000;
+	background-color: #fff;
+}
+
+.owl-carousel .owl-nav .owl-prev{
+  float: none !important;
+  position: absolute;
+  left: 0;
+  top: 40%;
+  z-index: 100 !important;
+}
+.owl-carousel .owl-nav .owl-next{
+  float: none !important;
+  position: absolute;
+  right: 0;
+  top: 40%;
+  z-index: 100 !important;
+}

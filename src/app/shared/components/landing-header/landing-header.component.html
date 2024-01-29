@@ -126,42 +126,6 @@
 
                             <div id="tg-navigation" class="collapse navbar-collapse tg-navigation" aria-expanded="true">
                                 <ul>
-                                    <li class="menu-item-has-children menu-item-has-mega-menu">
-                                        <a href="javascript:;"><i class="fa-solid fa-bars-staggered"></i></a>
-                                        <div class="mega-menu">
-                                            <ul class="tg-themetabnav" role="tablist">
-                                                <li role="presentation" class="nav-item-mega group-{{group.id}}"
-                                                    *ngFor="let group of groups">
-                                                    <a href="#group-{{group.id}}"
-                                                        [attr.aria-controls]="'group-'+group.id" role="tab"
-                                                        data-toggle="tab"
-
-                                                        (mouseover)="onMegNavItemHover(group.id)">{{group.name}}</a>
-                                                </li>
-                                            </ul>
-                                            <div class="tab-content tg-themetabcontent">
-                                                <div role="tabpanel" class="tab-pane  group-pine-{{group.id}}"
-                                                    [ngClass]="{'active': i == 0}" id="group-{{group.id}}"
-                                                    *ngFor="let group of groups; let i = index">
-                                                    <ul *ngIf="group?._Categories != []">
-                                                        <li *ngFor="let category of group._Categories| slice:0:8">
-                                                            <a href="javascript:;" class="tg-linkstitle mb-2" (click)="categoryGotoPage(category)">
-                                                                <h2>{{category.name}}</h2>
-                                                            </a>
-                                                            <ul *ngIf="category._ChildCategories.length > 0">
-                                                                <li><a href="javascript:;"
-                                                                        (click)="categoryGotoPage(child1)"
-                                                                        *ngFor="let child1 of category._ChildCategories" class="child-category py-2">{{child1.name}}</a></li>
-                                                            </ul>
-                                                        </li>
-                                                    </ul>
-                                                    <div class="my-5 py-4" *ngIf="group?._Categories?.length == 0">
-                                                        <h3 class="text-muted text-center">No Category</h3>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
                                     <li *ngFor="let group of featureGroups | slice:0:12" [ngClass]="{'menu-item-has-children': group._Categories.length > 0}">
                                         <span class="tg-dropdowarrow"><i class="fa fa-angle-right"></i></span>
                                         <a href="javascript:void(0);" class="{{group.name}}" (click)="gotToGroup(group)">{{group.name | truncate: 15}}</a>

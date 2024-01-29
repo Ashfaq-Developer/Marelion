@@ -13,6 +13,7 @@ import { CookiesComponent } from './components/cookies/cookies.component';
 import { EmptyRouterComponentComponent } from './components/empty-router-component/empty-router-component.component';
 import { AddOrderProductNoteComponent } from './components/add-order-product-note/add-order-product-note.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { BreadcrumbComponent } from './components/breadcrumb/breadcrumb.component';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     AutoFocusDirective,
     CookiesComponent,
     EmptyRouterComponentComponent,
-    AddOrderProductNoteComponent
+    AddOrderProductNoteComponent,
+    BreadcrumbComponent
   ],
   imports: [
     CommonModule,
@@ -45,7 +47,8 @@ import { ReactiveFormsModule } from '@angular/forms';
     AutoFocusDirective,
     CookiesComponent,
     EmptyRouterComponentComponent,
-    AddOrderProductNoteComponent
+    AddOrderProductNoteComponent,
+    BreadcrumbComponent
   ]
 })
 export class SharedModule { }

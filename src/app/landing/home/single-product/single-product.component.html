@@ -2,6 +2,7 @@
 
 <div class="py-5 tg-haslayout">
     <div class="container">
+        <app-breadcrumb [data]="product" [type]="ROUTE_TYPE_ENUM.PRODUCT_VIEW" *ngIf="!loading && product"></app-breadcrumb>
         <div class="row">
             <div id="tg-twocolumns" class="tg-twocolumns">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 pull-right">
@@ -12,7 +13,7 @@
                                     <h2 class="text-center text-muted">Loading...</h2>
                                 </div>
                             </div>
-                            <div class="go-back-btn" style="margin-bottom: 10px;">
+                            <div class="go-back-btn" style="margin-bottom: 10px;" *ngIf="!loading">
                                 <a href="javascript:;" (click)="goBack()"><i class="fa-solid fa-arrow-left"></i> Go Back</a>
                             </div>
                             <div class="row" *ngIf="!loading && product">
@@ -133,6 +134,44 @@
                 </div>
             </div>
         </div>
+
+        <section class="tg-haslayout mt-5" *ngIf="purchasedProducts.length > 0">
+            <div class="container">
+                <div class="row position-relative">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                            <h2>Recently Purchased</h2>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                            <div class="item" *ngFor="let product of purchasedProducts; let i = index">
+                                <app-product (onAddToCart)="addToCartProductList($event)" [product]="product"></app-product>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tg-haslayout mt-5" *ngIf="wishlistProducts.length > 0">
+            <div class="container">
+                <div class="row position-relative">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div class="tg-sectionhead mb-1 pe-0 pb-1">
+                            <h2>Wishlist</h2>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <div id="tg-bestsellingbooksslider" class="tg-bestsellingbooksslider tg-bestsellingbooks owl-carousel">
+                            <div class="item" *ngFor="let product of wishlistProducts; let i = index">
+                                <app-product (onAddToCart)="addToCartProductList($event)" [product]="product"></app-product>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 </div>
 

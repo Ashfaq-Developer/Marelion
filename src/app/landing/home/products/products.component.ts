@@ -66,9 +66,10 @@ export class ProductsComponent extends Vendor {
         this.pageTitle = '<span class="pb-0">All</span>Items';
         this.params = {};
       }
-      this.filter.pageNumber = 1;
+      this.filter.pageNumber = params.pageNumber
       this.getCategories();
       this.getProducts();
+      this.getRecentOrderWishlistProducts();
     })
 
   }
@@ -158,6 +159,8 @@ export class ProductsComponent extends Vendor {
 
   onChange(event: any) {
     this.filter.pageNumber = event;
+    let url = (window.location.href).split("pageNumber");
+    window.history.replaceState({ additionalInformation: 'Updated the URL with JS' }, "Marelion Bookstore", url[0]+"pageNumber="+event);
     this.getProducts();
   }
 
