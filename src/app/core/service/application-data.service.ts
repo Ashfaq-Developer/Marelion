@@ -74,22 +74,14 @@ export class ApplicationDataService extends BaseAPIClass {
         if (this.appData == null) {
             await this.getAppData();
         }
-        if (this.appData.me != null) {
-            return this.appData.categories;
-        } else {
-            return null;
-        }
+        return this.appData.categories;
     }
 
     public async getCompanyGroups() {
         if (this.appData == null) {
             await this.getAppData();
         }
-        if (this.appData.me != null) {
-            return this.appData.groups;
-        } else {
-            return null;
-        }
+        return this.appData.groups;
     }
 
      public async getUser() {

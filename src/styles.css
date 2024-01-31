@@ -111,14 +111,31 @@ input {
 .owl-carousel .owl-nav .owl-prev{
   float: none !important;
   position: absolute;
-  left: 0;
+  left: -5%;
   top: 40%;
   z-index: 100 !important;
 }
 .owl-carousel .owl-nav .owl-next{
   float: none !important;
   position: absolute;
-  right: 0;
+  right: -5%;
   top: 40%;
   z-index: 100 !important;
+}
+
+.owl-item {
+  opacity: 0 !important;
+  transition: .25s linear !important;
+}
+.owl-item.active {
+  opacity: 1 !important;
+}
+
+@media only screen and (max-width: 769px) {
+  .owl-carousel .owl-nav .owl-prev{
+    left: -2%;
+  }
+  .owl-carousel .owl-nav .owl-next{
+    right: -2%;
+  }
 }

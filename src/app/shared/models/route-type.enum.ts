@@ -1,4 +1,4 @@
 export enum RouteTypeEnum {
-    PRODUCT_VIEW = "single-produc",
+    PRODUCT_VIEW = "single-product",
     PRODUCTS = "products"
 }
