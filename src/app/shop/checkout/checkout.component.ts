@@ -12,6 +12,7 @@ import { AuthenticationService } from 'src/app/landing/authentication/authentica
 import { ApplicationDataService } from 'src/app/core/service/application-data.service';
 import { Profile } from 'src/app/shared/models/user.modal';
 import { LocalStorageService } from 'src/app/landing/authentication/local-storage.service';
+import { PaymentTypeEnum } from 'src/app/shared/models/payment-type.enum';
 
 @Component({
   selector: 'app-checkout',
@@ -19,7 +20,7 @@ import { LocalStorageService } from 'src/app/landing/authentication/local-storag
   styleUrls: ['./checkout.component.css']
 })
 export class CheckoutComponent extends Vendor {
-  public viewMode = 'jcc';
+  public viewMode = '';
   public cartProducts: Product[] = [];
   public totalAmount: number = 0;
   public modalRef: NgbModalRef;
@@ -30,6 +31,8 @@ export class CheckoutComponent extends Vendor {
   public postageEnum = PostageEnum;
   private readonly VENDOR_ORDER: string = "VENDOR_ORDER";
   public isSelctPostage = false;
+  public paymentType = PaymentTypeEnum;
+  public checkoutLoadTrack:any = {};
 
   constructor(
     private modalService: NgbModal,
@@ -48,6 +51,7 @@ export class CheckoutComponent extends Vendor {
   }
 
   ngOnInit() {
+    this.checkSelecyPaymentType();
     this.getCart();
     this.getCustomerWithAddress();
     this.getRecentOrderWishlistProducts();
@@ -137,10 +141,15 @@ export class CheckoutComponent extends Vendor {
     this.loadingFinished();
   }
 
-  public changePostage(postageId: number) {
-    this.calculateShippingCost(postageId);
+  public async changePostage(postageId: number) {
+    if(this.checkoutLoadTrack?.['potsage-change'] == true) {
+      return;
+    }
+    this.checkoutLoadTrack['potsage-change'] = true;
+    await this.calculateShippingCost(postageId);
     this.loadOrder();
     this.isSelctPostage = true;
+    this.checkoutLoadTrack['potsage-change'] = false;
   }
 
   private async getPostage(countryCode: string) {
@@ -164,6 +173,37 @@ export class CheckoutComponent extends Vendor {
     }
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEventService.fireGenericEvent({name: 'product-added-to-cart'});
+  }
+
+  public async changeOrderPaymentType(paymentTypeId: PaymentTypeEnum, viewMode: string) {
+    if(this.checkoutLoadTrack?.['paymentType'] == true) {
+      return;
+    }
+    this.checkoutLoadTrack['paymentType'] = true;
+    if(this.currentOrder == null) {
+      this.loadOrder();
+    }
+    const response = await this.vendorService.getChangePaymentTypeAsync(this.currentOrder.id, paymentTypeId);
+    if(response?.data?.order) {
+      this.currentOrder = response.data.order;
+      this.vendorService.saveCurrentOrder(this .currentOrder);
+      this.viewMode = viewMode;
+    }
+    this.checkoutLoadTrack['paymentType'] = false;
+  }
+
+  public checkSelecyPaymentType() {
+    if(this.currentOrder == null) {
+      this.loadOrder();
+    }
+    switch(this.currentOrder?.paymentType) {
+      case PaymentTypeEnum.CASH:
+        this.viewMode = 'jcc';
+        break;
+      case PaymentTypeEnum.COD:
+        this.viewMode = 'cod';
+        break;
+    }
   }
 
 }

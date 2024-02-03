@@ -34,8 +34,11 @@ export class Vendor extends AbstractBaseComponent {
     protected sentizer?: DomSanitizer) {
     super(sentizer);
   }
-
-  public updateProductQuantity(productId: number, increase: boolean, event: any) {
+  public loaderTracking: any = {};
+  public async updateProductQuantity(productId: number, increase: boolean, event: any) {
+    if(!!this.loaderTracking?.[productId]){
+      return;
+    }
     event.target.disabled = true;
     if (this.currentOrder == null) {
       this.loadOrder();
@@ -43,7 +46,7 @@ export class Vendor extends AbstractBaseComponent {
     const existingOrderProduct = this.currentOrder.products.find(product => product.productId == productId);
     if (existingOrderProduct != null) {
       if (increase) {
-        this.adjustProductQuantity(existingOrderProduct, 1);
+        await this.adjustProductQuantity(existingOrderProduct, 1);
         setTimeout(() => {
           event.target.disabled = false;
         }, 500);
@@ -54,7 +57,7 @@ export class Vendor extends AbstractBaseComponent {
           this.removeItem(this.currentOrder.id, productId);
           $('#product-quantity-'+productId).val(1);
         } else {
-          this.adjustProductQuantity(existingOrderProduct, -1);
+          await this.adjustProductQuantity(existingOrderProduct, -1);
         }
         setTimeout(() => {
           event.target.disabled = false;
@@ -65,7 +68,7 @@ export class Vendor extends AbstractBaseComponent {
           this.removeItem(this.currentOrder.id, productId);
           $('#product-quantity-'+productId).val(1);
         } else {
-          this.adjustProductQuantity(existingOrderProduct, quantity);
+          await this.adjustProductQuantity(existingOrderProduct, quantity);
         }
         setTimeout(() => {
           event.target.disabled = false;
@@ -75,6 +78,7 @@ export class Vendor extends AbstractBaseComponent {
   }
 
   public async adjustProductQuantity(orderProduct: OrderProduct, unit: number) {
+    this.loaderTracking[orderProduct.productId] = true;
     if (!orderProduct.quantity) {
       orderProduct.quantity = 0;
     }
@@ -84,7 +88,9 @@ export class Vendor extends AbstractBaseComponent {
         this.currentOrder = response.data.currentOrder;
         this.vendorService.saveCurrentOrder(response.data.currentOrder);
       }
+      this.loaderTracking[orderProduct.productId] = false;
     } catch (error) {
+      this.loaderTracking[orderProduct.productId] = false;
       this.alertService.errorMessage("Error", error.error.errors[0].message);
     }
   }
