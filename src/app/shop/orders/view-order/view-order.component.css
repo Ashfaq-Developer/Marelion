@@ -54,3 +54,8 @@
 .cross-icon:hover i {
     color: #fff
 }
+
+.ifram-invoice-box {
+    min-height: 800px;
+    padding: 15px;
+}

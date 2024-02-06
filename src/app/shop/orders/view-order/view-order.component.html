@@ -4,13 +4,13 @@
         <h3>View Order</h3>
         <span class="cross-icon" (click)="close()"><i class="fa-solid fa-times"></i></span>
     </div>
-    <div>
+    <div class="modal-body">
         <div>
             <div class="pt-10" *ngIf="loading">
                 <h3 class="text-center my-5 py-5 text-muted">Fetching Order...</h3>
             </div>
             <div *ngIf="!loading">
-                <iframe [srcdoc]="transform(invoiceHTML, 'html')" frameborder="0" style="min-height: 600px; padding: 15px;"></iframe>
+                <iframe [srcdoc]="transform(invoiceHTML)" frameborder="0" class="ifram-invoice-box"></iframe>
             </div>
         </div>
     </div>
