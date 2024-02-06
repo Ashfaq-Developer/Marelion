@@ -10,7 +10,7 @@
                 <h3 class="text-center my-5 py-5 text-muted">Fetching Order...</h3>
             </div>
             <div *ngIf="!loading">
-                <iframe [srcdoc]="transform(invoiceHTML)" frameborder="0" class="ifram-invoice-box"></iframe>
+                <iframe [srcdoc]="invoiceHTML" frameborder="0" class="ifram-invoice-box"></iframe>
             </div>
         </div>
     </div>

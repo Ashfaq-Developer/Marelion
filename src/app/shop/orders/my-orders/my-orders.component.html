@@ -25,7 +25,7 @@
                                 </tr>
                                 <tr *ngFor="let order of recentOrders" class="order-list">
                                     <td class="text-start"><span>#</span>{{order?.orderNo}}</td>
-                                    <td class="text-start">{{order?.createdAt | date: 'd-M-Y H:m'}}</td>
+                                    <td class="text-start">{{order?.createdAt | date: 'medium'}}</td>
                                     <td class="text-center"><span class="badge bg-primary rounded-pill {{getOrderStatusBadge(order?.orderStatus)}}"> {{order?.orderStatus}}</span></td>
                                     <td class="text-center"><span>{{order?.total | currency: "EUR" : "symbol"}}</span></td>
                                     <td class="text-end d-flex justify-content-end border-top-0">

@@ -37,6 +37,7 @@ export class ViewOrderComponent extends AbstractBaseComponent {
     };
       let response = await this.orderService.getInvoiceHTMLAsync(invoiceId, options);
       this.invoiceHTML = (response.item1);
+      this.invoiceHTML = this.transform(this.invoiceHTML);
       this.loadingFinished();
     } catch(error) {
       this.loadingFinished();
