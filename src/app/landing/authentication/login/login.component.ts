@@ -8,6 +8,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { SocialAuthService } from '../social-auth.service';
 import { LoginSignupWithFacebookPayload } from '../authentication.model';
 import { firstValueFrom } from 'rxjs';
+import { SharedService } from 'src/app/shared/shared.service';
+import { ActionHistoryEnum } from 'src/app/shared/models/action-history-enum';
 declare const FB: any;
 declare const google: any;
 
@@ -44,7 +46,8 @@ export class LoginComponent extends AbstractBaseComponent{
     private formBuilder: FormBuilder,
     private activatedRoute: ActivatedRoute,
     private socialAuthService: SocialAuthService,
-    private httpClient: HttpClient
+    private httpClient: HttpClient,
+    private sharedService: SharedService
   ) {super();}
 
   ngOnInit(): void {
@@ -90,6 +93,7 @@ export class LoginComponent extends AbstractBaseComponent{
         .subscribe({
           next: async () => {
             await this.appDataService.fetchAppDataAsync();
+            this.addLoginToActionHistory();
             if(this.routeMessage == 'Please log in to proceed to checkout.') {
               location.href = '/shop/checkout';
             } else {
@@ -174,6 +178,9 @@ export class LoginComponent extends AbstractBaseComponent{
 
   private async getStore() {
     this.store = await this.appDataService.getUserStore();
+  }
+  public async addLoginToActionHistory() {
+    await this.sharedService.addToCustomerActionHistory({action:ActionHistoryEnum.LoggedIn});
   }
 
 

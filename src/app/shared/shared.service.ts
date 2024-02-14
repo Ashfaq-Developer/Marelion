@@ -33,6 +33,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
   private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50&moduleId=8';
   private readonly URL_SIMILAR_PRODUCTS: string = 'open/product/{id}/similar';
+  private readonly URL_ADD_TO_HISTORY: string = 'customers/add-to-history';
 
 
   constructor(
@@ -111,4 +112,8 @@ export class SharedService extends BaseAPIClass {
    public async getSearchSuggestionAsync(query: string) {
     return await firstValueFrom(this.getAsync<any>(this.URL_SEARCH_SUGGESTION.replace('{query}', query), {}, {}, true));
    }
+
+   public async addToCustomerActionHistory(payload: any) {
+    return await firstValueFrom(this.postAsync<Response>(this.URL_ADD_TO_HISTORY, payload, {}, false));
+  }
 }

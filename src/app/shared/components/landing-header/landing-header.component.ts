@@ -18,6 +18,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { LogoutConfirmationComponent } from 'src/app/shop/logout-confirmation/logout-confirmation.component';
 import { Product } from '../../models/vendor.model';
 import { Profile } from '../../models/user.modal';
+import { ActionHistoryEnum } from '../../models/action-history-enum';
 declare const jQuery: any;
 declare const $: any;
 
@@ -259,6 +260,7 @@ export class LandingHeaderComponent extends Vendor{
           this.modalRef.close();
           break;
         case 'logout':
+            this.addLogoutToActionHistory();
             this.localstorageService.clearItem('credentials');
             this.localstorageService.clearItem('VENDOR_ORDER');
             location.reload();
@@ -316,4 +318,9 @@ export class LandingHeaderComponent extends Vendor{
     this.router.navigate(['/single-product/'+productId]);
     this.hideSuggestion();
   }
+
+  public async addLogoutToActionHistory() {
+    await this.sharedService.addToCustomerActionHistory({action:ActionHistoryEnum.LoggedOut});
+  }
+
 }

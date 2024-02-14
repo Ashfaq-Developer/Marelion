@@ -13,6 +13,7 @@ import { AuthenticationService } from '../../authentication/authentication.servi
 import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from '@env/environment';
 import { RouteTypeEnum } from 'src/app/shared/models/route-type.enum';
+import { ActionHistoryEnum } from 'src/app/shared/models/action-history-enum';
 declare const jQuery: any;
 declare const $: any;
 declare const Splide: any;
@@ -45,9 +46,10 @@ export class SingleProductComponent extends Vendor {
   }
 
   ngOnInit() {
-    this.activatedRoute.params.subscribe((params: any) => {
-      this.getProduct(params.id);
+    this.activatedRoute.params.subscribe(async (params: any) => {
+      await this.getProduct(params.id);
       this.getRecentOrderWishlistProducts();
+      this.addToHistory();
     });
   }
 
@@ -218,6 +220,13 @@ export class SingleProductComponent extends Vendor {
     this.alertService.sucessMessage('', 'Product added to cart.');
     this.applicationEvent.fireGenericEvent({name: 'product-added-to-cart'});
   }
+
+  public async addToHistory() {
+    if(this.authenticationSercvice.isAuthenticated()) {
+        await this.sharedService.addToCustomerActionHistory({productId: this.product.id, action:ActionHistoryEnum.ProductView});
+      }
+  }
+
 
 
 }
