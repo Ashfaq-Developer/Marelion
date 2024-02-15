@@ -254,13 +254,13 @@ export class LandingHeaderComponent extends Vendor{
       size: 'md',
       fullscreen: 'md',
     });
-    this.modalRef.componentInstance.emitData.subscribe((event) => {
+    this.modalRef.componentInstance.emitData.subscribe(async (event) => {
       switch (event.name) {
         case 'close':
           this.modalRef.close();
           break;
         case 'logout':
-            this.addLogoutToActionHistory();
+            await this.addLogoutToActionHistory();
             this.localstorageService.clearItem('credentials');
             this.localstorageService.clearItem('VENDOR_ORDER');
             location.reload();

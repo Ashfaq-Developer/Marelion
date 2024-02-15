@@ -17,7 +17,7 @@ import { GenericEvent } from './models/generic-event.model';
 })
 export class SharedService extends BaseAPIClass {
 
-  public wishlist = null;
+  public wishlist = [];
 
   protected readonly URL_GET_GROUPS: string = 'open/groups/list';
   protected readonly URL_GET_PRODUCTS: string = 'open/products/list';
@@ -33,7 +33,7 @@ export class SharedService extends BaseAPIClass {
   private readonly URL_MESSAGE_REQUEST_TO_STORE_MANAGER: string = 'message-request-to-store-manager';
   private readonly URL_SEARCH_SUGGESTION: string = 'global-search?query={query}&pageSize=50&moduleId=8';
   private readonly URL_SIMILAR_PRODUCTS: string = 'open/product/{id}/similar';
-  private readonly URL_ADD_TO_HISTORY: string = 'customers/add-to-history';
+  private readonly URL_ADD_TO_HISTORY: string = 'customers/add-action-to-history';
 
 
   constructor(
@@ -82,7 +82,7 @@ export class SharedService extends BaseAPIClass {
    }
 
    public async asyncGetCurrentUserWislist() {
-    return firstValueFrom(this.getAsync(this.URL_GET_CURRENT_USER_WISHLIST, {}, {}, false));
+    return firstValueFrom(this.getAsync<any>(this.URL_GET_CURRENT_USER_WISHLIST, {}, {}, false));
    }
 
    public async asyncCreateWishlist(payload: WishlistPayload) {
@@ -103,6 +103,10 @@ export class SharedService extends BaseAPIClass {
       this.wishlist = await this.asyncGetCurrentUserWislist();
     }
     return this.wishlist;
+   }
+
+   public async loadWishlist() {
+      this.wishlist = await this.asyncGetCurrentUserWislist();
    }
 
    public async asyncGetCategoryHierarchy(categoryId: number) {

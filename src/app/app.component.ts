@@ -47,7 +47,7 @@ export class AppComponent extends AbstractBaseComponent{
         if(orderResponse.data.order != null) {
           this.vendorService.saveCurrentOrder(orderResponse.data.order);
         }
-        await this.sharedService.getWishlist();
+        await this.sharedService.loadWishlist();
         this.isShowGoogleLogin = true;
       }
       this.loadingFinished();

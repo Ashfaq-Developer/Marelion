@@ -93,7 +93,7 @@ export class LoginComponent extends AbstractBaseComponent{
         .subscribe({
           next: async () => {
             await this.appDataService.fetchAppDataAsync();
-            this.addLoginToActionHistory();
+            await this.addLoginToActionHistory();
             if(this.routeMessage == 'Please log in to proceed to checkout.') {
               location.href = '/shop/checkout';
             } else {

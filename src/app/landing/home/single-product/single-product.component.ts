@@ -223,7 +223,7 @@ export class SingleProductComponent extends Vendor {
 
   public async addToHistory() {
     if(this.authenticationSercvice.isAuthenticated()) {
-        await this.sharedService.addToCustomerActionHistory({productId: this.product.id, action:ActionHistoryEnum.ProductView});
+        await this.sharedService.addToCustomerActionHistory({relationId: this.product.id, action:ActionHistoryEnum.ProductView});
       }
   }
 
