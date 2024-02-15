@@ -33,6 +33,7 @@ export class CheckoutComponent extends Vendor {
   public isSelctPostage = false;
   public paymentType = PaymentTypeEnum;
   public checkoutLoadTrack:any = {};
+  public selectedPostage = null;
 
   constructor(
     private modalService: NgbModal,
@@ -141,14 +142,15 @@ export class CheckoutComponent extends Vendor {
     this.loadingFinished();
   }
 
-  public async changePostage(postageId: number) {
+  public async changePostage(postage: any) {
     if(this.checkoutLoadTrack?.['potsage-change'] == true) {
       return;
     }
     this.checkoutLoadTrack['potsage-change'] = true;
-    await this.calculateShippingCost(postageId);
+    await this.calculateShippingCost(postage.id);
     this.loadOrder();
     this.isSelctPostage = true;
+    this.selectedPostage = postage;
     this.checkoutLoadTrack['potsage-change'] = false;
   }
 
