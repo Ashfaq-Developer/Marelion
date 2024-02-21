@@ -56,7 +56,7 @@
                                 <h4 class="text-center my-5 py-5">Loadding... </h4>
                             </div>
                             <div class="col-12" *ngIf="!secondLoading && postages.length == 0">
-                                <h4 class="text-center my-5 py-5">Address not selected.</h4>
+                                <h4 class="text-center my-5 py-5">Please select your shipping address</h4>
                             </div>
                             <div class="col-12" *ngFor="let postage of postages">
                                 <label for="postage-{{postage.id}}" class="custom-radio">
@@ -127,7 +127,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h3 class="mb-0 fw-bold">Total</h3>
-                            <h3 class="mb-0 fw-bold">{{(defaultAddress != null && isSelctPostage) ? getTotalWithVat() : (getTotalWithVat() - getShippingCost()) | currency: "EUR" : "symbol"}}</h3>
+                            <h3 class="mb-0 fw-bold">{{(defaultAddress != null && isSelctPostage) ? (getTotalWithVat() | currency: "EUR" : "symbol") : (getTotalWithVat() - getShippingCost()) | currency: "EUR" : "symbol"}}</h3>
                         </div>
                     </div>
                     <div>
