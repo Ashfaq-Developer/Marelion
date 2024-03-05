@@ -38,7 +38,7 @@ export class VendorService extends BaseAPIClass {
   private readonly URL_GET_PENDING_ORDER: string = 'order/get-by-cutomer/{customerId}';
   private readonly URL_POST_ADD_ORDER_PRODUCT_NOTE: string = 'order-product/add-note';
   private readonly URL_POST_ADD_ORDER_NOTE: string = 'order/add-note';
-  private readonly URL_GET_CHANGE_PAYMENT_TYPE: string = 'change-order-payment-type/get/{orderId}/{paymentType}';
+  private readonly URL_GET_CHANGE_PAYMENT_TYPE: string = 'order/payment-type/{orderId}/{paymentTypeId}';
   public LANGUAGE_ENUM = { en: 'English', ja: 'Japanese', de: 'German' };
 
   constructor(
@@ -229,7 +229,7 @@ export class VendorService extends BaseAPIClass {
   }
 
   public async getChangePaymentTypeAsync(orderId: number, paymentType: number) {
-    return await firstValueFrom(this.getAsync<any>(this.URL_GET_CHANGE_PAYMENT_TYPE.replaceAll('{orderId}', orderId.toString()).replaceAll('{paymentType}', paymentType.toString()), {}, {}, false));
+    return await firstValueFrom(this.getAsync<any>(this.URL_GET_CHANGE_PAYMENT_TYPE.replaceAll('{orderId}', orderId.toString()).replaceAll('{paymentTypeId}', paymentType.toString()), {}, {}, false));
   }
 }
 export interface VendorUser {
