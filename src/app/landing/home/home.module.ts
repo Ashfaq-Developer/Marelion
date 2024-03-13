@@ -15,7 +15,7 @@ import { CookiesComponent } from '../cookies/cookies.component';
 import { TermsOfUseComponent } from '../terms-of-use/terms-of-use.component';
 import { PrivacyPolicyComponent } from '../privacy-policy/privacy-policy.component';
 import { SecurityComponent } from '../security/security.component';
-
+import { ShippingCostComponent } from '../shipping-cost/shipping-cost.component';
 
 
 @NgModule({
@@ -84,6 +84,10 @@ import { SecurityComponent } from '../security/security.component';
       {
         path: 'transaction-security',
         component: SecurityComponent
+      },
+      {
+        path: 'shipping-cost',
+        component: ShippingCostComponent
       }
     ])
   ]

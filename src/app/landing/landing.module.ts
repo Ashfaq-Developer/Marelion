@@ -11,11 +11,12 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
 import { SecurityComponent } from './security/security.component';
 import { EmptyRouterComponentComponent } from '../shared/components/empty-router-component/empty-router-component.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { ShippingCostComponent } from './shipping-cost/shipping-cost.component';
 
 
 
 @NgModule({
-  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent, CookiesComponent, TermsOfUseComponent, PrivacyPolicyComponent, SecurityComponent],
+  declarations: [LandingWrapperComponent, ContactComponent, AboutComponent, CookiesComponent, TermsOfUseComponent, PrivacyPolicyComponent, SecurityComponent, ShippingCostComponent],
   imports: [
     CommonModule,
     SharedModule,
